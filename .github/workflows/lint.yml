@@ -1,0 +1,13 @@
+name: Lint (Ruff + ESLint)
+on: [push, pull_request]
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ruff && ruff check --select E9,F,B --ignore E501 .
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npx --yes eslint@9 --no-config-lookup --rule '{"no-unused-vars":"warn","no-undef":"error"}' --global window,document,localStorage,navigator,fetch,caches,crypto,URL,Request,Response,TextDecoder,console,location,matchMedia,setTimeout,clearTimeout,history,self,addEventListener,Uint8Array,Promise,Set,Map,JSON,encodeURIComponent,structuredClone,requestAnimationFrame,AbortController,Blob,alert,confirm,getComputedStyle,IntersectionObserver,innerWidth,innerHeight,scrollTo,FormData,HTMLElement,Event,CustomEvent,performance,queueMicrotask,globalThis,BOOT_ENGINE,prompt,scrollY --parser-options '{"ecmaVersion":2024,"sourceType":"module"}' worker/src app/app.js app/sw.js
