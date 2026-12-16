@@ -99,7 +99,8 @@ function craft(text, f) {
 
 function design(text, f) {
   const white = find(text, /white[- ]label|private[- ]label|\boem\b|wholesale (price|enquir)|minimum order quantity|\bmoq\b|dropship/i);
-  if (white.length) return { status: "fails", evidence: white, why: "The page mentions white-label, OEM or wholesale stock. The standard rules out catalogue stock sold under a new logo.", ask: "" };
+  if (white.length) return { status: "cant_tell", evidence: white, why: "The page uses wholesale, OEM or private-label wording (quoted below). The standard rules out catalogue stock sold under a new logo, so this is worth asking about.",
+    ask: "Is this your own design, or bought in and sold under your name? Who designed it?" };
   return { status: "cant_tell", evidence: f.brand ? [{ phrase: f.brand, quote: `Sold under the brand name ${f.brand}.` }] : [],
     why: f.marketplace ? "One marketplace listing cannot show whether the design is the brand's own; the same item is often resold under several names." : "A single page cannot prove a design is original.",
     ask: "Is this your own design? Who designed it, and can you show the sampling or sketches?" };
@@ -170,7 +171,7 @@ export function productCheck(url, p) {
   const meets = guidelines.filter((g) => g.status === "meets").length;
   const score = guidelines.reduce((n, g) => n + STATUS_POINTS[g.status], 0);
   let verdict;
-  if (results.origin.status === "fails" || results.design.status === "fails") verdict = { key: "no_fit", label: "Does not fit the Zeroing standard", line: results.origin.status === "fails" ? "It is not made in India." : "It looks like stock sold under a new label." };
+  if (results.origin.status === "fails") verdict = { key: "no_fit", label: "Does not fit the Zeroing standard", line: "The page says it is made outside India." };
   else if (fails.length) verdict = { key: "not_yet", label: "Not yet", line: `Fix first: ${fails.map((g) => g.name.toLowerCase()).join(", ")}.` };
   else if (meets >= 4) verdict = { key: "strong", label: "Strong fit, worth a closer look", line: "The page backs up most of the standard. Ask the questions below before you trust it fully." };
   else verdict = { key: "unclear", label: "Can't tell yet", line: "The page leaves too much unsaid. The questions below are what a shopper should ask." };
@@ -184,6 +185,8 @@ export function productCheck(url, p) {
       "The Community guideline (one door opened for another brand) cannot be read from a product page.",
       ...(thin ? ["Very little text came back; the shop may load its page with scripts or block automatic reading. Try the brand's own product page."] : []),
       ...(f.marketplace ? ["This is a marketplace listing. The brand's own page usually says more."] : []),
+      ...(results.price.evidence.some((e) => /MRP/i.test(e.phrase || "")) && !/lowest price (in|over) the (last|past) 30 days|30[- ]day (lowest|prior) price/i.test(text)
+        ? ["From 1 January 2027, India's e-commerce rules ask shops to show the lowest price of the last 30 days next to any discount. This page does not show it."] : []),
     ],
     standard: "https://zeroingnow.com/standards.html",
   };

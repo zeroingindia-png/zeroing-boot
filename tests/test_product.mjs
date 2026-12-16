@@ -20,9 +20,12 @@ const green = productCheck("https://shop.example.com/p/cream", parse(page(
 assert.equal(green.verdict.key, "not_yet");
 for (const k of ["honesty", "sustainability", "price"]) assert.equal(green.guidelines.find((g) => g.key === k).status, "fails", k);
 assert.ok(green.questions.length >= 4);
+assert.ok(green.limits.some((l) => l.includes("30 days")));
 
 const foreign = productCheck("https://www.amazon.in/dp/X", parse(page(`<p>Country of Origin: China. Wholesale price on request.</p>`)));
 assert.equal(foreign.verdict.key, "no_fit");
+assert.equal(foreign.guidelines.find((g) => g.key === "design").status, "cant_tell");
+assert.ok(!JSON.stringify(foreign).toLowerCase().includes("white-label"), "never call a product white-label");
 assert.ok(foreign.product.marketplace);
 
 const coded = productCheck("https://b.in/p", parse(page("<p>Nice.</p>", JSON.stringify({ "@type": "Product", name: "x", countryOfOrigin: "IN" }))));
