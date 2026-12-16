@@ -3,354 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Boot by Zeroing · The core team for small Indian brands, free</title>
-<meta name="description" content="Check your brand's website, claims and keywords in a minute, then get a full core-team plan from Claude or ChatGPT. Free, open source, made in India by Zeroing.">
-<meta name="theme-color" content="#16150f">
+<title>Boot · Small Indian brands, found and helped. Free.</title>
+<meta name="description" content="Find something good from a small Indian brand, or check your own brand's website, claims and keywords in a minute and get a full plan from Claude or ChatGPT. Free and open source, by Zeroing.">
+<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta property="og:title" content="Boot by Zeroing">
-<meta property="og:description" content="The core team a small Indian brand can't afford yet. Free.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="Boot">
+<meta property="og:description" content="Small Indian brands, found and helped. Free.">
 <meta property="og:image" content="icon-512.png">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@900&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/satoshi-900.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--ink:#16150f;--paper:#f3efe6;--muted:#6f6a60;--line:#d9d2c4;--red:#a2242f;--ok:#2f6b3a;--r:14px}
-*{box-sizing:border-box;margin:0}
-html{-webkit-text-size-adjust:100%}
-body{font:16px/1.55 "General Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);padding:0 0 env(safe-area-inset-bottom)}
+@font-face{font-family:Satoshi;src:url(fonts/satoshi-900.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-500.woff2) format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}
+:root{--bg:#f3efe6;--card:#fffdf8;--ink:#16150f;--sub:#5f5a51;--line:#ddd5c6;--fill:#e9e3d6;--red:#a2242f;--accent:#16150f;--on-accent:#f3efe6;--bar:rgba(243,239,230,.82);--r:16px;--tab:64px;
+  --sans:"General Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--display:Satoshi,"General Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#121110;--card:#1c1a17;--ink:#f1ece2;--sub:#a59f93;--line:#2f2c27;--fill:#26231f;--red:#e0505c;--accent:#f1ece2;--on-accent:#16150f;--bar:rgba(18,17,16,.82)}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font:400 1rem/1.5 var(--sans);color:var(--ink);background:var(--bg);min-height:100dvh;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 24px);overflow-wrap:anywhere}
 a{color:inherit}
-.wrap{max-width:720px;margin:0 auto;padding:0 20px}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
-.mark{font:900 22px/1 Satoshi,system-ui;letter-spacing:-.02em;text-decoration:none}
-.mark i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-left:2px}
-.mark small{font:500 12px "General Sans",system-ui,sans-serif;color:var(--muted);margin-left:8px;letter-spacing:0}
-nav a{font-size:14px;margin-left:16px;text-decoration:none;color:var(--muted)}
-h1{font:900 clamp(34px,9vw,56px)/1.02 Satoshi,system-ui;letter-spacing:-.03em;margin:28px 0 14px}
-h2{font:900 26px/1.1 Satoshi,system-ui;letter-spacing:-.02em;margin:0 0 10px}
-h3{font-weight:600;font-size:17px;margin:0 0 4px}
-.lede{font-size:18px;color:#3b3830;max-width:34em}
-section{padding:36px 0;border-top:1px solid var(--line)}
-section:first-of-type{border-top:0}
-label{display:block;font-weight:500;font-size:14px;margin:16px 0 6px}
-input,select{width:100%;font:inherit;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fffdf8;color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--ink);outline-offset:1px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:520px){.row{grid-template-columns:1fr}}
-.consent{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:14px;color:#3b3830}
-.consent input{width:20px;height:20px;margin-top:2px;flex:none}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px "General Sans",system-ui;padding:14px 22px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;min-height:48px}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:680px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 0 max(18px,env(safe-area-inset-right))}
+/* top bar: one line at every width */
+.top{position:sticky;top:0;z-index:5;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-bottom:.5px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;padding-top:env(safe-area-inset-top)}
+.mark{font:900 1.25rem/1 var(--display);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+.mark i{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--red);margin-left:.08em}
+.mark small{font:500 .75rem var(--sans);color:var(--sub);margin-left:.4em;letter-spacing:0}
+.who{font-size:.8125rem;color:var(--sub);background:var(--fill);border:0;border-radius:999px;padding:6px 12px;min-height:32px;white-space:nowrap}
+/* large titles */
+.view{display:none;padding-top:8px}.view.on{display:block;animation:in .24s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h1{font:900 clamp(2rem,9vw,2.75rem)/1.04 var(--display);letter-spacing:-.03em;margin:10px 0 8px}
+h2{font:900 1.375rem/1.15 var(--display);letter-spacing:-.02em;margin:28px 0 10px}
+h3{font-weight:600;font-size:1.0625rem;line-height:1.3}
+.lede{font-size:1.0625rem;color:var(--sub)}
+.note{font-size:.8125rem;color:var(--sub);margin-top:10px}
+/* segmented control (iOS) */
+.segc{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:10px;padding:2px;margin-top:18px}
+.segc button{border:0;background:none;border-radius:8px;min-height:36px;font-size:.9375rem;font-weight:500;padding:0 6px;white-space:nowrap}
+.segc button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:600}
+/* one-line chip row that scrolls sideways */
+.chips{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 18px 4px;margin:0 -18px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-size:.9375rem;font-weight:500;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.bar2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.count{font-size:.875rem;color:var(--sub)}
+.count b{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.pill .n{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:.75rem;padding:0 6px}
+/* cards */
+.grp h3.gt{font-size:.8125rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sub);font-weight:600;margin:24px 0 8px}
+.item{display:block;background:var(--card);border-radius:var(--r);padding:16px;margin-top:10px;text-decoration:none;border:1px solid var(--line)}
+.item.best{border:1.5px solid var(--accent)}
+.item .row1{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.item .b{font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.item .lab{font-size:.75rem;color:var(--sub);text-align:right}.item .lab.z{color:var(--red)}
+.item .n{font-weight:600;font-size:1.0625rem;line-height:1.3;margin-top:4px}
+.item .w{font-size:.9375rem;color:var(--sub);margin-top:2px}
+.item .pr{font-weight:600;margin-top:8px}.item .pr small{font-weight:400;color:var(--sub);margin-left:6px}
+.item .go{display:inline-block;margin-top:8px;font-size:.875rem;font-weight:600}
+.empty{margin-top:24px;color:var(--sub)}
+/* forms (grouped list style) */
+.group{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:16px}
+.field{display:flex;flex-direction:column;padding:10px 16px;border-top:1px solid var(--line)}.field:first-child{border-top:0}
+.field label{font-size:.8125rem;color:var(--sub)}
+.field input,.field select{border:0;background:none;padding:6px 0;min-height:36px;font-size:1.0625rem;width:100%;appearance:none;-webkit-appearance:none}
+.field select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23999' stroke-width='1.6'/%3E%3C/svg%3E") right center no-repeat;padding-right:20px}
+.field input:focus,.field select:focus{outline:none}
+.consent{display:flex;gap:12px;align-items:flex-start;margin:16px 2px;font-size:.875rem;color:var(--sub)}
+.consent input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--red)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:600;font-size:1.0625rem;text-decoration:none;cursor:pointer}
 .btn.line{background:transparent;color:var(--ink)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-button[disabled]{opacity:.5;cursor:wait}
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:18px;padding:0;list-style:none}
-.team li{border:1px solid var(--line);border-radius:var(--r);padding:14px;background:#fffdf8}
-.team li span{display:block;font-size:13px;color:var(--muted)}
-.card{border:1px solid var(--line);border-radius:var(--r);background:#fffdf8;padding:18px;margin-top:14px}
-.f{padding:12px 0;border-top:1px solid var(--line)}
-.f:first-child{border-top:0}
-.sev{display:inline-block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
-.sev.high{color:var(--red)}.sev.medium{color:#8a5a00}.sev.low{color:var(--muted)}
-.fix{font-size:14px;color:#3b3830;margin-top:2px}
-.ctx{font-size:13px;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.chips span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--paper)}
-.note{font-size:13px;color:var(--muted);margin-top:10px}
+.btn[disabled]{opacity:.5}
+.btns{display:grid;gap:10px;margin-top:14px}
+@media (min-width:560px){.btns.two{grid-template-columns:1fr 1fr}}
 .err{color:var(--red);font-weight:500;margin-top:10px}
-.links{columns:2;column-gap:20px;padding-left:18px;font-size:15px}
-@media (max-width:520px){.links{columns:1}}
-.links li{margin:4px 0}
-footer{padding:30px 0 48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
-.big{font:900 clamp(28px,7vw,44px)/1.05 Satoshi,system-ui;letter-spacing:-.025em;margin:8px 0 14px}
-.filters{margin-top:18px}
-.fg{margin-top:14px}.fl{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
-.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.seg.wr{flex-wrap:wrap}
-.seg button{min-height:40px;padding:8px 14px;font:500 14px "General Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);white-space:nowrap}
-.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.grp{margin-top:26px}.grp h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:8px}
-.item{display:block;border:1px solid var(--line);border-radius:var(--r);background:#fffdf8;padding:16px;margin-top:10px;text-decoration:none}
-.item.best{border-color:var(--ink);border-width:1.5px}
-.item .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.item .b{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.item .lab{font-size:12px;color:var(--muted);white-space:nowrap}.item .lab.z{color:var(--red)}
-.item .n{font-weight:600;font-size:17px;margin-top:4px}.item .w{font-size:14px;color:#3b3830;margin-top:2px}
-.item .pr{font-weight:600;margin-top:8px}.item .pr small{font-weight:400;color:var(--muted);margin-left:6px}
-.item .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;text-decoration:underline}
-.empty{margin-top:20px;color:var(--muted)}
-.hidden{display:none}
+.team{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 2px;margin:0 -18px;scrollbar-width:none}.team::-webkit-scrollbar{display:none}
+.team li{flex:none;width:168px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.team li span{display:block;font-size:.8125rem;color:var(--sub);margin-top:2px}
+.f{padding:12px 0;border-top:1px solid var(--line)}.f:first-child{border-top:0}
+.sev{font-size:.6875rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-right:6px}
+.sev.high{color:var(--red)}.sev.medium{color:#b07400}.sev.low{color:var(--sub)}
+.fix{font-size:.875rem;color:var(--sub);margin-top:2px}.ctx{font-size:.8125rem;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tags span{font-size:.8125rem;border-radius:999px;padding:4px 10px;background:var(--fill)}
+.list{list-style:none;padding:0}.list li a{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid var(--line);text-decoration:none}.list li:first-child a{border-top:0}
+.list li a::after{content:"↗";color:var(--sub)}
+/* tab bar (iOS) */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bar);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs .wrap{display:grid;grid-template-columns:repeat(3,1fr);height:var(--tab)}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.6875rem;font-weight:500;color:var(--sub);min-height:44px}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:var(--red)}
+/* sheets */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:9;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--bg);border-radius:20px 20px 0 0;max-height:88dvh;overflow:auto;transform:translateY(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding:8px 0 calc(20px + env(safe-area-inset-bottom))}
+.sheet.on{transform:none}
+.sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.sheet .head{display:flex;justify-content:space-between;align-items:center}
+.sheet .head button{border:0;background:none;color:var(--red);font-weight:600;min-height:44px;padding:0 4px}
+.wrapchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.wrapchips button{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 15px;font-size:.9375rem;font-weight:500}
+.wrapchips button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hello .choice{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-top:12px}
+.hello .choice b{display:block;font:900 1.25rem/1.2 var(--display);letter-spacing:-.01em}
+.hello .choice span{color:var(--sub);font-size:.9375rem}
+.hidden{display:none!important}
+footer{padding:28px 0 8px;font-size:.8125rem;color:var(--sub)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <a class="mark" href="#top" aria-label="Boot by Zeroing">Boot<i></i><small>by Zeroing</small></a>
-  <nav><a href="#find">Find</a><a href="#top">For brands</a><a href="#privacy">Privacy</a></nav>
-</header>
+<header class="top" id="topbar"><div class="wrap">
+  <a class="mark" href="#find" aria-label="Boot">Boot<i></i></a>
+  <button class="who" id="who" type="button">Switch view</button>
+</div></header>
 
-<section id="find">
-  <h1>Something good, made by a small Indian brand.</h1>
-  <p class="lede">Tell us who it's for and what matters. Boot narrows a long list down to a few best picks, and every button takes you to the brand's own shop.</p>
-  <div class="filters">
-    <div class="fg"><span class="fl">For</span><div class="seg" data-k="for">
-      <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button></div></div>
-    <div class="fg"><span class="fl">What</span><div class="seg wr" data-k="cat">
-      <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Sunglasses</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button></div></div>
-    <div class="fg"><span class="fl">What matters</span><div class="seg wr multi" data-k="tags">
-      <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button></div></div>
-    <div class="row">
-      <div><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option></select></div>
-      <div><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
-    </div>
+<main class="wrap">
+<!-- ============ FIND (shoppers) ============ -->
+<section class="view" id="v-find" aria-labelledby="t-find">
+  <h1 id="t-find">Find</h1>
+  <p class="lede">Something good from a small Indian brand. A long list in, a few best picks out.</p>
+  <div class="segc seg" data-k="for" role="group" aria-label="Who it is for">
+    <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button>
   </div>
+  <div class="chips seg" data-k="cat" role="group" aria-label="What">
+    <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Sunglasses</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button>
+  </div>
+  <div class="bar2"><span class="count" id="count" aria-live="polite"></span><button class="pill" id="openFilters" type="button">Filters <span class="n hidden" id="fn"></span></button></div>
   <div id="picks"></div>
-  <p class="note">Zeroing brands are marked. "Worth knowing" brands are ones we admire; we are not partners and earn nothing from them. Prices as shown on each brand's site on the date listed; check the shop before you buy.</p>
+  <p class="note">Zeroing brands are marked. "Worth knowing" brands are ones we admire: not partners, and we earn nothing from them. Prices as shown on each brand's site on the date listed.</p>
 </section>
 
-<section id="top">
-  <h2 class="big">For brands: the core team your brand can't afford yet. Free.</h2>
-  <p class="lede">Boot checks your website, your claims and the words your shoppers search, the way a researcher, an editor, a search lead and a designer would. Then it hands everything to Claude or ChatGPT to write your full plan. Made in India for small Indian brands, and open source.</p>
-  <ul class="team" aria-label="Who is on your team">
-    <li><h3>Researcher</h3><span>Market, shoppers and competitors, with a link for every fact.</span></li>
-    <li><h3>Standards editor</h3><span>Claims you can't prove, and Indian consumer rules.</span></li>
-    <li><h3>Search lead</h3><span>What shoppers in India type, and where to use it.</span></li>
-    <li><h3>Design lead</h3><span>The five biggest fixes, judged on a phone.</span></li>
-    <li><h3>Marketing lead</h3><span>A 30-day plan inside ASCI and CCPA rules.</span></li>
-    <li><h3>Archivist</h3><span>Every figure with its source and date.</span></li>
+<!-- ============ CHECK (brands) ============ -->
+<section class="view" id="v-check" aria-labelledby="t-check">
+  <h1 id="t-check">Check my brand</h1>
+  <p class="lede">The core team a small brand can't afford yet. Free.</p>
+  <ul class="team" aria-label="Your team">
+    <li><h3>Researcher</h3><span>Market and competitors, every fact linked.</span></li>
+    <li><h3>Standards editor</h3><span>Claims to prove, Indian rules.</span></li>
+    <li><h3>Search lead</h3><span>What shoppers type, where to use it.</span></li>
+    <li><h3>Design lead</h3><span>Five biggest fixes, on a phone.</span></li>
+    <li><h3>Marketing lead</h3><span>30 days, inside ASCI and CCPA.</span></li>
+    <li><h3>Archivist</h3><span>Every figure, source and date.</span></li>
   </ul>
-</section>
-
-<section id="check">
-  <h2>Check your brand</h2>
   <form id="form" novalidate>
-    <label for="site">Your website</label>
-    <input id="site" name="site" inputmode="url" autocomplete="url" placeholder="yourbrand.in" required>
-    <div class="row">
-      <div><label for="category">What you sell</label>
-        <select id="category" name="category">
-          <option value="">Choose one</option><option>Skincare and personal care</option><option>Clothing and textiles</option>
-          <option>Food and drinks</option><option>Home and decor</option><option>Jewellery and accessories</option>
-          <option>Eyewear</option><option>Wellness</option><option>Kids</option><option>Crafts and art</option><option>Other</option>
-        </select></div>
-      <div><label for="city_tier">Where most buyers are</label>
-        <select id="city_tier" name="city_tier">
-          <option value="">Choose one</option><option>Metro</option><option>Tier 2</option><option>Tier 3 and smaller</option><option>All over India</option><option>Outside India</option>
-        </select></div>
+    <div class="group">
+      <div class="field"><label for="site">Website, Instagram or shop link</label><input id="site" name="site" inputmode="url" autocomplete="url" autocapitalize="off" placeholder="yourbrand.in, @yourbrand, or leave blank"></div>
+      <div class="field"><label for="category">What you sell</label><select id="category" name="category"><option value="">Choose one</option><option>Skincare and personal care</option><option>Clothing and textiles</option><option>Food and drinks</option><option>Home and decor</option><option>Jewellery and accessories</option><option>Eyewear</option><option>Wellness</option><option>Kids</option><option>Crafts and art</option><option>Other</option></select></div>
+      <div class="field"><label for="city_tier">Where most buyers are</label><select id="city_tier" name="city_tier"><option value="">Choose one</option><option>Metro</option><option>Tier 2</option><option>Tier 3 and smaller</option><option>All over India</option><option>Outside India</option></select></div>
+      <div class="field"><label for="goal">Goal for the next 90 days</label><select id="goal" name="goal"><option>First 100 customers</option><option>More repeat orders</option><option>A launch</option><option>Press and credibility</option><option>Get on a marketplace</option><option>Lower ad costs</option></select></div>
+      <div class="field"><label for="seed">A word shoppers would search</label><input id="seed" name="seed" placeholder="e.g. turmeric face gel"></div>
     </div>
-    <div class="row">
-      <div><label for="goal">Goal for the next 90 days</label>
-        <select id="goal" name="goal">
-          <option>First 100 customers</option><option>More repeat orders</option><option>A launch</option><option>Press and credibility</option><option>Get on a marketplace</option><option>Lower ad costs</option>
-        </select></div>
-      <div><label for="seed">A word shoppers would search</label>
-        <input id="seed" name="seed" placeholder="e.g. turmeric face gel"></div>
-    </div>
-    <label class="consent"><input type="checkbox" id="consent"> <span>Share an anonymous summary to help Boot learn what small brands need: category, city tier, goal, the types of findings and your search word. Never your name, email or phone number. You can delete it any time. <a href="#privacy">What we keep</a></span></label>
-    <button id="go" type="submit">Run the check</button>
+    <label class="consent"><input type="checkbox" id="consent"><span>Share an anonymous summary to help Boot learn: category, city tier, goal, the types of findings and your search word. Never your name, email or phone. Delete it any time.</span></label>
+    <button class="btn" id="go" type="submit">Run the check</button>
     <p class="err hidden" id="err" role="alert"></p>
   </form>
-</section>
 
-<section id="results" class="hidden" aria-live="polite">
-  <h2>What we found</h2>
-  <p class="note" id="checked"></p>
-  <div class="card"><h3>Website basics</h3><div id="audit"></div></div>
-  <div class="card"><h3>Claims that need proof</h3><p class="note">A flag is a question to answer, not a verdict. Not legal advice.</p><div id="claims"></div></div>
-  <div class="card"><h3>What shoppers type</h3><div id="kw"></div></div>
-  <div class="card" id="plan">
-    <h3>Get your full core-team plan</h3>
-    <p class="fix">Open your results in Claude or ChatGPT. Your free account there does the research and writes the plan: three best moves, competitors, a 30-day rhythm, and every source linked.</p>
-    <div class="btns">
-      <a class="btn" id="toClaude" target="_blank" rel="noopener">Open in Claude</a>
-      <a class="btn line" id="toGPT" target="_blank" rel="noopener">Open in ChatGPT</a>
-      <button class="btn line" type="button" id="copy">Copy the brief</button>
+  <div id="results" class="hidden" aria-live="polite">
+    <h2>What we found</h2>
+    <p class="note" id="checked"></p>
+    <div class="card"><h3>Website basics</h3><div id="audit"></div></div>
+    <div class="card"><h3>Claims that need proof</h3><p class="note">A flag is a question to answer, not a verdict. Not legal advice.</p><div id="claims"></div></div>
+    <div class="card"><h3>What shoppers type</h3><div id="kw"></div></div>
+    <div class="card" id="plan"><h3>Get your full plan</h3>
+      <p class="fix">Your free Claude or ChatGPT account does the research and writes it: three best moves, competitors, a 30-day rhythm, every source linked.</p>
+      <div class="btns two"><a class="btn" id="toClaude" target="_blank" rel="noopener">Open in Claude</a><a class="btn line" id="toGPT" target="_blank" rel="noopener">Open in ChatGPT</a></div>
+      <div class="btns"><button class="btn line" type="button" id="copy">Copy the brief</button></div>
+      <p class="note" id="shared"></p>
     </div>
-    <p class="note" id="shared"></p>
   </div>
 </section>
 
-<section id="tools">
+<!-- ============ MORE ============ -->
+<section class="view" id="v-more" aria-labelledby="t-more">
+  <h1 id="t-more">More</h1>
   <h2>Take the team with you</h2>
-  <p>Everything is free and open source.</p>
-  <div class="card"><h3>Skills for Claude</h3><p class="fix">Seven skills that make Claude work as your core team. Download them, then add them in Claude under Settings, Capabilities, Skills.</p>
-    <div class="btns"><a class="btn line" href="https://github.com/zeroingindia-png/zeroing-boot/releases/latest">Download the skills</a></div></div>
-  <div class="card"><h3>For ChatGPT</h3><p class="fix">Paste the Boot instructions into a ChatGPT Project or a custom GPT, and it follows the same rules.</p>
-    <div class="btns"><a class="btn line" href="https://github.com/zeroingindia-png/zeroing-boot/blob/main/chatgpt/INSTRUCTIONS.md">Get the instructions</a></div></div>
-  <div class="card"><h3>The connector, on your own computer</h3><p class="fix">A small free program that gives Claude Desktop (and other apps that take connectors) eight tools: read a page, audit a site, scan claims, find keywords, compare competitors, research links and a fact desk saved on your computer.</p>
-    <div class="btns"><a class="btn line" href="https://github.com/zeroingindia-png/zeroing-boot#the-connector">How to install</a></div></div>
-  <div class="card"><h3>Free research sources</h3><p class="fix">Direct links to official Indian data for your topic.</p>
-    <label for="topic">Topic</label><input id="topic" placeholder="e.g. handloom sarees">
-    <ul class="links" id="links"></ul></div>
+  <ul class="list card">
+    <li><a href="https://github.com/zeroingindia-png/zeroing-boot/releases/latest">Skills for Claude</a></li>
+    <li><a href="https://github.com/zeroingindia-png/zeroing-boot/blob/main/chatgpt/INSTRUCTIONS.md">Instructions for ChatGPT</a></li>
+    <li><a href="https://github.com/zeroingindia-png/zeroing-boot#the-connector">The connector, for your computer</a></li>
+    <li><a href="https://zeroingnow.com/join">List your brand on Boot</a></li>
+  </ul>
+  <h2>Free research sources</h2>
+  <div class="group"><div class="field"><label for="topic">Topic</label><input id="topic" placeholder="e.g. handloom sarees"></div></div>
+  <ul class="list card" id="links"></ul>
+  <h2 id="privacy">What we keep, and why</h2>
+  <div class="card"><p class="fix">Boot reads only the public pages you point it to, as text. Nothing is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need, and publish only totals for groups of five or more brands. You get a delete code on this device. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
+    <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div><p class="note" id="forgot"></p></div>
+  <footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroing-boot">Code</a></footer>
 </section>
+</main>
 
-<section id="privacy">
-  <h2>What we keep, and why</h2>
-  <p class="fix">Boot reads only the public pages you point it to, as text. Nothing is saved unless you tick the box. If you do, we keep a summary with no personal details: your site's domain, category, city tier, goal, how many findings of each level, the types of claims flagged, and your search word. We use it only to learn what small brands need and to make Boot better, and we publish only totals for groups of five or more brands. When you share, you get a delete code on this device, and one tap removes your entry. Questions: <a href="mailto:zeroingindia@gmail.com">zeroingindia@gmail.com</a>.</p>
-  <div class="btns"><button class="btn line hidden" type="button" id="forget">Delete my shared entry</button></div>
-  <p class="note" id="forgot"></p>
-</section>
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button role="tab" data-tab="find" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>Find</button>
+  <button role="tab" data-tab="check" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></svg>My brand</button>
+  <button role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg>More</button>
+</div></nav>
 
-<footer>Boot by <a href="https://zeroingnow.com">Zeroing</a> · Free and open source (MIT) · <a href="https://github.com/zeroingindia-png/zeroing-boot">Code on GitHub</a></footer>
-</div>
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet-filters" role="dialog" aria-modal="true" aria-labelledby="t-filters"><div class="wrap">
+  <div class="grab"></div>
+  <div class="head"><button type="button" id="clearFilters">Clear</button><h3 id="t-filters">Filters</h3><button type="button" data-close>Done</button></div>
+  <h3 style="margin-top:14px">What matters</h3>
+  <div class="wrapchips seg multi" data-k="tags">
+    <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button>
+  </div>
+  <div class="group">
+    <div class="field"><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option></select></div>
+    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
+  </div>
+  <div class="btns"><button class="btn" type="button" data-close id="showN">Show picks</button></div>
+</div></div>
+
+<div class="sheet hello" id="sheet-hello" role="dialog" aria-modal="true" aria-labelledby="t-hello"><div class="wrap">
+  <div class="grab"></div>
+  <h1 id="t-hello" style="font-size:1.75rem">What brings you here?</h1>
+  <button class="choice" type="button" data-pick="find"><b>I'm shopping</b><span>Find something good from a small Indian brand, for me or as a gift.</span></button>
+  <button class="choice" type="button" data-pick="check"><b>I run a brand</b><span>Check my website, claims and keywords, and get a plan.</span></button>
+  <p class="note">You can switch any time from the top of the screen.</p>
+</div></div>
 
 <script src="config.js"></script>
-<script>
-const ENGINE = (window.BOOT_ENGINE || "").replace(/\/$/, "");
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const store = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
-  del(k) { try { localStorage.removeItem(k); } catch {} },
-};
-
-async function api(path, body) {
-  const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
-  const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
-  if (d.error) throw new Error(d.error);
-  return d;
-}
-
-const TYPES = [["clinical", /clinic|dermat/i], ["regulator", /fda|cdsco|fssai/i], ["organic", /organic/i], ["certificate", /iso|gmp/i],
-  ["natural", /natural|chemical|toxi/i], ["health", /cure|heal|treat|prevent/i],
-  ["green", /eco|sustain|plastic|carbon|biodeg/i], ["craft", /hand|artisan/i], ["urgency", /left|hurry|ends|limited|last/i], ["superlative", /no\.?\s?1|number one|first|best|only/i],
-  ["mrp", /was|mrp/i], ["guarantee", /guarant|money|result/i]];
-const typeOf = (p) => (TYPES.find(([, re]) => re.test(p)) || ["other"])[0];
-
-function brief(f, r) {
-  const a = r.audit.findings.slice(0, 6).map((x) => `- [${x.severity}] ${x.finding}`).join("\n") || "- none";
-  const c = r.claims.slice(0, 8).map((x) => `- "${x.phrase}"`).join("\n") || "- none";
-  const k = (r.kw?.ideas || []).slice(0, 15).join(", ") || "not collected";
-  return `Act as the Boot by Zeroing core team for my small Indian brand (researcher, standards editor, search lead, design lead, marketing and rules lead, archivist).
-Brand website: ${r.url}
-What we sell: ${f.category || "see website"} · Buyers: ${f.city_tier || "not said"} · 90-day goal: ${f.goal}
-Boot's quick check found:
-Website basics:
-${a}
-Claims that need proof:
-${c}
-Shopper searches around "${f.seed || "-"}": ${k}
-
-Read my website first. Then research my category in India and 3-5 competitors from public pages, and give me a one-page plan: what is true today (with links), the three best moves ranked by impact for the effort, what to fix before promoting, one line per competitor, a 30-day rhythm, and what you could not verify. Every number needs a source link and year. Follow ASCI and CCPA rules. No invented reviews, certifications or numbers. Plain words.`;
-}
-
-function render(f, r) {
-  $("results").classList.remove("hidden");
-  $("checked").textContent = `${r.url} · checked ${new Date(r.checked).toLocaleString("en-IN")}`;
-  $("audit").innerHTML = r.audit.findings.length ? r.audit.findings.map((x) =>
-    `<div class="f"><span class="sev ${x.severity}">${x.severity}</span>${esc(x.finding)}<div class="fix">${esc(x.fix)}</div></div>`).join("")
-    : `<p class="fix">No basic problems found on this page.</p>`;
-  $("claims").innerHTML = r.claims.length ? r.claims.map((x) =>
-    `<div class="f"><strong>${esc(x.phrase)}</strong><div class="ctx">${esc(x.context)}</div><div class="fix">Proof needed: ${esc(x.proof_needed)}</div></div>`).join("")
-    : `<p class="fix">No risky claim words found on this page.</p>`;
-  const kw = r.kw;
-  $("kw").innerHTML = kw && kw.ideas?.length
-    ? `<div class="chips">${kw.ideas.slice(0, 40).map((i) => `<span>${esc(i)}</span>`).join("")}</div><p class="note">These are real searches, not how many. <a href="${esc(kw.check_demand)}" target="_blank" rel="noopener">Compare demand in Google Trends</a>.</p>`
-    : `<p class="fix">Add a search word above to see what shoppers type.</p>`;
-  const b = brief(f, r);
-  $("toClaude").href = "https://claude.ai/new?q=" + encodeURIComponent(b);
-  $("toGPT").href = "https://chatgpt.com/?q=" + encodeURIComponent(b);
-  $("copy").onclick = async () => { try { await navigator.clipboard.writeText(b); $("copy").textContent = "Copied"; } catch { prompt("Copy the brief:", b); } };
-  $("results").scrollIntoView({ behavior: "smooth" });
-}
-
-$("form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  f.goal = $("goal").value;
-  $("err").classList.add("hidden");
-  if (!f.site.trim()) { $("err").textContent = "Add your website address."; $("err").classList.remove("hidden"); return; }
-  if (!ENGINE) { $("err").textContent = "The free engine is not connected yet."; $("err").classList.remove("hidden"); return; }
-  $("go").disabled = true; $("go").textContent = "Checking…";
-  try {
-    const [r, kw] = await Promise.all([api("/api/check", { url: f.site }), f.seed ? api("/api/keywords", { seed: f.seed, expand: true }).catch(() => null) : null]);
-    r.kw = kw;
-    store.set("boot:last", { f, r });
-    render(f, r);
-    if ($("consent").checked) {
-      const s = await api("/api/share", { consent: true, site: r.url, category: f.category, city_tier: f.city_tier, goal: f.goal,
-        high: r.audit.findings.filter((x) => x.severity === "high").length, medium: r.audit.findings.filter((x) => x.severity === "medium").length,
-        claim_types: [...new Set(r.claims.map((x) => typeOf(x.phrase)))], seed: f.seed }).catch(() => null);
-      if (s?.saved) { store.set("boot:shared", { id: s.id, delete_token: s.delete_token }); $("shared").textContent = "Thank you. Your anonymous summary was shared; you can delete it under Privacy."; $("forget").classList.remove("hidden"); }
-    }
-  } catch (err) {
-    $("err").textContent = err.message; $("err").classList.remove("hidden");
-  } finally { $("go").disabled = false; $("go").textContent = "Run the check"; }
-});
-
-$("forget").addEventListener("click", async () => {
-  const s = store.get("boot:shared");
-  if (!s) return;
-  try { const d = await api("/api/forget", s); store.del("boot:shared"); $("forget").classList.add("hidden"); $("forgot").textContent = d.deleted ? "Deleted." : "Nothing to delete; it may already be gone."; }
-  catch (e) { $("forgot").textContent = e.message; }
-});
-if (store.get("boot:shared")) $("forget").classList.remove("hidden");
-
-const SOURCES = [["Government open data", "https://www.data.gov.in/search?title={q}"], ["Statistics ministry (MoSPI)", "https://www.mospi.gov.in/search/node?keys={q}"],
-  ["Government press releases (PIB)", "https://www.google.com/search?q=site%3Apib.gov.in+{q}"], ["Industry reports (IBEF)", "https://www.ibef.org/search?q={q}"],
-  ["RBI publications", "https://www.google.com/search?q=site%3Arbi.org.in+{q}"], ["Google Trends, India, 5 years", "https://trends.google.com/trends/explore?geo=IN&date=today%205-y&q={q}"],
-  ["Google Scholar", "https://scholar.google.com/scholar?q={q}+India"], ["Company filings at SEBI", "https://www.google.com/search?q=site%3Asebi.gov.in+DRHP+{q}"],
-  ["ASCI ad rulings", "https://www.google.com/search?q=site%3Aascionline.in+{q}"], ["Reddit India discussions", "https://www.reddit.com/search/?q={q}+india"]];
-function links() {
-  const q = encodeURIComponent($("topic").value.trim() || "small business India");
-  $("links").innerHTML = SOURCES.map(([n, u]) => `<li><a href="${u.replace("{q}", q)}" target="_blank" rel="noopener">${esc(n)}</a></li>`).join("");
-}
-$("topic").addEventListener("input", links); links();
-
-const last = store.get("boot:last");
-if (last) { for (const k of ["site", "category", "city_tier", "goal", "seed"]) if (last.f[k]) $(k).value = last.f[k]; }
-
-// ---------- shopper side: many options in, a few best picks out ----------
-const F = { for: "", cat: "", tags: new Set() };
-let CAT = [];
-const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
-function score(it) {
-  let s = 0;
-  if (F.cat && it.category === F.cat) s += 3;
-  if (F.for && it.tags.includes(F.for)) s += 2;
-  for (const t of F.tags) if (it.tags.includes(t)) s += 2;
-  if (it.price != null) s += 0.5;           // a clear price helps a shopper decide
-  return s;
-}
-function card(it, best) {
-  const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
-  return `<a class="item${best ? " best" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener">
-    <div class="top"><span class="b">${esc(it.brand)}</span><span class="lab${it.zeroing ? " z" : ""}">${it.zeroing ? "Zeroing brand" : "Worth knowing · not a partner"}</span></div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span></a>`;
-}
-function showPicks() {
-  const budget = Number($("budget").value) || 0, sort = $("sort").value;
-  let list = CAT.filter((it) => (!F.cat || it.category === F.cat) && (!F.for || it.tags.includes(F.for)) &&
-    [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price < budget)));
-  const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
-    low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
-    brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
-  list.sort(by);
-  const z = list.filter((i) => i.zeroing), o = list.filter((i) => !i.zeroing);
-  // one best pick per brand, so a shopper sees range, not five versions of one thing
-  const seen = new Set(), best = [];
-  for (const it of z) if (!seen.has(it.brand) && best.length < 3) { seen.add(it.brand); best.push(it); }
-  const rest = z.filter((i) => !best.includes(i));
-  let h = "";
-  if (best.length) h += `<div class="grp"><h3>Best picks</h3>${best.map((i) => card(i, true)).join("")}</div>`;
-  if (rest.length) h += `<div class="grp"><h3>More from Zeroing brands (${rest.length})</h3>${rest.map((i) => card(i)).join("")}</div>`;
-  if (o.length) h += `<div class="grp"><h3>Also worth knowing (${o.length})</h3>${o.map((i) => card(i)).join("")}</div>`;
-  $("picks").innerHTML = h || `<p class="empty">Nothing matches all of that yet. Remove a filter, or raise the budget.</p>`;
-}
-document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  const k = g.dataset.k;
-  if (g.classList.contains("multi")) {
-    const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
-    on ? F.tags.add(b.dataset.v) : F.tags.delete(b.dataset.v);
-  } else {
-    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); F[k] = b.dataset.v;
-  }
-  showPicks();
-}));
-$("budget").addEventListener("change", showPicks); $("sort").addEventListener("change", showPicks);
-fetch("catalog.json").then((r) => r.json()).then((d) => { CAT = d.items; showPicks(); }).catch(() => { $("picks").innerHTML = `<p class="empty">Could not load the list. Check your connection.</p>`; });
-
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-</script>
+<script src="app.js"></script>
 </body>
 </html>

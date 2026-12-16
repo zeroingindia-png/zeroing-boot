@@ -68,6 +68,15 @@ pip install -r connector/requirements.txt
 
 **Safety:** the connector and the engine refuse local and private network addresses, download only text pages, and never log in anywhere. Competitors are studied from their public pages only.
 
+## Run it on your own computer
+
+```bash
+git clone https://github.com/zeroingindia-png/zeroing-boot && cd zeroing-boot
+python3 serve.py        # opens http://127.0.0.1:8080
+```
+
+The shopper side works offline. Brand checks use the engine in `app/config.js`: the public Boot engine by default, or your own (see below). A self-hosted Boot sends nothing back to Zeroing unless the founder ticks *Share an anonymous summary*. That is the only way data comes back, and it always asks first.
+
 ## The learning database (opt-in)
 
 When a founder ticks *Share an anonymous summary*, the engine stores:
@@ -88,6 +97,10 @@ npx wrangler deploy
 ```
 
 Then put the Worker's address in `app/config.js`.
+
+## Tests
+
+`bash tests/run_all.sh` runs the connector over MCP, the engine's checks, and 100 simulated users (shoppers from across India, overseas buyers, founders) in a real browser. It fails if anyone hits a dead end. GitHub runs it on every change. What the tests taught us is in [LEARNINGS.md](LEARNINGS.md).
 
 ## Licence
 
