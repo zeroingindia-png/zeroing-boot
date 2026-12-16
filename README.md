@@ -28,6 +28,8 @@ Use it four ways, all free:
 
 The checks run on the **Boot engine** (`worker/`), a Cloudflare Worker that fits the free tier. It reads only public pages, as text, at most 2 MB each, and caches them for a day.
 
+The live engine is at https://zeroing-boot.zeroingindia.workers.dev and is deployed by Cloudflare Workers Builds on every push to `main`.
+
 ## Skills for Claude
 
 `skills/` holds seven skills in the open SKILL.md format: `brand-core-team` (start here), `india-market-research`, `brand-standard-check`, `india-seo-keywords`, `brand-design-audit`, `honest-marketing-india` and `fact-desk`. Download the zip from Releases and add each one in Claude under Settings → Capabilities → Skills. Then ask: *"Run the Boot core team for my brand, <website>."*
