@@ -25,7 +25,7 @@ function brief(f, r) {
   const c = r.claims.slice(0, 8).map((x) => `- "${x.phrase}"`).join("\n") || "- none";
   const k = (r.kw?.ideas || []).slice(0, 15).join(", ") || "not collected";
   return `Act as the Boot by Zeroing core team for my small Indian brand (researcher, standards editor, search lead, design lead, marketing and rules lead, archivist).
-Where we sell now: ${r.url}${r.noSite ? " (no own website; review this page or channel and advise)" : ""}
+Where we sell now: ${r.url}${r.offline ? " (please read this site and check its title, description, headings, alt text and any claims that need proof)" : r.noSite ? " (no own website; review this page or channel and advise)" : ""}
 What we sell: ${f.category || "see website"} · Buyers: ${f.city_tier || "not said"} · 90-day goal: ${f.goal}
 Boot's quick check found:
 Website basics:
@@ -40,7 +40,7 @@ Read my website or shop page first. Then research my category in India and 3-5 c
 function render(f, r) {
   $("results").classList.remove("hidden");
   $("checked").textContent = `${r.url} · checked ${new Date(r.checked).toLocaleString("en-IN")}`;
-  $("audit").innerHTML = r.noSite ? `<p class="fix">${r.url === "no website yet" ? "No website yet, so we skipped this. Many brands start on Instagram or WhatsApp; your plan will cover whether and when a site is worth it." : "We don't read Instagram or marketplace pages, so we skipped this. Your plan in Claude or ChatGPT will review that page for you."}</p>` : r.audit.findings.length ? r.audit.findings.map((x) =>
+  $("audit").innerHTML = r.offline ? `<p class="fix">The quick scan is resting today. Open your plan below: Claude or ChatGPT will read your site and do this check for you.</p>` : r.noSite ? `<p class="fix">${r.url === "no website yet" ? "No website yet, so we skipped this. Many brands start on Instagram or WhatsApp; your plan will cover whether and when a site is worth it." : "We don't read Instagram or marketplace pages, so we skipped this. Your plan in Claude or ChatGPT will review that page for you."}</p>` : r.audit.findings.length ? r.audit.findings.map((x) =>
     `<div class="f"><span class="sev ${x.severity}">${x.severity}</span>${esc(x.finding)}<div class="fix">${esc(x.fix)}</div></div>`).join("")
     : `<p class="fix">No basic problems found on this page.</p>`;
   $("claims").innerHTML = r.claims.length ? r.claims.map((x) =>
@@ -49,7 +49,7 @@ function render(f, r) {
   const kw = r.kw;
   $("kw").innerHTML = kw && kw.ideas?.length
     ? `<div class="chips">${kw.ideas.slice(0, 40).map((i) => `<span>${esc(i)}</span>`).join("")}</div><p class="note">These are real searches, not how many. <a href="${esc(kw.check_demand)}" target="_blank" rel="noopener">Compare demand in Google Trends</a>.</p>`
-    : `<p class="fix">Add a search word above to see what shoppers type.</p>`;
+    : (f.seed ? `<p class="fix">See what India searches for "${esc(f.seed)}": <a href="https://trends.google.com/trends/explore?geo=IN&date=today%205-y&q=${encodeURIComponent(f.seed)}" target="_blank" rel="noopener">Google Trends, India</a>. Your plan will add the full keyword list.</p>` : `<p class="fix">Add a search word above to see what shoppers type.</p>`);
   const b = brief(f, r);
   $("toClaude").href = "https://claude.ai/new?q=" + encodeURIComponent(b);
   $("toGPT").href = "https://chatgpt.com/?q=" + encodeURIComponent(b);
@@ -63,17 +63,18 @@ $("form").addEventListener("submit", async (e) => {
   f.goal = $("goal").value;
   $("err").classList.add("hidden");
   const raw = f.site.trim();
-  const noSite = !raw || /instagram\.com|wa\.me|whatsapp|amazon\.|flipkart\.|meesho\.|myntra\.|nykaa\.|etsy\.|^@/i.test(raw);
-  if (!ENGINE) { $("err").textContent = "The free engine is not connected yet."; $("err").classList.remove("hidden"); return; }
+  const offline = !ENGINE;   // without the engine, Claude or ChatGPT reads the site instead
+  const noSite = offline || !raw || /instagram\.com|wa\.me|whatsapp|amazon\.|flipkart\.|meesho\.|myntra\.|nykaa\.|etsy\.|^@/i.test(raw);
   $("go").disabled = true; $("go").textContent = "Checking…";
   try {
     const empty = { url: raw || "no website yet", checked: new Date().toISOString(), audit: { findings: [] }, claims: [], channel: raw || "none" };
-    const [r, kw] = await Promise.all([noSite ? Promise.resolve(empty) : api("/api/check", { url: raw }), f.seed ? api("/api/keywords", { seed: f.seed, expand: true }).catch(() => null) : null]);
+    const [r, kw] = await Promise.all([noSite ? Promise.resolve(empty) : api("/api/check", { url: raw }), f.seed && !offline ? api("/api/keywords", { seed: f.seed, expand: true }).catch(() => null) : null]);
+    r.offline = offline && !!raw && !/instagram\.com|wa\.me|whatsapp|amazon\.|flipkart\.|meesho\.|myntra\.|nykaa\.|etsy\.|^@/i.test(raw);
     r.noSite = noSite;
     r.kw = kw;
     store.set("boot:last", { f, r });
     render(f, r);
-    if ($("consent").checked) {
+    if ($("consent").checked && !offline) {
       const s = await api("/api/share", { consent: true, site: r.url, category: f.category, city_tier: f.city_tier, goal: f.goal,
         high: r.audit.findings.filter((x) => x.severity === "high").length, medium: r.audit.findings.filter((x) => x.severity === "medium").length,
         claim_types: [...new Set(r.claims.map((x) => typeOf(x.phrase)))], seed: f.seed }).catch(() => null);
@@ -172,6 +173,7 @@ $("budget").addEventListener("change", showPicks); $("sort").addEventListener("c
 fetch("catalog.json").then((r) => r.json()).then((d) => { CAT = d.items; showPicks(); }).catch(() => { $("picks").innerHTML = `<p class="empty">Could not load the list. Check your connection.</p>`; });
 
 
+if (!ENGINE) $("consent").closest("label").classList.add("hidden");   // nothing can be shared until the engine is live
 // ---------- app shell: tabs, sheets, first-open choice (Apple patterns) ----------
 const TABS = ["find", "check", "more"];
 function go(tab, push = true) {
