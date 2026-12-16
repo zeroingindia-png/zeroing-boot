@@ -61,6 +61,22 @@ button[disabled]{opacity:.5;cursor:wait}
 @media (max-width:520px){.links{columns:1}}
 .links li{margin:4px 0}
 footer{padding:30px 0 48px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.big{font:900 clamp(28px,7vw,44px)/1.05 Satoshi,system-ui;letter-spacing:-.025em;margin:8px 0 14px}
+.filters{margin-top:18px}
+.fg{margin-top:14px}.fl{display:block;font-weight:500;font-size:14px;margin-bottom:6px}
+.seg{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.seg.wr{flex-wrap:wrap}
+.seg button{min-height:40px;padding:8px 14px;font:500 14px "General Sans",system-ui,sans-serif;border-radius:999px;border:1px solid var(--line);background:#fffdf8;color:var(--ink);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grp{margin-top:26px}.grp h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;margin-bottom:8px}
+.item{display:block;border:1px solid var(--line);border-radius:var(--r);background:#fffdf8;padding:16px;margin-top:10px;text-decoration:none}
+.item.best{border-color:var(--ink);border-width:1.5px}
+.item .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.item .b{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.item .lab{font-size:12px;color:var(--muted);white-space:nowrap}.item .lab.z{color:var(--red)}
+.item .n{font-weight:600;font-size:17px;margin-top:4px}.item .w{font-size:14px;color:#3b3830;margin-top:2px}
+.item .pr{font-weight:600;margin-top:8px}.item .pr small{font-weight:400;color:var(--muted);margin-left:6px}
+.item .go{display:inline-block;margin-top:8px;font-size:14px;font-weight:600;text-decoration:underline}
+.empty{margin-top:20px;color:var(--muted)}
 .hidden{display:none}
 </style>
 </head>
@@ -68,11 +84,30 @@ footer{padding:30px 0 48px;font-size:13px;color:var(--muted);border-top:1px soli
 <div class="wrap">
 <header>
   <a class="mark" href="#top" aria-label="Boot by Zeroing">Boot<i></i><small>by Zeroing</small></a>
-  <nav><a href="#tools">Tools</a><a href="#privacy">Privacy</a></nav>
+  <nav><a href="#find">Find</a><a href="#top">For brands</a><a href="#privacy">Privacy</a></nav>
 </header>
 
+<section id="find">
+  <h1>Something good, made by a small Indian brand.</h1>
+  <p class="lede">Tell us who it's for and what matters. Boot narrows a long list down to a few best picks, and every button takes you to the brand's own shop.</p>
+  <div class="filters">
+    <div class="fg"><span class="fl">For</span><div class="seg" data-k="for">
+      <button type="button" data-v="" aria-pressed="true">Anyone</button><button type="button" data-v="for-me" aria-pressed="false">Myself</button><button type="button" data-v="gift" aria-pressed="false">A gift</button></div></div>
+    <div class="fg"><span class="fl">What</span><div class="seg wr" data-k="cat">
+      <button type="button" data-v="" aria-pressed="true">Everything</button><button type="button" data-v="Skincare" aria-pressed="false">Skincare</button><button type="button" data-v="Clothing" aria-pressed="false">Clothing</button><button type="button" data-v="Accessories" aria-pressed="false">Sunglasses</button><button type="button" data-v="Food" aria-pressed="false">Food and drink</button><button type="button" data-v="Home" aria-pressed="false">Home</button></div></div>
+    <div class="fg"><span class="fl">What matters</span><div class="seg wr multi" data-k="tags">
+      <button type="button" data-v="made-in-india" aria-pressed="false">Made in India</button><button type="button" data-v="handloom" aria-pressed="false">Handloom</button><button type="button" data-v="ingredients-listed" aria-pressed="false">Every ingredient listed</button><button type="button" data-v="indian-weather" aria-pressed="false">For Indian weather</button><button type="button" data-v="unisex" aria-pressed="false">Unisex</button><button type="button" data-v="upcycled" aria-pressed="false">Upcycled</button></div></div>
+    <div class="row">
+      <div><label for="budget">Budget</label><select id="budget"><option value="">Any</option><option value="600">Under ₹600</option><option value="2000">Under ₹2,000</option><option value="4000">Under ₹4,000</option></select></div>
+      <div><label for="sort">Sort by</label><select id="sort"><option value="best">Best match</option><option value="low">Price, low to high</option><option value="high">Price, high to low</option><option value="brand">Brand, A to Z</option></select></div>
+    </div>
+  </div>
+  <div id="picks"></div>
+  <p class="note">Zeroing brands are marked. "Worth knowing" brands are ones we admire; we are not partners and earn nothing from them. Prices as shown on each brand's site on the date listed; check the shop before you buy.</p>
+</section>
+
 <section id="top">
-  <h1>The core team your brand can't afford yet. Free.</h1>
+  <h2 class="big">For brands: the core team your brand can't afford yet. Free.</h2>
   <p class="lede">Boot checks your website, your claims and the words your shoppers search, the way a researcher, an editor, a search lead and a designer would. Then it hands everything to Claude or ChatGPT to write your full plan. Made in India for small Indian brands, and open source.</p>
   <ul class="team" aria-label="Who is on your team">
     <li><h3>Researcher</h3><span>Market, shoppers and competitors, with a link for every fact.</span></li>
@@ -263,6 +298,58 @@ $("topic").addEventListener("input", links); links();
 
 const last = store.get("boot:last");
 if (last) { for (const k of ["site", "category", "city_tier", "goal", "seed"]) if (last.f[k]) $(k).value = last.f[k]; }
+
+// ---------- shopper side: many options in, a few best picks out ----------
+const F = { for: "", cat: "", tags: new Set() };
+let CAT = [];
+const rupees = (n) => "₹" + Number(n).toLocaleString("en-IN");
+function score(it) {
+  let s = 0;
+  if (F.cat && it.category === F.cat) s += 3;
+  if (F.for && it.tags.includes(F.for)) s += 2;
+  for (const t of F.tags) if (it.tags.includes(t)) s += 2;
+  if (it.price != null) s += 0.5;           // a clear price helps a shopper decide
+  return s;
+}
+function card(it, best) {
+  const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
+  return `<a class="item${best ? " best" : ""}" href="${esc(it.url)}" target="_blank" rel="noopener">
+    <div class="top"><span class="b">${esc(it.brand)}</span><span class="lab${it.zeroing ? " z" : ""}">${it.zeroing ? "Zeroing brand" : "Worth knowing · not a partner"}</span></div>
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span></a>`;
+}
+function showPicks() {
+  const budget = Number($("budget").value) || 0, sort = $("sort").value;
+  let list = CAT.filter((it) => (!F.cat || it.category === F.cat) && (!F.for || it.tags.includes(F.for)) &&
+    [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price < budget)));
+  const by = { best: (a, b) => score(b) - score(a) || (a.price ?? 1e9) - (b.price ?? 1e9),
+    low: (a, b) => (a.price ?? 1e9) - (b.price ?? 1e9), high: (a, b) => (b.price ?? -1) - (a.price ?? -1),
+    brand: (a, b) => a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name) }[sort];
+  list.sort(by);
+  const z = list.filter((i) => i.zeroing), o = list.filter((i) => !i.zeroing);
+  // one best pick per brand, so a shopper sees range, not five versions of one thing
+  const seen = new Set(), best = [];
+  for (const it of z) if (!seen.has(it.brand) && best.length < 3) { seen.add(it.brand); best.push(it); }
+  const rest = z.filter((i) => !best.includes(i));
+  let h = "";
+  if (best.length) h += `<div class="grp"><h3>Best picks</h3>${best.map((i) => card(i, true)).join("")}</div>`;
+  if (rest.length) h += `<div class="grp"><h3>More from Zeroing brands (${rest.length})</h3>${rest.map((i) => card(i)).join("")}</div>`;
+  if (o.length) h += `<div class="grp"><h3>Also worth knowing (${o.length})</h3>${o.map((i) => card(i)).join("")}</div>`;
+  $("picks").innerHTML = h || `<p class="empty">Nothing matches all of that yet. Remove a filter, or raise the budget.</p>`;
+}
+document.querySelectorAll(".seg").forEach((g) => g.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  const k = g.dataset.k;
+  if (g.classList.contains("multi")) {
+    const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+    on ? F.tags.add(b.dataset.v) : F.tags.delete(b.dataset.v);
+  } else {
+    g.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b)); F[k] = b.dataset.v;
+  }
+  showPicks();
+}));
+$("budget").addEventListener("change", showPicks); $("sort").addEventListener("change", showPicks);
+fetch("catalog.json").then((r) => r.json()).then((d) => { CAT = d.items; showPicks(); }).catch(() => { $("picks").innerHTML = `<p class="empty">Could not load the list. Check your connection.</p>`; });
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
