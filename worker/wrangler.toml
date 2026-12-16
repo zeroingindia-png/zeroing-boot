@@ -10,3 +10,6 @@ compatibility_date = "2026-12-01"
 binding = "DB"
 database_name = "boot-learning"
 database_id = "1ded9eed-4acd-41d8-bbfc-94abb984b728"
+
+[ai]
+binding = "AI"
