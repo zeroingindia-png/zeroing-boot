@@ -135,11 +135,19 @@ function sustainability(text) {
   return { status: "missing", evidence: [], why: "Says nothing about materials, packaging or care.", ask: "What is it packed in, and how should it be cared for or disposed of?" };
 }
 
+// The MRP a page states. A labelled "MRP" line (often "M.R.P. (incl. of all taxes) - 3500") wins over
+// "regular price" or "was", which many shops print as the selling price.
+function mrpOf(text) {
+  const num = String.raw`(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)`;
+  return new RegExp(String.raw`\bm\.?\s?r\.?\s?p\.?(?:\s*\([^)]{0,40}\))?\s*[:\-]?\s*` + num, "i").exec(text)
+    || new RegExp(String.raw`(?:was|original price|regular price)\s*:?\s*` + num, "i").exec(text);
+}
+
 function price(text, f) {
   const flags = [];
   const urgency = find(text, /only \d+ left|hurry|ends (today|tonight|in \d)|limited[- ]time|last chance|selling fast|\d+ (people|others) (are )?(viewing|bought|looking)/i, 1);
   if (urgency.length) flags.push({ ...urgency[0], note: "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines." });
-  const mrp = /(?:mrp|was|original price|regular price|m\.r\.p\.?)\s*:?\s*(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)/i.exec(text);
+  const mrp = mrpOf(text);
   let discount = null;
   if (mrp && f.price) {
     const m = Number(mrp[1].replace(/,/g, ""));
@@ -237,7 +245,7 @@ export function labelDetails(text) {
 }
 
 export function priceDetails(text, f) {
-  const mrp = /(?:mrp|m\.r\.p\.?|was|original price|regular price)\s*:?\s*(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)/i.exec(text);
+  const mrp = mrpOf(text);
   const m = mrp ? Number(mrp[1].replace(/,/g, "")) : null;
   const pct = /(\d{1,2})\s?%\s?off/i.exec(text);
   return {
