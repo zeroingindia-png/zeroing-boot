@@ -11,3 +11,4 @@ trap 'kill $ME $HS 2>/dev/null || true' EXIT
 python3 tests/run_personas.py
 python3 tests/check_personas.py
 python3 tests/test_product_ui.py
+python3 tests/test_ux.py
