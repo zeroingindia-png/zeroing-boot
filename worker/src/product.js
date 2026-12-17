@@ -137,24 +137,28 @@ function sustainability(text) {
 
 // The MRP a page states. A labelled "MRP" line (often "M.R.P. (incl. of all taxes) - 3500") wins over
 // "regular price" or "was", which many shops print as the selling price.
-// Only near the product itself: related products and "you may also like" rows carry their own MRPs.
-function nearProduct(text, f) {
-  const key = (f && f.name ? f.name : "").split(/[|\u2013\u2014]/)[0].trim().slice(0, 30);
-  const at = key ? text.toLowerCase().indexOf(key.toLowerCase()) : -1;
-  return at === -1 ? text.slice(0, 2500) : text.slice(Math.max(0, at - 200), at + 1500);
+// Where to look for an MRP. A labelled "M.R.P." line is specific to this product wherever it sits, so the whole
+// product part of the page is searched for it. "Regular price" and "was" also appear on related-product cards,
+// so those are read only next to this product's own selling price.
+function nearPrice(text, f) {
+  if (!f || !f.price) return text.slice(0, 2500);
+  const n = Math.round(f.price), forms = [n.toLocaleString("en-IN"), String(n)];
+  let at = -1;
+  for (const v of forms) { const i = text.indexOf(v); if (i !== -1 && (at === -1 || i < at)) at = i; }
+  return at === -1 ? text.slice(0, 2500) : text.slice(Math.max(0, at - 300), at + 300);
 }
 
-function mrpOf(text) {
+function mrpOf(text, f) {
   const num = String.raw`(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)`;
   return new RegExp(String.raw`\bm\.?\s?r\.?\s?p\.?(?:\s*\([^)]{0,40}\))?\s*[:\-]?\s*` + num, "i").exec(text)
-    || new RegExp(String.raw`(?:was|original price|regular price)\s*:?\s*` + num, "i").exec(text);
+    || new RegExp(String.raw`(?:was|original price|regular price)\s*:?\s*` + num, "i").exec(f ? nearPrice(text, f) : text);
 }
 
 function price(text, f) {
   const flags = [];
   const urgency = find(text, /only \d+ left|hurry|ends (today|tonight|in \d)|limited[- ]time|last chance|selling fast|\d+ (people|others) (are )?(viewing|bought|looking)/i, 1);
   if (urgency.length) flags.push({ ...urgency[0], note: "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines." });
-  const mrp = mrpOf(nearProduct(text, f));
+  const mrp = mrpOf(text, f);
   let discount = null;
   if (mrp && f.price) {
     const m = Number(mrp[1].replace(/,/g, ""));
@@ -222,11 +226,11 @@ export function productCheck(url, p) {
 const LABEL = [
   ["maker", "Maker or marketer, with address", /(manufactured|marketed|packed|imported) by\s*[:\-]?\s*[A-Z][^.\n]{6,120}/i],
   ["origin", "Country of origin", /country of origin\s*[:\-]?\s*[a-z ]{3,30}|made in india/i],
-  ["quantity", "Net quantity", /\bnet\s*(qty|quantity|wt|weight|content|vol(ume)?)\.?\s*[:\-]?\s*\d+(\.\d+)?\s*(g|gm|kg|ml|l|pcs|pieces|units?)\b/i],
+  ["quantity", "Net quantity", /\bnet\s*(qty|quantity|wt|weight|content|vol(ume)?)\.?\s*[:\-]?\s*\d+(\.\d+)?\s*(g|gm|kg|ml|l|pcs|pieces?|units?|sets?|pairs?|items?|nos?\.?|[A-Za-z]{3,20})\b/i],
   ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|inclusive of all taxes/i],
   ["best_before", "Best before or expiry", /best before|use before|expiry|expires|shelf life|\bexp\.?\s*date|\bmfg\.?\s*date|date of manufacture/i],
   ["care", "Customer care contact", /customer care|consumer care|grievance officer|support@|care@|helpline|\+91[\s-]?\d{5}[\s-]?\d{5}/i],
-  ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]\s*[A-Za-z]{3,}|\binci\b|\b(composition|materials?|fabric)\s*[:\-]\s*[A-Za-z]{3,}|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
+  ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]\s*[A-Za-z]{3,}|\binci\b|\b(composition|materials?|fabric)\s*[:\-]\s*[A-Za-z][^.\n]{2,60}|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
 ];
 const LICENCES = [
   ["FSSAI", /fssai[^0-9]{0,30}(\d{14})/i, (n) => "https://foscos.fssai.gov.in/"],
@@ -252,7 +256,7 @@ export function labelDetails(text) {
 }
 
 export function priceDetails(text, f) {
-  const mrp = mrpOf(nearProduct(text, f));
+  const mrp = mrpOf(text, f);
   const m = mrp ? Number(mrp[1].replace(/,/g, "")) : null;
   const pct = /(\d{1,2})\s?%\s?off/i.exec(text);
   return {
@@ -263,7 +267,7 @@ export function priceDetails(text, f) {
     prior_price_shown: /lowest price (in|over) the (last|past) 30 days|30[- ]day (lowest|prior) price/i.test(text),
     shipping_note: (/free (shipping|delivery)/i.exec(text) || [""])[0],
     cod: /cash on delivery|\bcod\b/i.test(text),
-    returns: (/(\d{1,2})[- ]day (easy )?(returns?|exchange|replacement)/i.exec(text) || [""])[0],
+    returns: (/(\d{1,2})[- ]days? (easy |free |hassle[- ]free )?(returns?|exchange|replacement)/i.exec(text) || [""])[0],
   };
 }
 

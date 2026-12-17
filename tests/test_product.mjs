@@ -45,3 +45,20 @@ const lab = labelDetails(pageText);
 assert.ok(lab.items.find((i) => i.key === "quantity").found && lab.items.find((i) => i.key === "maker").found);
 assert.equal(lab.licences[0].name, "FSSAI");
 console.log("label and AI guard: ok");
+
+// MRP: a labelled M.R.P. line far down the page is this product's; a "Regular price" on a related card is not.
+{
+  const { parse } = await import("../worker/src/index.js");
+  const { productCheck } = await import("../worker/src/product.js");
+  const ld = (p) => `<script type="application/ld+json">{"@type":"Product","name":"Bloom Kurta","offers":{"price":"${p}","priceCurrency":"INR"}}</script>`;
+  const filler = "<p>" + "Soft cotton, printed by hand. ".repeat(120) + "</p>";
+  const far = productCheck("https://shop.example.in/p/bloom", parse(`<html><main><h1>Bloom Kurta</h1><p>Sale price ₹ 1,900</p>${filler}<p>Net Qty - 1 Kurta. 15-Day Free Returns. Material - Hand Block Printed Cotton. M.R.P.(incl. of all Taxes) - 3500</p></main>${ld(1900)}</html>`));
+  if (far.pricing.mrp !== 3500 || far.pricing.discount_pct !== 46) throw new Error("labelled MRP far down the page was missed: " + JSON.stringify(far.pricing));
+  const q = far.label.items.find((i) => i.key === "quantity"), ing = far.label.items.find((i) => i.key === "ingredients");
+  if (!q.found) throw new Error("Net Qty - 1 Kurta not counted");
+  if (!/Block Printed Cotton/.test(ing.quote)) throw new Error("material line cut short: " + ing.quote);
+  if (!far.pricing.returns) throw new Error("15-Day Free Returns not read");
+  const related = productCheck("https://shop.example.in/p/bloom", parse(`<html><main><h1>Bloom Kurta</h1><p>Sale price ₹ 1,900</p>${filler}<h3>You may also like</h3><p>Waves Set Sale price ₹ 4,230 Regular price ₹ 4,700</p></main>${ld(1900)}</html>`));
+  if (related.pricing.discount_pct) throw new Error("related product's regular price read as this product's MRP");
+  console.log("MRP and label details: ok");
+}
