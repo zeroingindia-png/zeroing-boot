@@ -14,7 +14,7 @@
    "save a wishlist",
    "see it in a store near me"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -50,8 +50,8 @@
    "save a wishlist",
    "wedding return gifts in bulk"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -70,7 +70,7 @@
    "Bengali interface",
    "Hindi interface"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -89,7 +89,7 @@
    "festival gifting (Diwali, Eid, Christmas, Onam)",
    "fragrance-free for sensitive skin"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -126,8 +126,8 @@
    "Hindi interface",
    "Tamil interface"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 27,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -144,7 +144,7 @@
    "vegan only",
    "save a wishlist"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -160,8 +160,8 @@
    "men's grooming",
    "under ₹300"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -178,8 +178,8 @@
    "under ₹300",
    "compare two products"
   ],
-  "results": 16,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -198,7 +198,7 @@
    "ships to my pincode",
    "under ₹300"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -216,8 +216,8 @@
    "Hindi interface",
    "men's grooming"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -234,7 +234,7 @@
    "fragrance-free for sensitive skin",
    "kids"
   ],
-  "results": 2,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -253,8 +253,8 @@
    "men's grooming",
    "ships to my pincode"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -273,8 +273,8 @@
    "compare two products",
    "ships to my pincode"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -293,7 +293,7 @@
    "reviews from real buyers",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -311,8 +311,8 @@
    "Tamil interface",
    "compare two products"
   ],
-  "results": 16,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -331,8 +331,8 @@
    "pay cash on delivery",
    "plus sizes"
   ],
-  "results": 10,
-  "zeroing": 10,
+  "results": 47,
+  "zeroing": 23,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -353,11 +353,9 @@
    "plus sizes",
    "Bengali interface"
   ],
-  "results": 1,
-  "zeroing": 1,
-  "best": [
-   "Ampor"
-  ]
+  "results": 12,
+  "zeroing": 0,
+  "best": []
  },
  {
   "id": 20,
@@ -371,7 +369,7 @@
    "plus sizes",
    "fragrance-free for sensitive skin"
   ],
-  "results": 2,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -389,7 +387,7 @@
    "plus sizes",
    "Tamil interface"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -408,7 +406,7 @@
    "compare two products",
    "plus sizes"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -424,8 +422,8 @@
    "kids",
    "pay cash on delivery"
   ],
-  "results": 16,
-  "zeroing": 11,
+  "results": 48,
+  "zeroing": 24,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -444,7 +442,7 @@
    "compare two products",
    "Tamil interface"
   ],
-  "results": 2,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -460,8 +458,8 @@
    "see it in a store near me",
    "under ₹300"
   ],
-  "results": 10,
-  "zeroing": 10,
+  "results": 47,
+  "zeroing": 23,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -480,8 +478,8 @@
    "fragrance-free for sensitive skin",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -498,7 +496,7 @@
    "wedding return gifts in bulk",
    "under ₹300"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -517,8 +515,8 @@
    "compare two products",
    "vegan only"
   ],
-  "results": 18,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "Vedi Kade",
    "INDSO",
@@ -539,8 +537,8 @@
    "Tamil interface",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 2,
-  "zeroing": 1,
+  "results": 5,
+  "zeroing": 4,
   "best": [
    "Vedi Kade"
   ]
@@ -559,7 +557,7 @@
    "men's grooming",
    "plus sizes"
   ],
-  "results": 8,
+  "results": 32,
   "zeroing": 8,
   "best": [
    "INDSO"
@@ -580,8 +578,8 @@
    "save a wishlist",
    "vegan only"
   ],
-  "results": 16,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -602,8 +600,8 @@
    "vegan only",
    "compare two products"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -620,8 +618,8 @@
    "plus sizes",
    "wedding return gifts in bulk"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -641,8 +639,8 @@
    "reviews from real buyers",
    "fragrance-free for sensitive skin"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -659,8 +657,8 @@
    "wedding return gifts in bulk",
    "pay cash on delivery"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -699,8 +697,8 @@
    "men's grooming",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -720,8 +718,8 @@
    "plus sizes",
    "save a wishlist"
   ],
-  "results": 18,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Ampor",
@@ -760,7 +758,7 @@
    "ships to my pincode",
    "compare two products"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -776,7 +774,7 @@
    "Tamil interface",
    "plus sizes"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -812,8 +810,8 @@
    "Bengali interface",
    "Tamil interface"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -830,7 +828,7 @@
    "pay cash on delivery",
    "kids"
   ],
-  "results": 8,
+  "results": 32,
   "zeroing": 8,
   "best": [
    "INDSO"
@@ -850,8 +848,8 @@
    "Tamil interface",
    "fragrance-free for sensitive skin"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -870,8 +868,8 @@
    "festival gifting (Diwali, Eid, Christmas, Onam)",
    "Bengali interface"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -888,7 +886,7 @@
    "reviews from real buyers",
    "Bengali interface"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -906,8 +904,8 @@
    "see it in a store near me",
    "wedding return gifts in bulk"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -926,7 +924,7 @@
    "save a wishlist",
    "plus sizes"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -944,8 +942,8 @@
    "Bengali interface",
    "festival gifting (Diwali, Eid, Christmas, Onam)"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -962,8 +960,8 @@
    "pay cash on delivery",
    "kids"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -980,8 +978,8 @@
    "reviews from real buyers",
    "compare two products"
   ],
-  "results": 16,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -1000,7 +998,7 @@
    "pay cash on delivery",
    "wedding return gifts in bulk"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -1016,7 +1014,7 @@
    "under ₹300",
    "kids"
   ],
-  "results": 3,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -1035,7 +1033,7 @@
    "reviews from real buyers",
    "wedding return gifts in bulk"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -1054,8 +1052,8 @@
    "lead time and capacity",
    "product certificates for import"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -1094,8 +1092,8 @@
    "GST invoice and export papers",
    "private label"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -1115,8 +1113,8 @@
    "sample order",
    "lead time and capacity"
   ],
-  "results": 1,
-  "zeroing": 1,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "Ampor"
   ]
@@ -1136,7 +1134,7 @@
    "product certificates for import",
    "catalogue PDF"
   ],
-  "results": 2,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -1153,8 +1151,8 @@
    "product certificates for import",
    "private label"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -1174,8 +1172,8 @@
    "lead time and capacity",
    "GST invoice and export papers"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -1193,8 +1191,8 @@
    "private label",
    "lead time and capacity"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -1214,7 +1212,7 @@
    "pricing in USD/AED/GBP",
    "product certificates for import"
   ],
-  "results": 1,
+  "results": 24,
   "zeroing": 0,
   "best": []
  },
@@ -1231,8 +1229,8 @@
    "wholesale price and minimum order",
    "pricing in USD/AED/GBP"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -1252,8 +1250,8 @@
    "pricing in USD/AED/GBP",
    "wholesale price and minimum order"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -1271,8 +1269,8 @@
    "sample order",
    "product certificates for import"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
@@ -1292,8 +1290,8 @@
    "product certificates for import",
    "ships internationally"
   ],
-  "results": 4,
-  "zeroing": 2,
+  "results": 30,
+  "zeroing": 6,
   "best": [
    "Vedi Kade"
   ]
@@ -1313,8 +1311,8 @@
    "wholesale price and minimum order",
    "pricing in USD/AED/GBP"
   ],
-  "results": 17,
-  "zeroing": 11,
+  "results": 52,
+  "zeroing": 28,
   "best": [
    "INDSO",
    "Vedi Kade",
@@ -1336,8 +1334,8 @@
    "ships internationally",
    "sample order"
   ],
-  "results": 8,
-  "zeroing": 8,
+  "results": 35,
+  "zeroing": 11,
   "best": [
    "INDSO"
   ]
