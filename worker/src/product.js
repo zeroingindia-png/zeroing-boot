@@ -137,6 +137,13 @@ function sustainability(text) {
 
 // The MRP a page states. A labelled "MRP" line (often "M.R.P. (incl. of all taxes) - 3500") wins over
 // "regular price" or "was", which many shops print as the selling price.
+// Only near the product itself: related products and "you may also like" rows carry their own MRPs.
+function nearProduct(text, f) {
+  const key = (f && f.name ? f.name : "").split(/[|\u2013\u2014]/)[0].trim().slice(0, 30);
+  const at = key ? text.toLowerCase().indexOf(key.toLowerCase()) : -1;
+  return at === -1 ? text.slice(0, 2500) : text.slice(Math.max(0, at - 200), at + 1500);
+}
+
 function mrpOf(text) {
   const num = String.raw`(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)`;
   return new RegExp(String.raw`\bm\.?\s?r\.?\s?p\.?(?:\s*\([^)]{0,40}\))?\s*[:\-]?\s*` + num, "i").exec(text)
@@ -147,7 +154,7 @@ function price(text, f) {
   const flags = [];
   const urgency = find(text, /only \d+ left|hurry|ends (today|tonight|in \d)|limited[- ]time|last chance|selling fast|\d+ (people|others) (are )?(viewing|bought|looking)/i, 1);
   if (urgency.length) flags.push({ ...urgency[0], note: "Urgency must be true at that moment; false urgency is a dark pattern under India's 2023 CCPA guidelines." });
-  const mrp = mrpOf(text);
+  const mrp = mrpOf(nearProduct(text, f));
   let discount = null;
   if (mrp && f.price) {
     const m = Number(mrp[1].replace(/,/g, ""));
@@ -196,7 +203,7 @@ export function productCheck(url, p) {
   const thin = text.length < 600;
   return {
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
-    label: labelDetails(text), pricing: priceDetails(text, f),
+    label: labelDetails(text), pricing: priceDetails(body, f),
     guidelines,
     questions: guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })),
     limits: [
@@ -245,7 +252,7 @@ export function labelDetails(text) {
 }
 
 export function priceDetails(text, f) {
-  const mrp = mrpOf(text);
+  const mrp = mrpOf(nearProduct(text, f));
   const m = mrp ? Number(mrp[1].replace(/,/g, "")) : null;
   const pct = /(\d{1,2})\s?%\s?off/i.exec(text);
   return {
