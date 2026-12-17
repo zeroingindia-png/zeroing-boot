@@ -207,7 +207,7 @@ export function productCheck(url, p) {
   const thin = text.length < 600;
   return {
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
-    label: labelDetails(text), pricing: priceDetails(body, f),
+    label: labelDetails(text, f), pricing: priceDetails(body, f),
     guidelines,
     questions: guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })),
     limits: [
@@ -241,8 +241,14 @@ const LICENCES = [
   ["Handloom Mark", /handloom mark[^.\n]{0,40}/i, () => "https://handloommark.gov.in/"],
 ];
 
-export function labelDetails(text) {
+// Best-before dates are required on food, cosmetics and other goods that go off, not on clothes, bags or homeware.
+const PERISHABLE = /\b(ingredients?|fssai|edible|food|tea|coffee|chocolate|sauce|spice|masala|honey|ghee|snack|cream|gel|serum|lotion|shampoo|soap|oil|balm|cosmetic|skin ?care|face wash|sunscreen|net (wt|weight|vol))\b/i;
+const DURABLE = /\b(kurta|saree|sari|shirt|dress|skirt|pants|trousers|top|jacket|dupatta|stole|scarf|bag|wallet|belt|sunglasses|cushion|rug|mug|plate|bowl|vase|lamp|journal|notebook|fabric|cotton|linen|silk|wool|leather|brass|copper|ceramic|wood(en)?)\b/i;
+
+export function labelDetails(text, f = {}) {
+  const durable = DURABLE.test(f.name || "") && !PERISHABLE.test(f.name || "");
   const items = LABEL.map(([key, name, re]) => {
+    if (key === "best_before" && durable) return { key, name, found: null, na: true, quote: "Not needed for this kind of product." };
     const m = re.exec(text);
     return { key, name, found: Boolean(m), quote: m ? m[0].replace(/\s+/g, " ").trim().slice(0, 110) : "" };
   });
@@ -251,7 +257,7 @@ export function labelDetails(text) {
     const m = re.exec(text);
     if (m) licences.push({ name, value: m[0].slice(0, 80), quote: snippet(text, m.index, m[0].length), check_at: link(m) });
   }
-  return { items, shown: items.filter((i) => i.found).length, of: items.length, licences,
+  return { items, shown: items.filter((i) => i.found).length, of: items.filter((i) => !i.na).length, licences,
     note: "Marketplace listings must show the seller, maker or importer, country of origin, MRP and a grievance contact (Consumer Protection (E-Commerce) Rules, 2020, and the Legal Metrology packaging rules)." };
 }
 

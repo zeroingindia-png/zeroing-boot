@@ -258,7 +258,7 @@ function renderProduct(r) {
   ].join("");
   const ok = '<svg viewBox="0 0 24 24" class="y" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', no = '<svg viewBox="0 0 24 24" class="n" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>';
   $("plabelnote").textContent = lab.note || "";
-  $("plabel").innerHTML = lab.items.map((i) => `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}</div>`).join("");
+  $("plabel").innerHTML = lab.items.map((i) => i.na ? `<div class="chk na"><span class="na-dot" aria-hidden="true">–</span><b>${esc(i.name)}<span class="sr"> not needed</span></b><p>${esc(i.quote)}</p></div>` : `<div class="chk">${i.found ? ok : no}<b>${esc(i.name)}<span class="sr"> ${i.found ? "shown" : "not shown on the page"}</span></b>${i.found ? `<p>${esc(i.quote)}</p>` : "<p>Not shown on the page.</p>"}</div>`).join("");
   $("plic").innerHTML = "<h3>Licence and registration numbers</h3>" + (lab.licences.length ? lab.licences.map((l) => `<div class="chk">${ok}<b>${esc(l.name)}: ${esc(l.value)}</b><p><a href="${esc(l.check_at)}" target="_blank" rel="noopener">Check it on the official site</a></p></div>`).join("") : '<p class="fix">No licence or registration number found on the page. Food needs an FSSAI number; cosmetics a manufacturing licence; Ayurvedic products an AYUSH licence.</p>');
   const yn = (b) => (b ? "Yes" : "Not shown");
   $("pprice").innerHTML = [["Price", pr.price ? "₹" + pr.price.toLocaleString("en-IN") : "Not shown"], ["MRP", pr.mrp ? "₹" + pr.mrp.toLocaleString("en-IN") : "Not shown"], ["Discount", pr.discount_pct ? pr.discount_pct + "%" : "None shown"],

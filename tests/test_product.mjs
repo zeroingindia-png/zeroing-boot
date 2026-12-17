@@ -62,3 +62,13 @@ console.log("label and AI guard: ok");
   if (related.pricing.discount_pct) throw new Error("related product's regular price read as this product's MRP");
   console.log("MRP and label details: ok");
 }
+{
+  const { parse } = await import("../worker/src/index.js");
+  const { productCheck } = await import("../worker/src/product.js");
+  const page = (name) => `<html><main><h1>${name}</h1><p>Sale price ₹ 900. ${"Made by hand. ".repeat(80)}</p></main><script type="application/ld+json">{"@type":"Product","name":"${name}","offers":{"price":"900","priceCurrency":"INR"}}</script></html>`;
+  const kurta = productCheck("https://s.example.in/p/k", parse(page("Bloom Cotton Kurta")));
+  if (!kurta.label.items.find((i) => i.key === "best_before").na || kurta.label.of !== 6) throw new Error("best-before should not apply to a kurta");
+  const gel = productCheck("https://s.example.in/p/g", parse(page("Turmeric Milk Gel")));
+  if (gel.label.items.find((i) => i.key === "best_before").na) throw new Error("best-before must apply to a gel");
+  console.log("best-before only where it applies: ok");
+}
