@@ -126,18 +126,21 @@ function tagsOf(html) {
 }
 
 const SKIP = new Set(["script", "style", "noscript", "svg", "template", "iframe"]);
+const CHROME = new Set(["nav", "header", "footer", "aside"]);
 const clean = (s) => decode(s).replace(/\s+/g, " ").trim();
 
 export function parse(html) {
   const tags = tagsOf(html);
   const meta = {}, heads = [], ld = [], products = [];
   let title = "", canonical = "", lang = "", imgs = 0, imgsNoAlt = 0;
-  const text = [];
+  const text = [], body = [];
+  let chrome = 0; // depth inside nav, header, footer or aside: site-wide menus and banners, not the product
   let pos = 0, skipUntil = null, head = null, inTitle = false, inLd = false, ldStart = 0;
   for (const t of tags) {
     if (!skipUntil && t.start > pos) {
       const chunk = html.slice(pos, t.start);
       text.push(chunk);
+      if (!chrome) body.push(chunk);
       if (head) head.text.push(chunk);
       if (inTitle) title += chunk;
     }
@@ -165,6 +168,7 @@ export function parse(html) {
       if (t.name === "script" && t.raw.toLowerCase().includes("application/ld+json")) { inLd = true; ldStart = t.end; }
       continue;
     }
+    if (CHROME.has(t.name) && !t.raw.endsWith("/>")) chrome = Math.max(0, chrome + (t.close ? -1 : 1));
     if (t.name === "meta") {
       const k = (attr(t.raw, "name") || attr(t.raw, "property")).toLowerCase();
       if (k) meta[k] = decode(attr(t.raw, "content"));
@@ -182,10 +186,11 @@ export function parse(html) {
       else if (head && head.name === t.name) { const h = clean(head.text.join(" ")); if (h) heads.push([head.name, h]); head = null; }
     }
     text.push(" ");
+    body.push(" ");
   }
-  if (!skipUntil && pos < html.length) text.push(html.slice(pos));
+  if (!skipUntil && pos < html.length) { text.push(html.slice(pos)); if (!chrome) body.push(html.slice(pos)); }
   return {
-    title: clean(title), meta, heads, text: clean(text.join("")), ld: [...new Set(ld)],
+    title: clean(title), meta, heads, text: clean(text.join("")), body: clean(body.join("")), ld: [...new Set(ld)],
     imgs, imgsNoAlt, canonical, lang, products,
   };
 }
@@ -307,10 +312,11 @@ async function aiRead(env, p, r) {
   if (!env.AI) return null;
   // Start where the product is named, so menus and banners don't fill the window.
   const name = (r.product.name || "").split(/[|\-\u2013]/)[0].trim().slice(0, 40);
-  const at = name ? Math.max(0, p.text.indexOf(name) - 300) : 0;
-  const text = p.text.slice(at, at + 7000);
+  const src = p.body && p.body.length > 300 ? p.body : p.text;
+  const at = name ? Math.max(0, src.indexOf(name) - 300) : 0;
+  const text = src.slice(at, at + 7000);
   const prompt = `Read this Indian product page and reply with JSON only, no other words, in exactly this shape:
-{"summary":"two plain sentences: what the product is and what the page shows or leaves out","facts":[{"label":"Ingredients","value":"short value","quote":"exact words copied from the page"}]}
+{"summary":"one plain sentence saying what the product is; never say the page lacks something","facts":[{"label":"Ingredients","value":"short value","quote":"exact words copied from the page"}]}
 Rules: report only what the page says; every quote must be copied word for word from the page text; up to 8 facts; useful labels: Product type, Ingredients or materials, Made in, Made or marketed by, Net quantity, Price, MRP, How to use, Returns, Certifications or licence numbers. No praise, no verdict, no health or legal advice.
 
 Page title: ${p.title}

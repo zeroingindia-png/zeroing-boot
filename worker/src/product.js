@@ -28,7 +28,7 @@ function find(text, re, max = 2) {
   return out;
 }
 
-const nameOf = (v) => (typeof v === "string" ? v : v && (v.name || v["@id"])) || "";
+const nameOf = (v) => { const n = (typeof v === "string" ? v : v && (v.name || v["@id"])) || ""; return /^https?:\/\//i.test(n) ? "" : n; };
 
 function offerOf(product) {
   const o = [].concat(product?.offers || [])[0] || {};
@@ -173,7 +173,9 @@ export function productCheck(url, p) {
   if (p.text.length < 3000 && ROBOT_WALL.test(p.text)) throw new Error("That shop showed a robot check instead of the product. Try the brand's own product page, or another link.");
   const f = productFacts(url, p);
   const text = p.text;
-  const results = { origin: origin(text, f), honesty: honesty(text), craft: craft(text, f), design: design(text, f), culture: culture(text), sustainability: sustainability(text), price: price(text, f) };
+  // Claims are read from the product's own part of the page: menus, headers and footers list other products and site-wide words.
+  const body = p.body && p.body.length > 300 ? p.body : text;
+  const results = { origin: origin(text, f), honesty: honesty(body), craft: craft(body, f), design: design(body, f), culture: culture(body), sustainability: sustainability(body), price: price(body, f) };
   const guidelines = GUIDES.map(([key, name, rule]) => ({ key, name, rule, ...results[key] }));
   const fails = guidelines.filter((g) => g.status === "fails");
   const meets = guidelines.filter((g) => g.status === "meets").length;
@@ -209,7 +211,7 @@ const LABEL = [
   ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|inclusive of all taxes/i],
   ["best_before", "Best before or expiry", /best before|use before|expiry|expires|shelf life|\bexp\.?\s*date|\bmfg\.?\s*date|date of manufacture/i],
   ["care", "Customer care contact", /customer care|consumer care|grievance officer|support@|care@|helpline|\+91[\s-]?\d{5}[\s-]?\d{5}/i],
-  ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]|\binci\b|\bcomposition\s*[:\-]|\bmaterials?\s*[:\-]|\bfabric\s*[:\-]|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
+  ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]\s*[A-Za-z]{3,}|\binci\b|\b(composition|materials?|fabric)\s*[:\-]\s*[A-Za-z]{3,}|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],
 ];
 const LICENCES = [
   ["FSSAI", /fssai[^0-9]{0,30}(\d{14})/i, (n) => "https://foscos.fssai.gov.in/"],
@@ -241,7 +243,7 @@ export function priceDetails(text, f) {
   return {
     price: f.price, currency: f.currency || (f.price ? "INR" : ""),
     mrp: m && m >= (f.price || 0) ? m : null,
-    discount_pct: m && f.price && m > f.price ? Math.round((1 - f.price / m) * 100) : (pct ? Number(pct[1]) : null),
+    discount_pct: m && f.price && m > f.price ? Math.round((1 - f.price / m) * 100) : (pct && !f.price ? Number(pct[1]) : null),
     taxes_included: /inclusive of all taxes|incl\.? of all taxes|tax included/i.test(text),
     prior_price_shown: /lowest price (in|over) the (last|past) 30 days|30[- ]day (lowest|prior) price/i.test(text),
     shipping_note: (/free (shipping|delivery)/i.exec(text) || [""])[0],
