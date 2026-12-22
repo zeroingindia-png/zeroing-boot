@@ -114,6 +114,11 @@
     "Make the price honest": "कीमत ईमानदार रखें", "Show the MRP only if it really sold at that price. From 1 January 2027, show the lowest price of the last 30 days beside any discount.": "MRP तभी दिखाएँ जब सच में उस कीमत पर बिका हो। 1 जनवरी 2027 से किसी भी छूट के साथ पिछले 30 दिनों की सबसे कम कीमत दिखाएँ।",
     "Put a Boot badge on your page": "अपने पेज पर Boot बैज लगाएँ", "Download all picks as a spreadsheet (open data)": "सभी चीज़ें स्प्रेडशीट में डाउनलोड करें (ओपन डेटा)", "How Boot works and earns": "Boot कैसे काम करता है और कैसे कमाता है",
     "Copied": "कॉपी हो गया",
+    "Shows a lot": "काफ़ी कुछ बताता है", "Shows some": "कुछ बताता है", "Leaves a lot out": "बहुत कुछ छोड़ देता है", "Shows very little": "बहुत कम बताता है",
+    "Page score: how much this page tells you, not how good the product is.": "पेज स्कोर: यह पेज आपको कितना बताता है, प्रोडक्ट कितना अच्छा है यह नहीं।",
+    "Found on the brand's other pages": "ब्रांड के दूसरे पेजों पर मिला", "Not on the product page itself, where the rules want it, but the brand does publish it.": "प्रोडक्ट पेज पर नहीं है, जहाँ नियम इसे चाहते हैं, पर ब्रांड इसे प्रकाशित करता है।", "Read it on the brand's site": "ब्रांड की साइट पर पढ़ें",
+    "Reading your photo…": "आपकी फ़ोटो पढ़ी जा रही है…", "Boot sees:": "Boot को दिख रहा है:", "Similar kinds of thing from homegrown Indian brands, not the same product:": "भारतीय घरेलू ब्रांडों की मिलती-जुलती चीज़ें, वही प्रोडक्ट नहीं:",
+    "Read from your photo once and not stored. Check anything important on the pack itself.": "आपकी फ़ोटो से एक बार पढ़ा गया, सहेजा नहीं गया। ज़रूरी बातें पैक पर ख़ुद जाँच लें।",
     // more, privacy
     "Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.": "आपकी हर जाँच और जवाब सिर्फ़ इसी फ़ोन पर रहते हैं। जब तक आप एक्सपोर्ट न करें, कुछ भी कहीं नहीं भेजा जाता।",
     "Nothing yet. Check a product or ask Boot something, and it lands here.": "अभी कुछ नहीं। कोई प्रोडक्ट जाँचें या Boot से कुछ पूछें, वह यहाँ आ जाएगा।",
@@ -132,7 +137,7 @@
     [/^Show (\d+) more of (\d+)$/, "$2 में से $1 और दिखाएँ"], [/^Show (\d+) picks?$/, "$1 चीज़ें दिखाएँ"],
     [/^Price on the brand's site, (.+)$/, "ब्रांड की साइट पर कीमत, $1"], [/^(\d+) of (\d+) shown$/, "$2 में से $1 दिखाए"],
     [/^(\d+) not on the page$/, "$1 पेज पर नहीं"], [/^(\d+) meets$/, "$1 पूरा"], [/^(\d+) partly$/, "$1 आंशिक"], [/^(\d+) falls short$/, "$1 में कमी"],
-    [/^(\d+)% would buy again$/, "$1% दोबारा ख़रीदेंगे"], [/^of (\d+) picks$/, "/ $1 चीज़ें"], [/^(\d+) things to add, (\d+) already good$/, "$1 चीज़ें जोड़नी हैं, $2 पहले से ठीक"],
+    [/^Page score (\d+) out of 100: (.+)$/, "पेज स्कोर 100 में से $1: $2"], [/^(\d+)% would buy again$/, "$1% दोबारा ख़रीदेंगे"], [/^of (\d+) picks$/, "/ $1 चीज़ें"], [/^(\d+) things to add, (\d+) already good$/, "$1 चीज़ें जोड़नी हैं, $2 पहले से ठीक"],
     [/^Couldn't read that page: (.*)$/, "वह पेज पढ़ा नहीं जा सका: $1"],
   ];
   const tr = (s) => { const k = s.replace(/\s+/g, " ").trim(); if (!k) return null; if (HI[k]) return s.replace(k, HI[k]);
