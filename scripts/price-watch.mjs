@@ -1,0 +1,55 @@
+// The price record. Once a day, reads each listed product's public page once and writes down the price it shows.
+// Output: prices.json on the repo's `data` branch, so every entry has a dated, public commit nobody can quietly rewrite.
+// Usage: node scripts/price-watch.mjs <in.json> <out.json> [limit]
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { parse } from "../worker/src/index.js";
+import { productCheck } from "../worker/src/product.js";
+
+const [, , IN, OUT, LIMIT] = process.argv;
+const UA = "BootByZeroing/0.1 (+https://zeroingnow.com/boot/how.html; reads each listed page once a day)";
+const today = new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10); // the date in India
+export const keyOf = (u) => { const x = new URL(u); return x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/$/, ""); };
+const items = JSON.parse(readFileSync(new URL("../app/catalog.json", import.meta.url), "utf8")).items;
+const old = existsSync(IN) ? JSON.parse(readFileSync(IN, "utf8")) : { items: {} };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function read(url) {
+  const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+  if (r.status === 404 || r.status === 410) return { gone: true };
+  if (!r.ok) throw new Error(String(r.status));
+  if (keyOf(r.url) !== keyOf(url) && !/\/products?\//.test(r.url)) return { gone: true }; // sent to the home page: the product is off the shop
+  const p = productCheck(r.url, parse((await r.text()).slice(0, 4_000_000)));
+  if (p.pricing.currency && p.pricing.currency !== "INR") throw new Error("not INR");
+  return { price: p.pricing.price ? Math.round(p.pricing.price) : null, mrp: p.pricing.mrp ? Math.round(p.pricing.mrp) : null };
+}
+
+const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. gone: page no longer there.", items: { ...old.items } };
+const lanes = new Map(); // one shop at a time per host, with a pause, so no small brand's site feels it
+for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
+const tally = { read: 0, changed: 0, gone: 0, failed: 0 };
+const failedHosts = {};
+await Promise.all([...lanes].map(async ([h, list]) => {
+  let misses = 0;
+  for (const it of list) {
+    if (misses >= 3) { tally.failed++; continue; } // the shop is saying no: stop asking today
+    const k = keyOf(it.url), rec = out.items[k] || { p: it.price ? [[it.seen || "2026-12-16", it.price, it.mrp > it.price ? it.mrp : 0]] : [], n: it.price ? 1 : 0, c: it.seen || "2026-12-16" };
+    try {
+      let r = await read(it.url);
+      const last = rec.p.at(-1);
+      if (r.price && last && r.price !== last[1]) { await wait(4000); const again = await read(it.url); if (again.price !== r.price) throw new Error("unsteady"); } // a change is written only if two reads agree
+      if (r.gone) { rec.gone = today; tally.gone++; }
+      else if (r.price) {
+        delete rec.gone;
+        const m = r.mrp > r.price ? r.mrp : 0;
+        if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
+        rec.c = today; rec.n = (rec.n || 0) + 1; tally.read++;
+      } else tally.failed++;
+      misses = 0;
+    } catch (e) { misses++; tally.failed++; failedHosts[h] = e.message; }
+    out.items[k] = rec;
+    await wait(1500);
+  }
+}));
+writeFileSync(OUT, "{" + `"updated":${JSON.stringify(out.updated)},"note":${JSON.stringify(out.note)},"items":{\n` + Object.keys(out.items).sort().map((k) => JSON.stringify(k) + ":" + JSON.stringify(out.items[k])).join(",\n") + "\n}}\n");
+console.log(today, JSON.stringify(tally), JSON.stringify(failedHosts));
+if (tally.read < items.length * 0.2 && !LIMIT) process.exit(1); // something is badly wrong: fail loudly, keep yesterday's file

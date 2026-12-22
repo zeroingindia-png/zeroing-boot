@@ -1,6 +1,6 @@
 # Brand record format (one JSON array per file)
 Each record:
-{"name","url" (brand's own site),"category" (Skincare|Hair and body|Clothing|Accessories|Food|Home|Stationery|Toys and kids|Wellness),
+{"name","url" (brand's own site),"category" (Skincare|Hair and body|Clothing|Accessories|Food|Home|Stationery|Toys and kids|Wellness|Art and culture|Experiences and services),
  "city","state","founded" (year int or null),"founders" ([names] or []),
  "makes" (max 90 chars, plain),"story" (max 200 chars, own words, one human fact),
  "craft" (named craft/material/region or ""),
@@ -14,3 +14,5 @@ Rules
 - At least one source per brand should be independent press, not the brand. If none, add flag "brand source only".
 - Closed, inactive or badly disputed brands: leave out, and list them with the reason in the final report.
 - The Zeroing 100 leaves out brands owned by a bigger company and brands Zeroing runs or works with (INDSO, Ampor, Vedi Kade). They stay in the directory, labelled.
+- Niche first: one named craft, art form, language, instrument, ingredient or place, done by people we can name.
+- "url" must be the brand's own site, seen in a search result or opened. Not a marketplace, press or social link.
