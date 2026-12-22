@@ -426,6 +426,62 @@ $("sugg").addEventListener("submit", async (e) => {
     m.textContent = r.error || r.note || "Thank you."; if (r.saved) { $("sugg").reset(); track("brand_suggested", {}); }
   } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
 });
+// Brands: a private fix list from their own page (EWG and Open Food Facts give makers a free tool to improve before shoppers judge).
+const FIX = {
+  maker: ["Name who made or marketed it, with the full address", "Add a line such as \"Manufactured by: [unit name], [full address]\". Marketplaces and the Legal Metrology rules require it."],
+  origin: ["Say the country of origin", "Add \"Country of origin: India\" near the price or in product details."],
+  quantity: ["Give the net quantity", "Add \"Net quantity: 100 g\" (or ml, or number of pieces) as printed on the pack."],
+  mrp: ["Show the MRP as inclusive of all taxes", "Write \"MRP ₹1,200 (inclusive of all taxes)\" next to the selling price."],
+  best_before: ["Show best before or expiry", "For food and skincare, add \"Best before 12 months from manufacture\" or the expiry date format used on the pack."],
+  care: ["Give a customer-care contact", "Add a phone or email and your grievance officer's name, as the E-Commerce Rules require."],
+  ingredients: ["List every ingredient or material", "Give the full list in order, as on the pack, not just the hero ingredients."],
+  origin_g: ["Name who makes it and where", "Say the workshop, unit or artisan group and the town. Shoppers trust a name."],
+  honesty: ["Back up or soften bold claims", "For words like \"organic\", \"clinically tested\" or \"chemical-free\", link the certificate or report, or remove the word."],
+  craft: ["Say what it's made of and how", "Name the material in full and the process: handloom, hand block print, cold process, small batch."],
+  design: ["Say who designed it", "Credit the designer or studio, and say if it's an original design."],
+  culture: ["Credit the tradition", "Name the craft and region it comes from, and the community behind it."],
+  sustainability: ["Show the practice, not the word", "Replace \"eco-friendly\" with the specific thing: plastic-free pack, natural dye, take-back scheme."],
+  price: ["Make the price honest", "Show the MRP only if it really sold at that price. From 1 January 2027, show the lowest price of the last 30 days beside any discount."],
+};
+const T = (s) => (window.BootI18n ? window.BootI18n.t(s) : s);
+$("fxform").addEventListener("submit", async (e) => {
+  e.preventDefault(); const url = linkFrom($("fxurl").value);
+  if (!/^https?:\/\/[^\s/]+\.[^\s]+/i.test(url)) { $("fxerr").textContent = "Paste the full link to one of your product pages."; show("fxerr", true); return; }
+  show("fxerr", false); show("fxload", true); show("fxout", false);
+  try {
+    const r = await api("/api/product", { url }); const items = [];
+    for (const i of (r.label?.items || [])) if (!i.na) items.push({ ok: i.found ?? i.shown ?? !!i.quote, k: i.key, name: i.name, quote: i.quote });
+    for (const g of r.guidelines || []) items.push({ ok: g.status === "meets", k: g.key === "origin" ? "origin_g" : g.key, name: g.name, quote: (g.evidence || [])[0] });
+    const add = items.filter((i) => !i.ok && FIX[i.k]), good = items.filter((i) => i.ok);
+    $("fxout").innerHTML = `<p class="fxsum">${add.length ? `${add.length} things to add, ${good.length} already good` : "Your page covers everything Boot checks."}</p>
+      <ul class="fx">${add.map((i) => `<li class="add"><b>${esc(T(FIX[i.k][0]))}</b><p>${esc(T(FIX[i.k][1]))}</p></li>`).join("")}
+      ${good.map((i) => `<li class="ok"><b>${esc(T("Already good"))}: ${esc(T(i.name))}</b>${i.quote ? `<p>“${esc(String(i.quote).slice(0, 140))}”</p>` : ""}</li>`).join("")}</ul>
+      <p class="note">Fix the page, then check it again. Boot reads the live page, so the public reading updates on its own.</p>`;
+    show("fxout", true); track("fix_list", { to_add: add.length });
+  } catch (err) { $("fxerr").textContent = "Couldn't read that page: " + (err.message || "try again"); show("fxerr", true); }
+  show("fxload", false);
+});
+const badgeFor = (url) => { let key = "url:"; try { const u = new URL(url); key += u.host.replace(/^www\./, "") + u.pathname.replace(/\/$/, ""); } catch { key += "your-page"; }
+  const E = window.BOOT_ENGINE || "https://zeroing-boot.zeroingindia.workers.dev";
+  return `<a href="https://zeroingnow.com/boot/?url=${encodeURIComponent(url || "")}"><img src="${E}/api/badge?item=${encodeURIComponent(key)}" alt="Check this page with Boot" height="40"></a>`; };
+$("badgecode").value = badgeFor("");
+$("fxurl").addEventListener("input", () => { $("badgecode").value = badgeFor(linkFrom($("fxurl").value)); });
+$("badgecopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("badgecode").value); $("badgecopy").textContent = "Copied"; track("badge_copied", {}); } catch { $("badgecode").select(); } });
+// Open Food Facts-style open data: the whole catalogue, free to download and reuse.
+$("opendata").addEventListener("click", (e) => {
+  e.preventDefault(); if (!CAT.length) return;
+  const cols = ["brand", "name", "category", "price", "url", "tags", "why", "price_note"], q = (v) => `"${String(Array.isArray(v) ? v.join("; ") : v ?? "").replace(/"/g, '""')}"`;
+  const csv = [cols.join(","), ...CAT.map((it) => cols.map((c) => q(it[c])).join(","))].join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + csv], { type: "text/csv" })); a.download = "boot-picks.csv"; a.click();
+  track("open_data", {});
+});
+$("apform").addEventListener("submit", async (e) => {
+  e.preventDefault(); const m = $("apmsg"); m.textContent = "Sending…";
+  try {
+    const r = await (await fetch((window.BOOT_ENGINE || "") + "/api/appeal", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ url: linkFrom($("fxurl").value), what: $("apwhat").value, contact: $("apcontact").value, website: $("apweb").value }) })).json();
+    m.textContent = r.error || r.note || "Received."; if (r.saved) { $("apform").reset(); track("appeal_sent", {}); }
+  } catch { m.textContent = "Couldn't send right now. Try again in a minute."; }
+});
 $("pagain").addEventListener("click", () => { show("presult", false); show("jump", true); $("purl").value = ""; drawRecent(); scrollTo({ top: 0, behavior: "smooth" }); $("purl").focus(); });
 $("pcopy").addEventListener("click", async () => {
   if (!lastProduct) return;
@@ -492,7 +548,7 @@ if (!ENGINE) $("consent").closest("label").classList.add("hidden");   // nothing
 // ---------- brand side: one task at a time ----------
 function bmode(m) {
   document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.bm === m));
-  $("bm-ask").classList.toggle("hidden", m !== "ask"); $("form").classList.toggle("hidden", m !== "full");
+  $("bm-ask").classList.toggle("hidden", m !== "ask"); $("form").classList.toggle("hidden", m !== "full"); $("bm-fix").classList.toggle("hidden", m !== "fix");
   if (m !== "full") $("results").classList.add("hidden");
 }
 document.querySelectorAll("#bmode [data-bm]").forEach((b) => b.addEventListener("click", () => bmode(b.dataset.bm)));

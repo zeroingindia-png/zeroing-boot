@@ -3,7 +3,7 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
-import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency } from "./reviews.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated, suggestAdd, transparency, appealAdd, badgeSvg } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
@@ -398,6 +398,11 @@ const worker = {
         case "/api/suggest":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           return json(await suggestAdd(env, body, req));
+        case "/api/badge":
+          return new Response(await badgeSvg(env, String(q("item") || ""), String(q("cat") || "")), { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
+        case "/api/appeal":
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          return json(await appealAdd(env, body, req));
         case "/api/transparency":
           return json(await transparency(env));
         case "/api/needs":
