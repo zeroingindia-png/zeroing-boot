@@ -310,7 +310,9 @@ async function insights(env) {
   const total = await env.DB.prepare("SELECT COUNT(*) n FROM runs").first();
   const cats = await env.DB.prepare("SELECT category, COUNT(*) n, ROUND(AVG(high_findings),1) avg_high FROM runs GROUP BY category HAVING n>=5 ORDER BY n DESC LIMIT 20").all();
   const used = await env.DB.prepare("SELECT tool, result, SUM(n) n FROM usage WHERE day >= date('now','-30 day') GROUP BY tool, result ORDER BY n DESC").all().catch(() => ({ results: [] }));
-  return { runs: total.n, by_category: cats.results, usage_last_30_days: used.results, note: "Groups with fewer than 5 brands are hidden. Usage counts only which tool ran and its overall result, never what was typed or checked." };
+  // Per-day counts for the last 60 days, so week-on-week can be worked out by anyone. Tool and result only; nothing personal.
+  const daily = await env.DB.prepare("SELECT day, tool, result, n FROM usage WHERE day >= date('now','-60 day') ORDER BY day").all().catch(() => ({ results: [] }));
+  return { runs: total.n, by_category: cats.results, usage_last_30_days: used.results, usage_by_day: daily.results, note: "Groups with fewer than 5 brands are hidden. Usage counts only which tool ran and its overall result, never what was typed or checked." };
 }
 
 // ---------- AI reading of a product page (Cloudflare Workers AI) ----------
@@ -345,7 +347,7 @@ ${text}`;
 }
 
 // Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
-const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask"]);
+const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask", "review", "intake"]);
 async function count(env, tool, result) {
   if (!env.DB || !TOOLS.has(tool)) return;
   await env.DB.prepare("INSERT INTO usage (day, tool, result, n) VALUES (date('now'), ?, ?, 1) ON CONFLICT(day, tool, result) DO UPDATE SET n = n + 1")
@@ -377,11 +379,12 @@ const worker = {
           return json(await reviewsList(env, String(q("item") || "")));
         case "/api/review":
           if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
-          return json(await reviewAdd(env, body, req));
+          { const r = await reviewAdd(env, body, req); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
         case "/api/helpful":
           return json(await reviewHelpful(env, body));
         case "/api/intake":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          tally("ok");
           return json(await intakeAdd(env, body));
         case "/api/needs":
           return json(await monthlyNeeds(env));
