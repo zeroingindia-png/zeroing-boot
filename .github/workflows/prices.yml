@@ -25,4 +25,4 @@ jobs:
           git config user.name "Boot price record" && git config user.email "actions@users.noreply.github.com"
           if git ls-remote --exit-code origin data >/dev/null; then git checkout -f -B data origin/data; else git checkout --orphan data && git rm -rfq .; fi
           cp /tmp/data/prices.json prices.json && rm -rf tag && cp -r /tmp/data/tag tag
-          git add prices.json tag && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && git push origin data
+          git add prices.json tag && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && for n in 1 2 3 4; do git push origin data && exit 0; sleep 5; git pull -q --rebase origin data; done; exit 1
