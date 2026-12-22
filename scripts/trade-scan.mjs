@@ -19,6 +19,7 @@ async function one(b) {
   const pick = []; for (const [, [, re]] of Object.entries(FACTS)) { let n = 0; for (const [u, t] of links) if (n < 2 && re.test(t) && !pick.includes(u)) { pick.push(u); n++; } }
   for (const [u, t] of links) if (pick.length < 5 && /contact|faq|about/.test(t) && !pick.includes(u)) pick.push(u);
   const pages = [home]; for (const u of pick.slice(0, 5)) { await wait(1200); try { pages.push(await get(u)); } catch { /* skip */ } }
+  const og = home.html.match(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image)["'][^>]*>/i)?.[0].match(/content=["']([^"']+)["']/i)?.[1]; if (og) try { const i = new URL(og.replace(/&amp;/g, "&"), home.url); i.protocol = "https:"; if (!/logo|favicon|icon|placeholder/i.test(i.pathname)) o.img = i.href; } catch { /* no picture */ }
   o.pages = pages.length; const contact = [...links].find(([, t]) => /contact/.test(t)); if (contact) o.contact = contact[0];
   for (const [k, [re]] of Object.entries(FACTS)) for (const p of pages) { const s = sentences(parse(p.html).text).find((x) => re.test(x) && x.length < 1500); if (!s || o[k]) continue; const q = cut(s, re); if (NO.test(q)) { o["no_" + k] ??= { quote: q, from: p.url }; continue; } o[k] = { quote: q, from: p.url }; }
   return o;
