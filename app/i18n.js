@@ -240,6 +240,7 @@
     "That page doesn't exist any more. Check the link, or copy it again from the shop.": "वह पेज अब मौजूद नहीं है। लिंक जाँचें, या दुकान से दोबारा कॉपी करें।",
     "The shop's website didn't respond properly. Try again in a minute, or use a screenshot.": "दुकान की वेबसाइट ने ठीक से जवाब नहीं दिया। एक मिनट बाद फिर कोशिश करें, या स्क्रीनशॉट इस्तेमाल करें।",
     "The shop took too long to answer. Try again, or use a screenshot.": "दुकान ने जवाब देने में बहुत देर की। फिर कोशिश करें, या स्क्रीनशॉट इस्तेमाल करें।",
+    "Meet the brands": "ब्रांडों से मिलें", "Indian brands, A to Z ›": "भारतीय ब्रांड, A से Z ›", "Works with Zeroing": "Zeroing के साथ काम करता है", "Run by Zeroing's founder": "Zeroing के संस्थापक द्वारा संचालित",
     "Read closely": "ध्यान से पढ़ें", "How we read": "हम कैसे पढ़ते हैं",
     "We read each brand's own page against the Zeroing standard, then found who's behind it.": "हमने हर ब्रांड का अपना पेज Zeroing मानक पर पढ़ा, फिर पता किया कि इसके पीछे कौन है।",
     "Doors we open": "हम जो दरवाज़े खोलते हैं", "Makers, collectives and craft communities behind the brands here.": "यहाँ के ब्रांडों के पीछे के कारीगर, समूह और शिल्प समुदाय।",
