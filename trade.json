@@ -1,19 +1,14 @@
 {
  "read": "2026-12-23",
  "items": {
-  "akaaro": {
-   "pages": 2,
-   "custom": {
-    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
-    "from": "https://akaaro.com/pages/shipping-payment"
-   },
-   "abroad": {
-    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
-    "from": "https://akaaro.com/pages/shipping-payment"
-   }
+  "anahad-foundation": {
+   "pages": 1
+  },
+  "avani": {
+   "pages": 1
   },
   "ampor": {
-   "pages": 2,
+   "pages": 3,
    "bulk": {
     "quote": ";) Others Become a distributor for our brand Please reach out to us at support@ampor.in .",
     "from": "https://ampor.in/pages/faqs"
@@ -21,32 +16,82 @@
    "no_abroad": {
     "quote": "International Orders At this time, we only ship within India.",
     "from": "https://ampor.in/pages/faqs"
+   },
+   "returns": {
+    "quote": "Exchanges & Returns Exchanges and Return Policy We provide complimentary returns and exchanges for all domestic orders within India, as long as the request is made within 14 days of receiving your delivery.",
+    "from": "https://ampor.in/pages/faqs"
+   },
+   "no_cod": {
+    "quote": "Cash on Delivery Currently, we do not provide the option for Cash on Delivery (COD).",
+    "from": "https://ampor.in/pages/faqs"
+   }
+  },
+  "akaaro": {
+   "pages": 4,
+   "custom": {
+    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
+    "from": "https://akaaro.com/pages/shipping-payment"
+   },
+   "abroad": {
+    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
+    "from": "https://akaaro.com/pages/shipping-payment"
+   },
+   "returns": {
+    "quote": "In the unlikely event that an order cannot be fulfilled (fully or partially), a refund will be initiated within 15 days of cancellation confirmation.",
+    "from": "https://akaaro.com/pages/shipping-payment"
    }
   },
   "ancient-living": {
-   "pages": 3,
+   "pages": 4,
    "contact": "https://ancientliving.in/pages/contact",
    "custom": {
     "quote": "Orders requiring engraving or any customization will require additional time and will be shipped in 10 working days.",
     "from": "https://ancientliving.in/pages/shipping-policy"
+   },
+   "returns": {
+    "quote": "This time period includes the transit time for us to receive your return from the shipper (5 to 10 business days), the time it takes us to process your return once we receive it (3 to 5 business days)…",
+    "from": "https://ancientliving.in/pages/returns-policy"
    }
   },
-  "anahad-foundation": {
-   "pages": 3,
-   "img": "https://anahad.ngo/wp-content/uploads/2019/08/IMG_9689.jpg",
-   "contact": "https://anahad.ngo/contact/"
-  },
   "bandhej": {
-   "pages": 4,
+   "pages": 5,
    "img": "https://bandhej.com/cdn/shop/files/Screenshot_2025-01-02_171422.png?height=628&pad_color=ffffff&v=1758019408&width=1200",
    "contact": "https://bandhej.com/pages/contact",
    "abroad": {
     "quote": "DOMESTIC AND INTERNATIONAL SHIPPING It will take 7-10 working days approximately to ship the order.",
     "from": "https://bandhej.com/pages/shipping-payments"
+   },
+   "returns": {
+    "quote": "SHIPPING AND RETURNS We're happy to accept returns and exchange within 7 days of delivery for store credit only.",
+    "from": "https://bandhej.com/pages/returns-exchanges"
+   },
+   "cod": {
+    "quote": "…vide Net Banking Option across major banks via our Third-party payment gateway, Cash on Delivery and UPI as modes of payment.…",
+    "from": "https://bandhej.com/pages/shipping-payments"
    }
   },
+  "11-11-eleven-eleven": {
+   "pages": 6,
+   "img": "https://11-11.in/cdn/shop/files/3_Laydown_100_hm_13db59ba-5b9c-4fd9-b82b-c74729adbfc7.jpg?v=1628167032&width=2048",
+   "contact": "https://11-11.in/pages/contact-us",
+   "custom": {
+    "quote": "What makes 11.11 stand out is that every piece is handcrafted and made-to-order with care.",
+    "from": "https://11-11.in/pages/faq"
+   },
+   "returns": {
+    "quote": "As a policy, we do not offer returns or exchanges on products which are delivered in perfect condition as per the order placed.",
+    "from": "https://11-11.in/pages/return-exchange-refund"
+   },
+   "cod": {
+    "quote": "Additionally, we offer cash on delivery for orders within India.",
+    "from": "https://11-11.in/pages/faq"
+   }
+  },
+  "bluecat-paper": {
+   "pages": 1
+  },
   "araku-coffee": {
-   "pages": 5,
+   "pages": 6,
    "img": "https://www.arakucoffee.in/cdn/shop/files/Araku_Coffee_Black_with_R_7d6d61a2-af67-47d3-987e-208e9ca14e72.png?v=1745228194",
    "bulk": {
     "quote": "…& Workshops Our Locations Account Shop Coffee Equipment Serveware ARAKUxCollabs Corporate Gifting & Bulk Orders View all results Cart Your cart is empty Start shopping Add order note Save --> padding-…",
@@ -59,19 +104,14 @@
    "abroad": {
     "quote": "Retail Partnerships : Stock your shelves with a globally trusted coffee brand that stands for authenticity, traceability, and taste.",
     "from": "https://www.arakucoffee.in/pages/gifting-bulk-orders/gifting-and-bulk-orders"
-   }
-  },
-  "11-11-eleven-eleven": {
-   "pages": 6,
-   "img": "https://11-11.in/cdn/shop/files/3_Laydown_100_hm_13db59ba-5b9c-4fd9-b82b-c74729adbfc7.jpg?v=1628167032&width=2048",
-   "contact": "https://11-11.in/pages/contact-us",
-   "custom": {
-    "quote": "What makes 11.11 stand out is that every piece is handcrafted and made-to-order with care.",
-    "from": "https://11-11.in/pages/faq"
+   },
+   "returns": {
+    "quote": "If approved, you’ll be automatically refunded on your original payment method within 15 business days.",
+    "from": "https://www.arakucoffee.in/policies/refund-policy"
    }
   },
   "ariro": {
-   "pages": 5,
+   "pages": 6,
    "bulk": {
     "quote": "…58 📞 +91 89399 92452 ✉️ help@arirotoys.com Influencer Colabs : +91 73059 72453 Bulk Orders: +91 73580 72454 Youtube: +91 89399 92450 Business Hours: Monday Friday: 10:00 AM – 6:00 PM Saturday: 10:00…",
     "from": "https://arirotoys.com/"
@@ -79,10 +119,18 @@
    "abroad": {
     "quote": "…thOur Export Team Book a Video Call Now Open to New International Retail Partnerships Contact Us International Bulk Orders & Distribution Why Partner With Us Featured on Shark Tank India / Best Infant…",
     "from": "https://arirotoys.com/pages/international"
+   },
+   "returns": {
+    "quote": "If you opt for a Bank Refund, the amount will be credited within 15 business days to the bank account saved in your profile.",
+    "from": "https://arirotoys.com/policies/refund-policy"
+   },
+   "cod": {
+    "quote": "Do you offer COD?",
+    "from": "https://arirotoys.com/policies/shipping-policy"
    }
   },
   "anand-prakash": {
-   "pages": 5,
+   "pages": 6,
    "img": "https://cdn.shopify.com/s/files/1/0509/6371/0103/files/1200x628_social_media_2_093eaeb0-ec12-42b3-ad07-b1a26eaf9c88.jpg?v=1628532510",
    "contact": "https://anandprakash.com/pages/contact-us",
    "bulk": {
@@ -95,6 +143,14 @@
    },
    "abroad": {
     "quote": "…orporate Gifts Collections Shipping policy Shipping, Returns & Refund Policy We ship across India and to select countries worldwide.…",
+    "from": "https://anandprakash.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "Return windows: Let us know you'd like to return an item within 5 days of receiving it, and we will arrange the return within 7 days.",
+    "from": "https://anandprakash.com/policies/shipping-policy"
+   },
+   "cod": {
+    "quote": "If it's a COD order, we will refund to your bank account.",
     "from": "https://anandprakash.com/policies/shipping-policy"
    }
   },
@@ -109,10 +165,18 @@
    "abroad": {
     "quote": "Do you ship internationally?",
     "from": "https://barenecessities.in/pages/faq"
+   },
+   "returns": {
+    "quote": "Because our products are personal care items, we do not accept returns or exchanges once they have been delivered, for hygiene and safety reasons.",
+    "from": "https://barenecessities.in/pages/faq"
+   },
+   "cod": {
+    "quote": "Do you offer Cash on Delivery?",
+    "from": "https://barenecessities.in/pages/faq"
    }
   },
   "blue-tokai": {
-   "pages": 5,
+   "pages": 6,
    "img": "https://bluetokaicoffee.com/cdn/shop/files/og-image_fb86e907-95f5-4bce-a80f-c940e284474d.jpg?v=1692794605",
    "contact": "https://bluetokaicoffee.com/pages/contact",
    "bulk": {
@@ -122,24 +186,10 @@
    "custom": {
     "quote": "…th doorstep deliveries 03 / Experiment more with new and different coffees 04 / Customise your plan completely 05 / Stay stocked and never run out of coffee!…",
     "from": "https://bluetokaicoffee.com/"
-   }
-  },
-  "calcutta-walks": {
-   "pages": 1,
-   "img": "https://calcuttawalks.com/images/tours/wm-raj.jpg"
-  },
-  "avani": {
-   "pages": 3,
-   "img": "https://avani-kumaon.org/ficopem/2023/05/Who-we-are_11zon-1024x768.jpg",
-   "contact": "https://avani-kumaon.org/contact-us/"
-  },
-  "boito": {
-   "pages": 5,
-   "img": "https://boito.in/cdn/shop/files/L1150542_1aa.jpg?v=1718715746",
-   "contact": "https://boito.in/pages/contact",
-   "custom": {
-    "quote": "Does Boito offer custom orders or bespoke pieces?",
-    "from": "https://boito.in/pages/faqs"
+   },
+   "returns": {
+    "quote": "…iption purchases will be on prorated based on the number of shipments remaining Refunds are initiated within 3 days of notification.…",
+    "from": "https://bluetokaicoffee.com/policies/refund-policy"
    }
   },
   "bihart": {
@@ -159,8 +209,28 @@
     "from": "https://bihart.in/"
    }
   },
-  "bombay-sweet-shop": {
+  "chamar-studio": {
+   "error": "fetch failed"
+  },
+  "calcutta-walks": {
+   "pages": 1,
+   "img": "https://calcuttawalks.com/images/tours/wm-raj.jpg"
+  },
+  "boito": {
    "pages": 6,
+   "img": "https://boito.in/cdn/shop/files/L1150542_1aa.jpg?v=1718715746",
+   "contact": "https://boito.in/pages/contact",
+   "custom": {
+    "quote": "• Since our pieces are made-to-order, we won’t be able to process cancellations after this window.",
+    "from": "https://boito.in/pages/cancellation-policy"
+   }
+  },
+  "chitrika": {
+   "pages": 3,
+   "contact": "https://www.chitrika.org/contactUs.html"
+  },
+  "bombay-sweet-shop": {
+   "pages": 7,
    "img": "https://bombaysweetshop.com/cdn/shop/files/Resize_Images_DSC05257.jpg?v=1773130927",
    "bulk": {
     "quote": "Bulk Gifting From corporate gifting to wedding favours and festive gifts, we are your one-stop gifting solution.",
@@ -169,60 +239,14 @@
    "custom": {
     "quote": "Email Us How to Customize?",
     "from": "https://bombaysweetshop.com/pages/corporate-gifting"
-   }
-  },
-  "boond-fragrances": {
-   "pages": 6,
-   "contact": "https://boondfragrances.com/en-us/pages/contact",
-   "bulk": {
-    "quote": "…shly Cut Grass) Shamama (122 Spices) Shop all → Gifts & Bundles Wedding Gifting Corporate Gifting Special Occasions Journal About Us Bulk Orders Visit Us Shop Shop by Category Attars (Natural Perfume…",
-    "from": "https://boondfragrances.com/en-us"
    },
-   "custom": {
-    "quote": "…al Occasions About Us Bulk Orders Visit Us Special Features Exclusive discounts Customised gift boxes Special handwritten note & poem Eco-friendly & sustainable gifts Frequently asked questions I sent…",
-    "from": "https://boondfragrances.com/en-us/pages/wedding-gifting-tally-form"
-   },
-   "abroad": {
-    "quote": "Do you ship bulk orders outside India?",
-    "from": "https://boondfragrances.com/en-us/pages/wedding-gifting-tally-form"
-   }
-  },
-  "chamar-studio": {
-   "pages": 2,
-   "contact": "https://chamar.com/contact/"
-  },
-  "cananor-guild": {
-   "pages": 4,
-   "img": "https://cananorguild.com/cdn/shop/files/Sakura-Cloud-Blue-2_b1099d88-a30b-4d72-ac5b-4b730543bae3.webp?v=1796622924",
-   "contact": "https://cananorguild.com/pages/contact",
-   "bulk": {
-    "quote": "LEARN MORE Custom Monogram Birthday Baby Shower Gifts Under 1000 Corporate Gifts for Him/Her Christmas In The Press What our clients have to say Read genuine stories and feedback from customers celebr…",
-    "from": "https://cananorguild.com/"
-   },
-   "custom": {
-    "quote": "…Gifts for Him/Her House-Warming Birthday Baby Shower Wedding Festive Corporate Customise Contact Search Search Account Cart 0 Shop New Collection Christmas Bedding Bath Table & Kitchen Table Linen Ki…",
-    "from": "https://cananorguild.com/"
-   }
-  },
-  "chitrika": {
-   "pages": 3,
-   "contact": "https://www.chitrika.org/contactUs.html"
-  },
-  "chidiyaa": {
-   "pages": 5,
-   "img": "https://chidiyaa.com/cdn/shop/files/website_banner_mango_5cdcacc1-de45-4f46-bea2-a9f4b5a5327d.jpg?v=1776769999",
-   "contact": "https://chidiyaa.com/pages/contact",
-   "custom": {
-    "quote": "Since all our products are handmade and some made to order, there many be some delay in shipping, Should this happen, we will keep you informed by email..",
-    "from": "https://chidiyaa.com/pages/customer-service"
-   },
-   "abroad": {
-    "quote": "For International Shipping charges are calculated at the time of check out.",
-    "from": "https://chidiyaa.com/pages/customer-service"
+   "returns": {
+    "quote": "Refund Timeline Once your refund request is approved, we will initiate the refund within 5–7 business days.",
+    "from": "https://bombaysweetshop.com/policies/refund-policy"
    }
   },
   "bunai": {
-   "pages": 6,
+   "pages": 7,
    "img": "https://www.bunai.com/cdn/shop/files/link_image.png?v=1787206850&width=300",
    "contact": "https://www.bunai.com/pages/contact-us",
    "bulk": {
@@ -236,19 +260,76 @@
    "abroad": {
     "quote": "International Shipping We proudly ship worldwide, subject to availability at checkout.",
     "from": "https://www.bunai.com/pages/shipping-delivery-policy"
+   },
+   "returns": {
+    "quote": "Enjoy free shipping pan India on ethnic wear online, premium-quality fabrics, and easy 7-day returns that make online shopping seamless and worry-free.",
+    "from": "https://www.bunai.com/"
+   },
+   "cod": {
+    "quote": "Verified Buyer \"Delivered fast, COD was smooth, and the kurta looks even better in person.\" Priya M.",
+    "from": "https://www.bunai.com/"
    }
   },
-  "coco-leni": {
-   "pages": 3,
-   "img": "https://cocoleni.com/cdn/shop/files/5_99844766-490d-41ad-9760-96ca8cc0200c.jpg?v=1791194409&width=2048",
-   "contact": "https://cocoleni.com/pages/contact",
+  "cananor-guild": {
+   "pages": 5,
+   "img": "https://cananorguild.com/cdn/shop/files/Sakura-Cloud-Blue-2_b1099d88-a30b-4d72-ac5b-4b730543bae3.webp?v=1796622924",
+   "contact": "https://cananorguild.com/pages/contact",
+   "bulk": {
+    "quote": "LEARN MORE Custom Monogram Birthday Baby Shower Gifts Under 1000 Corporate Gifts for Him/Her Christmas In The Press What our clients have to say Read genuine stories and feedback from customers celebr…",
+    "from": "https://cananorguild.com/"
+   },
    "custom": {
-    "quote": "EXPLORE SINGULAR MAKE YOUR OWN PAIR WITH BESPOKE FIT LEARN MORE Previous Down to the Hinge Rome once paid India in gold.",
-    "from": "https://cocoleni.com/"
+    "quote": "…Gifts for Him/Her House-Warming Birthday Baby Shower Wedding Festive Corporate Customise Contact Search Search Account Cart 0 Shop New Collection Christmas Bedding Bath Table & Kitchen Table Linen Ki…",
+    "from": "https://cananorguild.com/"
+   },
+   "returns": {
+    "quote": "We do not accept returns on custom orders which includes curtains, fitted sheets and cushion covers.",
+    "from": "https://cananorguild.com/pages/refund_returns"
+   },
+   "cod": {
+    "quote": "499/- (Excluding COD charges, Shipping charges, Taxes or value reduced after application of coupons or any other offer) at all locations with an additional charge applicable at certain locations.",
+    "from": "https://cananorguild.com/pages/shipping-policy"
+   }
+  },
+  "boond-fragrances": {
+   "pages": 8,
+   "contact": "https://boondfragrances.com/en-us/pages/contact",
+   "bulk": {
+    "quote": "…shly Cut Grass) Shamama (122 Spices) Shop all → Gifts & Bundles Wedding Gifting Corporate Gifting Special Occasions Journal About Us Bulk Orders Visit Us Shop Shop by Category Attars (Natural Perfume…",
+    "from": "https://boondfragrances.com/en-us"
+   },
+   "custom": {
+    "quote": "…al Occasions About Us Bulk Orders Visit Us Special Features Exclusive discounts Customised gift boxes Special handwritten note & poem Eco-friendly & sustainable gifts Frequently asked questions I sent…",
+    "from": "https://boondfragrances.com/en-us/pages/wedding-gifting-tally-form"
    },
    "abroad": {
-    "quote": "…tor Contact Loyalty Program Track order Login Join Cart Your cart is empty FREE INTERNATIONAL SHIPPING SHIPPING AND DELIVERY Shipping Timeline At COCO LENI, we are committed to delivering your handcra…",
-    "from": "https://cocoleni.com/pages/shipping-policy"
+    "quote": "Do you ship bulk orders outside India?",
+    "from": "https://boondfragrances.com/en-us/pages/wedding-gifting-tally-form"
+   },
+   "returns": {
+    "quote": "…Special Occasions About Us Bulk Orders Visit Us Return & Cancellation Policy We do not offer refunds, returns or exchanges.…",
+    "from": "https://boondfragrances.com/en-us/pages/return-cancellation-policy"
+   },
+   "cod": {
+    "quote": "For COD orders, the dispatch time is 1 working day.",
+    "from": "https://boondfragrances.com/en-us/policies/shipping-policy"
+   }
+  },
+  "chidiyaa": {
+   "pages": 6,
+   "img": "https://chidiyaa.com/cdn/shop/files/website_banner_mango_5cdcacc1-de45-4f46-bea2-a9f4b5a5327d.jpg?v=1776769999",
+   "contact": "https://chidiyaa.com/pages/contact",
+   "custom": {
+    "quote": "Since all our products are handmade and some made to order, there many be some delay in shipping, Should this happen, we will keep you informed by email..",
+    "from": "https://chidiyaa.com/pages/customer-service"
+   },
+   "abroad": {
+    "quote": "For International Shipping charges are calculated at the time of check out.",
+    "from": "https://chidiyaa.com/pages/customer-service"
+   },
+   "returns": {
+    "quote": "A few gentle reminders: Because each creation involves hours of thoughtful work, we do not offer refunds , except in cases of fulfillment errors —like missing items or an incorrect shipment.",
+    "from": "https://chidiyaa.com/pages/exchange-refund-policy"
    }
   },
   "chumbak": {
@@ -262,23 +343,36 @@
    "no_custom": {
     "quote": "Note: We do not offer customization of products.",
     "from": "https://www.chumbak.com/pages/help-faq"
+   },
+   "returns": {
+    "quote": "You can return eligible products within 7 days from the date of delivery through the \"My Orders\" or \"Track Order\" section of our website.",
+    "from": "https://www.chumbak.com/pages/help-faq"
+   },
+   "cod": {
+    "quote": "COD orders will be refunded to the account details submitted while requesting refund.",
+    "from": "https://www.chumbak.com/pages/help-faq"
+   }
+  },
+  "coco-leni": {
+   "pages": 4,
+   "img": "https://cocoleni.com/cdn/shop/files/5_99844766-490d-41ad-9760-96ca8cc0200c.jpg?v=1791194409&width=2048",
+   "contact": "https://cocoleni.com/pages/contact",
+   "custom": {
+    "quote": "EXPLORE SINGULAR MAKE YOUR OWN PAIR WITH BESPOKE FIT LEARN MORE Previous Down to the Hinge Rome once paid India in gold.",
+    "from": "https://cocoleni.com/"
+   },
+   "abroad": {
+    "quote": "…tor Contact Loyalty Program Track order Login Join Cart Your cart is empty FREE INTERNATIONAL SHIPPING SHIPPING AND DELIVERY Shipping Timeline At COCO LENI, we are committed to delivering your handcra…",
+    "from": "https://cocoleni.com/pages/shipping-policy"
+   },
+   "returns": {
+    "quote": "Returns & refunds For online orders, you can return your eyewear within 7 days of delivery — no questions asked.",
+    "from": "https://cocoleni.com/pages/return-policy"
    }
   },
   "ek-type": {
    "pages": 3,
    "contact": "https://ektype.in/contact.html"
-  },
-  "doodlage": {
-   "pages": 5,
-   "contact": "https://doodlage.in/pages/contact-us",
-   "custom": {
-    "quote": "…pty Shipping Policy IMPORTANT INFORMATION At doodlage.in , all our products are made to order.…",
-    "from": "https://doodlage.in/pages/shipping-policy"
-   },
-   "abroad": {
-    "quote": "…live in Recycled Wool Classics This Piece Has a story Navigate to next section Shipping Worldwide Free shipping in India on orders above ₹3000 Ethical Production We partner with fair wage factories &…",
-    "from": "https://doodlage.in/"
-   }
   },
   "forest-essentials": {
    "error": "403"
@@ -293,10 +387,91 @@
    "abroad": {
     "quote": "Standard delivery within India takes 4-7 days, while international deliveries take 7-10 days.",
     "from": "https://claymen.in/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "If the shipment is returned to us due to unpaid duties, no refund will be issued, as we incur costs for return shipping, customs duties, and related administrative fees.",
+    "from": "https://claymen.in/policies/shipping-policy"
+   }
+  },
+  "grassroutes": {
+   "pages": 2,
+   "img": "https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/1424209/846389_256587.png",
+   "contact": "https://www.grassroutes.co.in/contact-us"
+  },
+  "eco-femme": {
+   "pages": 4,
+   "contact": "https://ecofemme.org/contact/",
+   "abroad": {
+    "quote": "For shipping outside India, shipping charges are included in your purchase, so you won’t incur any extra transport costs.",
+    "from": "https://ecofemme.org/shipping-cancellation-returns/"
+   }
+  },
+  "doodlage": {
+   "pages": 6,
+   "contact": "https://doodlage.in/pages/contact-us",
+   "custom": {
+    "quote": "…pty Shipping Policy IMPORTANT INFORMATION At doodlage.in , all our products are made to order.…",
+    "from": "https://doodlage.in/pages/shipping-policy"
+   },
+   "abroad": {
+    "quote": "…live in Recycled Wool Classics This Piece Has a story Navigate to next section Shipping Worldwide Free shipping in India on orders above ₹3000 Ethical Production We partner with fair wage factories &…",
+    "from": "https://doodlage.in/"
+   },
+   "returns": {
+    "quote": "Please note items purchased on COD are not refundable but can be returned/ exchanged against a store credit within 7 days of receiving the item.",
+    "from": "https://doodlage.in/pages/cash-on-delivery"
+   },
+   "cod": {
+    "quote": "…ls Prints with a purpose The Sale Edit LEGAL FAQs Refund Policy Shipping Policy Cash on Delivery Terms of Service Privacy Policy Canopy Policy Take Back Program Newsletter Sign up for insider access t…",
+    "from": "https://doodlage.in/"
+   }
+  },
+  "earth-rhythm": {
+   "pages": 5,
+   "contact": "https://earthrhythm.com/pages/contact-us",
+   "bulk": {
+    "quote": "Subscribe About Us About Us Who we are Why Earth Rhythm FAQs Careers Become a distributor Export Useful Links Useful Links Blog Disclaimer Privacy Policy Terms & Conditions Shipping & Returns Contact…",
+    "from": "https://earthrhythm.com/"
+   },
+   "abroad": {
+    "quote": "DO YOU SHIP WORLDWIDE?",
+    "from": "https://earthrhythm.com/pages/faq"
+   },
+   "returns": {
+    "quote": "The refund will be done within 15 days from the date of cancellation as store credit.",
+    "from": "https://earthrhythm.com/pages/shipping-returns"
+   },
+   "cod": {
+    "quote": "In case of any order(s) placed by the customer with payment option as Cash on Delivery (“COD”), the customer shall be required to pay at the time of check out, a partial amount of INR 100 (“COD fee”)…",
+    "from": "https://earthrhythm.com/pages/shipping-returns"
+   }
+  },
+  "fizzy-goblet": {
+   "pages": 5,
+   "contact": "https://www.fizzygoblet.com/pages/contact-us",
+   "bulk": {
+    "quote": "Official WhatsApp : +91-98710 50384 Calling Number : +91-91376 70169 Email: info@fizzygoblet.com (10.00am - 7.00pm) (Monday to Saturday) For Bulk order enquires, please write to us at vidhya@fizzygoblet.com .",
+    "from": "https://www.fizzygoblet.com/pages/contact-us"
+   },
+   "custom": {
+    "quote": "The shipping time for customised orders and out of stock products is longer and we will keep you informed about the approximate delivery date post ordering.",
+    "from": "https://www.fizzygoblet.com/pages/faqs"
+   },
+   "abroad": {
+    "quote": "Shipping Outside India For orders where shipping charges are applicable, it will be directly calculated at your checkout page according to the charges mentioned below: Price Range U.S.A Mauritius Rest…",
+    "from": "https://www.fizzygoblet.com/pages/shipping-delivery"
+   },
+   "returns": {
+    "quote": "If for some reason, you are unsatisfied with the order, fill in the details above and place the Returns & Exchanges request within 30 days from when it was shipped to you in an unused condition.",
+    "from": "https://www.fizzygoblet.com/pages/returns-and-exchanges"
+   },
+   "cod": {
+    "quote": "Shipping & Delivery Shipping & Delivery Shipping within India We Offer FREE Shipping, FREE COD on orders below 20K & FREE Reverse pickups in India We deliver across India and use reliable courier services for delivery.",
+    "from": "https://www.fizzygoblet.com/pages/shipping-delivery"
    }
   },
   "ellementry": {
-   "pages": 4,
+   "pages": 5,
    "img": "https://www.ellementry.com/cdn/shop/files/WA_Image.png?v=1729488453",
    "contact": "https://www.ellementry.com/pages/contact-us",
    "bulk": {
@@ -310,60 +485,14 @@
    "abroad": {
     "quote": "international orders process and shipping policy?",
     "from": "https://www.ellementry.com/pages/shipping-returns"
-   }
-  },
-  "bluecat-paper": {
-   "pages": 6,
-   "img": "https://www.bluecatpaper.com/wp-content/uploads/2025/11/Home-page-banner.jpg",
-   "contact": "https://www.bluecatpaper.com/contact-us/",
-   "bulk": {
-    "quote": "100% Tree-Free Paper and Handmade Paper Skip to content EMAIL us B2B Inquiry Form Shop New Arrivals Books Coptic Bound Notebooks Hardbound Notebooks Accordion Books Japanese Stitch Notebooks Art Books",
-    "from": "https://www.bluecatpaper.com/"
    },
-   "custom": {
-    "quote": "1 TON MOQ 80–300 GSM CUSTOM GSM & PRIVATE LABEL 30-DAY LEAD TIME GET MILL-DIRECT PRICING → 100% Tree-Free Zero Wood Pulp B2B GRS-certified paper 60 Tonnes Monthly Capacity WHO WE SUPPLY Built for sust…",
-    "from": "https://www.bluecatpaper.com/wholesale-tree-free-paper/"
+   "returns": {
+    "quote": "If there is a genuine defect in the product, we'd be happy to exchange your product with a replacement or a different product of the same value or refund your order amount within 7-10 working days aft…",
+    "from": "https://www.ellementry.com/pages/shipping-returns"
    },
-   "abroad": {
-    "quote": "International Shipping We ship globally to over 40 countries.",
-    "from": "https://www.bluecatpaper.com/shipping-policy/"
-   }
-  },
-  "eco-femme": {
-   "pages": 4,
-   "contact": "https://ecofemme.org/contact/",
-   "abroad": {
-    "quote": "For shipping outside India, shipping charges are included in your purchase, so you won’t incur any extra transport costs.",
-    "from": "https://ecofemme.org/shipping-cancellation-returns/"
-   }
-  },
-  "grassroutes": {
-   "pages": 2,
-   "img": "https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/1424209/846389_256587.png",
-   "contact": "https://www.grassroutes.co.in/contact-us"
-  },
-  "earth-rhythm": {
-   "pages": 5,
-   "contact": "https://earthrhythm.com/pages/contact-us",
-   "bulk": {
-    "quote": "Subscribe About Us About Us Who we are Why Earth Rhythm FAQs Careers Become a distributor Export Useful Links Useful Links Blog Disclaimer Privacy Policy Terms & Conditions Shipping & Returns Contact…",
-    "from": "https://earthrhythm.com/"
-   }
-  },
-  "fizzy-goblet": {
-   "pages": 4,
-   "contact": "https://www.fizzygoblet.com/pages/contact-us",
-   "bulk": {
-    "quote": "Official WhatsApp : +91-98710 50384 Calling Number : +91-91376 70169 Email: info@fizzygoblet.com (10.00am - 7.00pm) (Monday to Saturday) For Bulk order enquires, please write to us at vidhya@fizzygoblet.com .",
-    "from": "https://www.fizzygoblet.com/pages/contact-us"
-   },
-   "custom": {
-    "quote": "The shipping time for customised orders and out of stock products is longer and we will keep you informed about the approximate delivery date post ordering.",
-    "from": "https://www.fizzygoblet.com/pages/faqs"
-   },
-   "abroad": {
-    "quote": "Shipping Outside India For orders where shipping charges are applicable, it will be directly calculated at your checkout page according to the charges mentioned below: Price Range U.S.A Mauritius Rest…",
-    "from": "https://www.fizzygoblet.com/pages/shipping-delivery"
+   "cod": {
+    "quote": "With various paying option starting from card payments, net banking, wallet to cash on delivery, buying your favourite ellementry homeware product is super easy.",
+    "from": "https://www.ellementry.com/"
    }
   },
   "jigmat-couture": {
@@ -384,6 +513,10 @@
    "abroad": {
     "quote": "Start shopping Shipping Globally Now Made in India Free Pan-India Delivery Secure Payments Need Help?",
     "from": "https://freedomtree.in/"
+   },
+   "returns": {
+    "quote": "Returns and exchanges apply to damaged, defective or incorrectly delivered products: please report any damage within 24 hours of delivery and raise a return within 15 days.",
+    "from": "https://freedomtree.in/"
    }
   },
   "ethicus": {
@@ -393,66 +526,53 @@
    "abroad": {
     "quote": "For international orders, shipping is charged at actual courier rates, based on the destination country and the weight of your parcel (including packaging).",
     "from": "https://www.ethicus.in/pages/shipping-payment-policy"
-   }
-  },
-  "house-of-ekam": {
-   "pages": 4,
-   "contact": "https://houseofekam.com/pages/contact-us",
-   "bulk": {
-    "quote": "About us Corporate / Bulk enquiry Returns & exchange policy Curtain size calculator Blogs Privacy policy Terms of use Contact us Get in touch +919313362755 Send us a message Follow us Facebook Pintere…",
-    "from": "https://houseofekam.com/"
    },
-   "abroad": {
-    "quote": "We also ship worldwide Featured by 150+ Curtain Designs View all Add to cart Neel Paisley Print Semi Sheer Curtain from Rs.1,300.00 Add to cart Beige Poly Linen Sheer Curtain from Rs.999.00 Add to car…",
-    "from": "https://houseofekam.com/"
+   "returns": {
+    "quote": "Returns For a damaged, defective or wrong item reported within 4 days of delivery, we arrange the return pickup at our cost, within India and abroad, and the item is our responsibility until it reaches us.",
+    "from": "https://www.ethicus.in/pages/shipping-payment-policy"
+   },
+   "no_cod": {
+    "quote": "We do not offer cash on delivery.",
+    "from": "https://www.ethicus.in/pages/shipping-payment-policy"
    }
-  },
-  "kala-raksha": {
-   "pages": 1
   },
   "juicy-chemistry": {
    "pages": 3,
    "abroad": {
     "quote": "Shipped PAN India and worldwide, packed with the same care we put into what's inside the box.",
     "from": "https://juicychemistry.com/pages/shipping-policy"
+   },
+   "cod": {
+    "quote": "We also offer Cash-On-Delivery to many locations across India at an additional charge of ₹50.",
+    "from": "https://juicychemistry.com/pages/shipping-policy"
    }
   },
-  "indso": {
+  "house-of-ekam": {
    "pages": 5,
-   "img": "https://indso.in/cdn/shop/files/Untitled-1.png?v=1780980904&width=1200",
-   "contact": "https://indso.in/pages/contact",
-   "no_abroad": {
-    "quote": "International shipping INDSO currently ships within India only.",
-    "from": "https://indso.in/policies/shipping-policy"
-   }
-  },
-  "jhaji-store": {
-   "pages": 5,
-   "contact": "https://www.jhajistore.com/pages/contact-jhaji-store"
-  },
-  "injiri": {
-   "pages": 5,
-   "contact": "https://www.injiri.com/pages/contact-us",
+   "contact": "https://houseofekam.com/pages/contact-us",
    "bulk": {
-    "quote": "…act Us for Inquiries and Support For General Assistance : shop@injiri.co.in For Wholesale and Trade Inquiries : info@injiri.co.in For Press and Collaboration Requests : resource@injiri.co.in FAQ & Sup…",
-    "from": "https://www.injiri.com/pages/contact-us"
+    "quote": "About us Corporate / Bulk enquiry Returns & exchange policy Curtain size calculator Blogs Privacy policy Terms of use Contact us Get in touch +919313362755 Send us a message Follow us Facebook Pintere…",
+    "from": "https://houseofekam.com/"
    },
-   "custom": {
-    "quote": "Made-to-Order Products: Shipping timelines for made-to-order items vary based on the design and production requirements.",
-    "from": "https://www.injiri.com/policies/shipping-policy"
+   "no_custom": {
+    "quote": "We do not offer returns on any made-to-order products.",
+    "from": "https://houseofekam.com/pages/refund-returns-exchange-and-cancellations-policy"
    },
    "abroad": {
-    "quote": "International Orders Delivery Timeline: All ready-to-ship garments will be dispatched within 14 business days from the date of dispatch.",
-    "from": "https://www.injiri.com/policies/shipping-policy"
+    "quote": "We also ship worldwide Featured by 150+ Curtain Designs View all Add to cart Neel Paisley Print Semi Sheer Curtain from Rs.1,300.00 Add to cart Beige Poly Linen Sheer Curtain from Rs.999.00 Add to car…",
+    "from": "https://houseofekam.com/"
+   },
+   "returns": {
+    "quote": "We do not offer returns on any made-to-order products.",
+    "from": "https://houseofekam.com/pages/refund-returns-exchange-and-cancellations-policy"
+   },
+   "cod": {
+    "quote": "…the remotest parts of India Delivered to your doorstep We offer free shipping & cash-on-delivery in India.…",
+    "from": "https://houseofekam.com/"
    }
   },
-  "kama-ayurveda": {
-   "pages": 1,
-   "img": "https://www.kamaayurveda.com/in/media/homepage_images/banners/Kama_November-2021_Webloader_Amarrupa_440x500px_1_1.jpg",
-   "abroad": {
-    "quote": "Switch to our International Website for International shipping.",
-    "from": "https://www.kamaayurveda.com/in"
-   }
+  "kala-raksha": {
+   "pages": 1
   },
   "hidesign": {
    "pages": 5,
@@ -469,34 +589,71 @@
    "abroad": {
     "quote": "For International orders shipping charges will be applied Also, if a cancellation or return is requested after the order has been dispatched, any customs duties, taxes, or import fees incurred will re…",
     "from": "https://hidesign.com/pages/faq"
-   }
-  },
-  "kara-weaves": {
-   "pages": 3,
-   "img": "https://www.karaweaves.com/cdn/shop/files/slider5.jpg?v=1750100576",
-   "bulk": {
-    "quote": "…t, GA The Fort, NC Crabby Chic , NC Jolli Home Accent, SC Two Smart Cookies, GA Wholesale: Faire Powered By People India Dusaan Flourish Jaypore Aambal Bunti You will also find our products in-house a…",
-    "from": "https://www.karaweaves.com/pages/stockist-new"
    },
-   "abroad": {
-    "quote": "International shipping was This is our second purchase & we love your products.",
-    "from": "https://www.karaweaves.com/"
+   "returns": {
+    "quote": "You can return the products, up to 7 days from the date of delivery.",
+    "from": "https://hidesign.com/pages/faq"
+   },
+   "cod": {
+    "quote": "- If the value of the replacement product exceeds that of the previously purchased product, the difference will have to be paid to us as Cash on Delivery (COD) or via Net Banking.",
+    "from": "https://hidesign.com/pages/faq"
    }
   },
-  "khaki-tours": {
+  "kama-ayurveda": {
    "pages": 1,
-   "img": "https://res.cloudinary.com/dsnnuxkfu/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1775119245/5_zvc3jn.png"
+   "img": "https://www.kamaayurveda.com/in/media/homepage_images/banners/Kama_November-2021_Webloader_Amarrupa_440x500px_1_1.jpg",
+   "abroad": {
+    "quote": "Switch to our International Website for International shipping.",
+    "from": "https://www.kamaayurveda.com/in"
+   }
   },
-  "kapi-kottai": {
-   "pages": 4,
-   "contact": "https://kapikottai.coffee/pages/contact-us",
+  "indso": {
+   "pages": 6,
+   "img": "https://indso.in/cdn/shop/files/Untitled-1.png?v=1780980904&width=1200",
+   "contact": "https://indso.in/pages/contact",
+   "no_abroad": {
+    "quote": "International shipping INDSO currently ships within India only.",
+    "from": "https://indso.in/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "For hygiene and safety reasons, we do not accept returns on opened or used products.",
+    "from": "https://indso.in/policies/refund-policy"
+   },
+   "cod": {
+    "quote": "COD orders To cancel a COD order, email contact@indso.in on the same day the order is placed.",
+    "from": "https://indso.in/policies/refund-policy"
+   }
+  },
+  "injiri": {
+   "pages": 6,
+   "contact": "https://www.injiri.com/pages/contact-us",
+   "bulk": {
+    "quote": "…act Us for Inquiries and Support For General Assistance : shop@injiri.co.in For Wholesale and Trade Inquiries : info@injiri.co.in For Press and Collaboration Requests : resource@injiri.co.in FAQ & Sup…",
+    "from": "https://www.injiri.com/pages/contact-us"
+   },
    "custom": {
-    "quote": "…āpilogs Search Log in Shopping Bag Contact Us Have any questions or feedback or custom orders?…",
-    "from": "https://kapikottai.coffee/pages/contact-us"
+    "quote": "Made-to-Order Products: Shipping timelines for made-to-order items vary based on the design and production requirements.",
+    "from": "https://www.injiri.com/policies/shipping-policy"
    },
    "abroad": {
-    "quote": "Do you ship internationally?",
-    "from": "https://kapikottai.coffee/pages/faq"
+    "quote": "International Orders Delivery Timeline: All ready-to-ship garments will be dispatched within 14 business days from the date of dispatch.",
+    "from": "https://www.injiri.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "…y customs or the shipping agency, the order shall be deemed non-refundable, and no refund, replacement, or credit note shall be issued.…",
+    "from": "https://www.injiri.com/policies/shipping-policy"
+   },
+   "no_cod": {
+    "quote": "Cash on Delivery (COD) is not available.",
+    "from": "https://www.injiri.com/policies/shipping-policy"
+   }
+  },
+  "jhaji-store": {
+   "pages": 6,
+   "contact": "https://www.jhajistore.com/pages/contact-jhaji-store",
+   "returns": {
+    "quote": "If your order is cancelled, after your credit/debit card has been charged, you will receive the refund in 5-7 working days.",
+    "from": "https://www.jhajistore.com/policies/refund-policy"
    }
   },
   "ka-sha": {
@@ -509,11 +666,33 @@
    "abroad": {
     "quote": "Ka-Sha Skip to content We ship Worldwide!",
     "from": "https://www.ka-sha.com/"
+   },
+   "returns": {
+    "quote": "Ka-Sha takes no responsibility for non-delivery of orders due to unsettled duty/tax charges, and will provide no refund for the same.",
+    "from": "https://www.ka-sha.com/policies/shipping-policy"
    }
   },
   "katkatha-puppet-arts-trust": {
-   "pages": 3,
-   "contact": "https://katkatha.org/contact-us/"
+   "error": "fetch failed"
+  },
+  "kara-weaves": {
+   "pages": 4,
+   "img": "https://www.karaweaves.com/cdn/shop/files/slider5.jpg?v=1750100576",
+   "bulk": {
+    "quote": "…t, GA The Fort, NC Crabby Chic , NC Jolli Home Accent, SC Two Smart Cookies, GA Wholesale: Faire Powered By People India Dusaan Flourish Jaypore Aambal Bunti You will also find our products in-house a…",
+    "from": "https://www.karaweaves.com/pages/stockist-new"
+   },
+   "abroad": {
+    "quote": "International shipping was This is our second purchase & we love your products.",
+    "from": "https://www.karaweaves.com/"
+   },
+   "returns": {
+    "quote": "About Us Media Spotlights Stockists Search Log in Cart Item added to your cart View cart Check out Continue shopping Refund policy Returns Our policy lasts 30 days.",
+    "from": "https://www.karaweaves.com/policies/refund-policy"
+   }
+  },
+  "khaki-tours": {
+   "error": "fetch failed"
   },
   "kadam-haat": {
    "pages": 6,
@@ -529,10 +708,56 @@
    "abroad": {
     "quote": "…ashanth Doreswamy President & CEO, AUMOVIO ‹ › Featured In Kadam Haat in Action Shipping Worldwide COD Available Within India Customer Support Secure Payments Go to item 1 Go to item 2 Go to item 3 Go…",
     "from": "https://www.kadamhaat.com/"
+   },
+   "returns": {
+    "quote": "Accept Decline Return & Exchange Policy (7 Days) Return Policy At Kadam Haat, every product is handcrafted by skilled artisans.",
+    "from": "https://www.kadamhaat.com/pages/return-refund-policy"
+   },
+   "cod": {
+    "quote": "…resident & CEO, AUMOVIO ‹ › Featured In Kadam Haat in Action Shipping Worldwide COD Available Within India Customer Support Secure Payments Go to item 1 Go to item 2 Go to item 3 Go to item 4 House of…",
+    "from": "https://www.kadamhaat.com/"
+   }
+  },
+  "kapi-kottai": {
+   "pages": 5,
+   "contact": "https://kapikottai.coffee/pages/contact-us",
+   "custom": {
+    "quote": "…āpilogs Search Log in Shopping Bag Contact Us Have any questions or feedback or custom orders?…",
+    "from": "https://kapikottai.coffee/pages/contact-us"
+   },
+   "abroad": {
+    "quote": "Do you ship internationally?",
+    "from": "https://kapikottai.coffee/pages/faq"
+   },
+   "returns": {
+    "quote": "…ur Order Kāpilogs Search Log in Shopping Bag Shipping, Delivery & Replacements, Refunds Shipping Policy Kāpikottai will prepare your order for shipping from 3 to 5 days from the order placement date.…",
+    "from": "https://kapikottai.coffee/pages/delivery-returns"
+   }
+  },
+  "kiniho": {
+   "pages": 1
+  },
+  "krya": {
+   "pages": 2
+  },
+  "kashmir-loom": {
+   "pages": 5,
+   "contact": "https://kashmirloom.com/en-us/pages/customer-service",
+   "no_bulk": {
+    "quote": "…s Do not sell my personal information CONNECT WITH US CONNECT WITH US Subscribe Wholesale Work with us Facebook Instagram YouTube Copyright © 2025 Kashmir Loom american express apple pay diners club d…",
+    "from": "https://kashmirloom.com/en-us"
+   },
+   "abroad": {
+    "quote": "International orders are usually delivered within 7-10 business days and domestic orders within 6-8 business days.",
+    "from": "https://kashmirloom.com/en-us/pages/customer-service"
+   },
+   "returns": {
+    "quote": "Given the handmade nature of our products, we do not offer returns or exchanges on products which are delivered in perfect condition as per the order placed.",
+    "from": "https://kashmirloom.com/en-us/pages/customer-service"
    }
   },
   "kashmirbox": {
-   "pages": 4,
+   "pages": 5,
    "contact": "https://www.kashmirbox.com/pages/contact",
    "custom": {
     "quote": "The following are not eligible for returns or exchanges: Customized orders Products bought during a sale on the website Damaged, tampered-with, or used products Reverse Pickup Reverse pickup is availa…",
@@ -541,22 +766,18 @@
    "abroad": {
     "quote": "For international orders, shipping costs are based on weight and may vary with order volume and delivery location.",
     "from": "https://www.kashmirbox.com/pages/return-policy"
-   }
-  },
-  "kashmir-loom": {
-   "pages": 5,
-   "contact": "https://kashmirloom.com/en-us/pages/customer-service",
-   "bulk": {
-    "quote": "…s Store Locations Events In The Press CONNECT WITH US CONNECT WITH US Subscribe Wholesale Work with us Facebook Instagram YouTube Copyright © 2025 Kashmir Loom american express apple pay diners club d…",
-    "from": "https://kashmirloom.com/en-us"
    },
-   "abroad": {
-    "quote": "International orders are usually delivered within 7-10 business days and domestic orders within 6-8 business days.",
-    "from": "https://kashmirloom.com/en-us/pages/customer-service"
+   "returns": {
+    "quote": "Returns must be requested within 48 hours of delivery for food orders and within 7 days of delivery for craft orders.",
+    "from": "https://www.kashmirbox.com/pages/return-policy"
+   },
+   "cod": {
+    "quote": "Cash on Delivery orders within India carry a charge of Rs 49 for eligible pin codes.",
+    "from": "https://www.kashmirbox.com/pages/return-policy"
    }
   },
   "khara-kapas": {
-   "pages": 4,
+   "pages": 5,
    "img": "https://kharakapas.com/cdn/shop/files/kk-aw26-divider-desktop-54ac1.png?v=1796013439&width=2048",
    "custom": {
     "quote": "please note that the product is one of a kind and shall not be customized, exchanged or returned at any stage.",
@@ -565,32 +786,10 @@
    "abroad": {
     "quote": "FALL WINTER '26 THE KHARA KAPAS EXPERIENCE All-Natural Fabrics Free shipping worldwide Easy 14-day exchanges STORIES What to Shop During an End of Season Sale: A Complete Fashion Guide An end of seaso…",
     "from": "https://kharakapas.com/"
-   }
-  },
-  "krya": {
-   "pages": 2
-  },
-  "kiniho": {
-   "pages": 2
-  },
-  "khamir": {
-   "pages": 5,
-   "bulk": {
-    "quote": "…bhai Padhiyar - Weaver from Kutch Ramjibhai Maheshwari - Weaver From Kutch Shop Wholesale Track Order Log in Instagram Facebook YouTube Pause slideshow Play slideshow Free shipping on all orders above…",
-    "from": "https://shop.khamir.org/"
    },
-   "no_abroad": {
-    "quote": "…ack Order Log in Instagram Facebook YouTube Pause slideshow Play slideshow Free shipping on all orders above INR 4500 in India shipping worldwide now Call Us On +91 9099908050 if you cannot find what…",
-    "from": "https://shop.khamir.org/"
-   }
-  },
-  "kullvi-whims": {
-   "pages": 3,
-   "img": "https://kullviwhims.com/cdn/shop/files/3F3A3189.jpg?v=1647354268",
-   "contact": "https://kullviwhims.com/pages/contact",
-   "abroad": {
-    "quote": "🌍 International Shipping We offer worldwide shipping to most countries.",
-    "from": "https://kullviwhims.com/policies/shipping-policy"
+   "returns": {
+    "quote": "…'26 THE KHARA KAPAS EXPERIENCE All-Natural Fabrics Free shipping worldwide Easy 14-day exchanges STORIES What to Shop During an End of Season Sale: A Complete Fashion Guide An end of season sale is a…",
+    "from": "https://kharakapas.com/"
    }
   },
   "kreeda": {
@@ -598,23 +797,54 @@
    "bulk": {
     "quote": "Corporate gifting Kreeda games are ideal for gifting on festive occasions.",
     "from": "https://kreedagames.com/pages/corporate"
+   },
+   "returns": {
+    "quote": "Cancellations & Refunds Policy All orders cancelled after 48 hours are subject to an administration fee whether or not your order is shipped.",
+    "from": "https://kreedagames.com/pages/delivery-information"
    }
   },
-  "kumbhi-kagaz": {
+  "kullvi-whims": {
    "pages": 4,
-   "contact": "https://www.kumbhikagaz.com/pages/contact",
+   "img": "https://kullviwhims.com/cdn/shop/files/3F3A3189.jpg?v=1647354268",
+   "contact": "https://kullviwhims.com/pages/contact",
    "abroad": {
-    "quote": "View cart Check out Continue shopping Shipping policy For International buyers, orders are shipped and delivered through registered international courier companies and/or International speed post only.",
-    "from": "https://www.kumbhikagaz.com/policies/shipping-policy"
+    "quote": "🌍 International Shipping We offer worldwide shipping to most countries.",
+    "from": "https://kullviwhims.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "…Zimbabwe INR ₹ SHOP OUR STORY COLLABORATIONS PRESS CONNECT Search 0 Log in Cart Refund policy We have a 5-day return policy, which means you have 5 days after receiving your item to request a return.…",
+    "from": "https://kullviwhims.com/policies/refund-policy"
    }
   },
-  "maavni-designs": {
-   "pages": 2,
-   "img": "https://maavni.com/cdn/shop/files/hand_painted_pattachitra_horse.jpg?v=1774009183",
-   "contact": "https://maavni.com/pages/contact",
+  "khamir": {
+   "pages": 6,
+   "bulk": {
+    "quote": "…bhai Padhiyar - Weaver from Kutch Ramjibhai Maheshwari - Weaver From Kutch Shop Wholesale Track Order Log in Instagram Facebook YouTube Pause slideshow Play slideshow Free shipping on all orders above…",
+    "from": "https://shop.khamir.org/"
+   },
+   "no_abroad": {
+    "quote": "…ack Order Log in Instagram Facebook YouTube Pause slideshow Play slideshow Free shipping on all orders above INR 4500 in India shipping worldwide now Call Us On +91 9099908050 if you cannot find what…",
+    "from": "https://shop.khamir.org/"
+   },
+   "returns": {
+    "quote": "Give you a full refund for the price you paid for the goods Products that are eligible for a return, can be returned within 10 days of receiving the merchandise.",
+    "from": "https://shop.khamir.org/policies/refund-policy"
+   },
+   "cod": {
+    "quote": "Customers will have to ship the returnable products themselves via a COD courier service.",
+    "from": "https://shop.khamir.org/policies/refund-policy"
+   }
+  },
+  "karghewale": {
+   "pages": 4,
+   "contact": "https://www.karghewale.com/contact-us",
+   "bulk": {
+    "quote": "Get a Wholesale Account Previous Next Categories Yardages SHOP Stoles SHOP Saris SHOP Home Furnishing SHOP Towels SHOP Table Linens SHOP Kitchen Linen SHOP Wraps & Throws SHOP All products...",
+    "from": "https://www.karghewale.com/"
+   },
    "custom": {
-    "quote": "Women Empowerment Sustainability Authentic Art Customisation Global Reach Manufacturers Honoring India’s heritage through handcrafted art, where age-old traditions meet timeless craftsmanship.",
-    "from": "https://maavni.com/"
+    "quote": "…of India who have come together under an umbrella brand with a promise to offer bespoke handwoven textiles in contemporary designs and exemplary quality.…",
+    "from": "https://www.karghewale.com/"
    }
   },
   "kimirica": {
@@ -635,29 +865,36 @@
    "abroad": {
     "quote": "Do you ship internationally?",
     "from": "https://www.kimirica.shop/pages/faqs"
-   }
-  },
-  "karghewale": {
-   "pages": 4,
-   "contact": "https://www.karghewale.com/contact-us",
-   "bulk": {
-    "quote": "Get a Wholesale Account Previous Next Categories Yardages SHOP Stoles SHOP Saris SHOP Home Furnishing SHOP Towels SHOP Table Linens SHOP Kitchen Linen SHOP Wraps & Throws SHOP All products...",
-    "from": "https://www.karghewale.com/"
    },
-   "custom": {
-    "quote": "…of India who have come together under an umbrella brand with a promise to offer bespoke handwoven textiles in contemporary designs and exemplary quality.…",
-    "from": "https://www.karghewale.com/"
+   "returns": {
+    "quote": "For prepaid RTO orders , an eligible refund will be initiated within 5–7 business days after the returned shipment has been received and verified at our fulfilment centre.",
+    "from": "https://www.kimirica.shop/pages/shipping-policy"
+   },
+   "cod": {
+    "quote": "Cash on Delivery (COD) or other convenience charges, where applicable, will also be displayed at checkout before the order is placed.",
+    "from": "https://www.kimirica.shop/pages/shipping-policy"
    }
   },
-  "last-forest": {
+  "kumbhi-kagaz": {
    "pages": 5,
-   "img": "https://cdn.shopify.com/s/files/1/0013/7923/7933/files/preview_images/107f901cf08148f18c92aa197207cae6.thumbnail.0000000_1200x.jpg?v=1654205146",
-   "contact": "https://lastforest.in/contact"
+   "contact": "https://www.kumbhikagaz.com/pages/contact",
+   "abroad": {
+    "quote": "View cart Check out Continue shopping Shipping policy For International buyers, orders are shipped and delivered through registered international courier companies and/or International speed post only.",
+    "from": "https://www.kumbhikagaz.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "In case of any Refunds approved by the KUMBHI KAGAZ PRIVATE LIMITED, it’ll take 3-5 days for the refund to be processed to the end customer.",
+    "from": "https://www.kumbhikagaz.com/policies/refund-policy"
+   }
   },
-  "malai": {
-   "pages": 3,
-   "img": "https://malai.eco/cdn/shop/files/CB219488-5C8B-4E6E-A989-ACB8D6787EDA.jpg?v=1635226380",
-   "contact": "https://malai.eco/pages/contact"
+  "maavni-designs": {
+   "pages": 2,
+   "img": "https://maavni.com/cdn/shop/files/hand_painted_pattachitra_horse.jpg?v=1774009183",
+   "contact": "https://maavni.com/pages/contact",
+   "custom": {
+    "quote": "Women Empowerment Sustainability Authentic Art Customisation Global Reach Manufacturers Honoring India’s heritage through handcrafted art, where age-old traditions meet timeless craftsmanship.",
+    "from": "https://maavni.com/"
+   }
   },
   "maati-ghar": {
    "pages": 5,
@@ -674,10 +911,40 @@
    "abroad": {
     "quote": "…t Ledra Textile Art Contact Rewards My Account Log In For customized, bulk, and international orders, please contact us via WhatsApp on +91-7260815628 or Email at maatikaghar@gmail.com Shop Now Discov…",
     "from": "https://www.maatighar.com/"
+   },
+   "returns": {
+    "quote": "To be eligible for a return or exchange, the item must be unused, in its original condition, and returned within 7 days of receipt.",
+    "from": "https://www.maatighar.com/shipping-returns"
+   }
+  },
+  "last-forest": {
+   "pages": 6,
+   "img": "https://cdn.shopify.com/s/files/1/0013/7923/7933/files/preview_images/107f901cf08148f18c92aa197207cae6.thumbnail.0000000_1200x.jpg?v=1654205146",
+   "contact": "https://lastforest.in/contact",
+   "custom": {
+    "quote": "Important Notes: Refunds will not be issued if the returned product is altered or customized.",
+    "from": "https://lastforest.in/policies/refund-policy"
+   },
+   "returns": {
+    "quote": "Order cancel/return requests need to be done within 24 hours of placing the order.",
+    "from": "https://lastforest.in/policies/refund-policy"
+   }
+  },
+  "malai": {
+   "pages": 4,
+   "img": "https://malai.eco/cdn/shop/files/CB219488-5C8B-4E6E-A989-ACB8D6787EDA.jpg?v=1635226380",
+   "contact": "https://malai.eco/pages/contact",
+   "bulk": {
+    "quote": "…, please contact us at: Email: updates@malai.eco Website: https://www.malai.eco Corporate gifting Your gifting made chic, with finest quality craftmanship and from home compostable and regenerative bi…",
+    "from": "https://malai.eco/pages/refund-policy"
+   },
+   "returns": {
+    "quote": "No refunds will be provided for any other reason.",
+    "from": "https://malai.eco/pages/refund-policy-1"
    }
   },
   "manam-chocolate": {
-   "pages": 5,
+   "pages": 6,
    "img": "https://manamchocolate.com/cdn/shop/files/Desktop_1_1855b3ba-c671-4a7d-a6a4-c6d9e24e5b5b.jpg?v=1785907461",
    "contact": "https://manamchocolate.com/pages/contact",
    "bulk": {
@@ -687,10 +954,22 @@
    "custom": {
     "quote": "From ready-to-order hampers and keepsake tins to bespoke gift selections, let us help you find experiences they'll genuinely enjoy.",
     "from": "https://manamchocolate.com/pages/corporate-bulk-ordering"
+   },
+   "returns": {
+    "quote": "There will be no refund if the taste of the product is not to the customer’s liking or if the customer thinks it is not good enough as long as the product is within the expiry date.",
+    "from": "https://manamchocolate.com/pages/refund-policy"
    }
   },
   "neemli-naturals": {
    "pages": 1
+  },
+  "naagin": {
+   "pages": 4,
+   "contact": "https://www.naaginsauce.com/pages/contact-us",
+   "bulk": {
+    "quote": "Useful Links Media Careers Corporate & Wholesale Contact Us Policies FAQs Terms & Conditions Policies Follow Me Facebook Twitter Instagram Youtube Copyright &copy; 2026 Naagin .",
+    "from": "https://www.naaginsauce.com/"
+   }
   },
   "muezart": {
    "pages": 5,
@@ -717,8 +996,24 @@
     "from": "https://moralfibre-fabrics.com/"
    }
   },
-  "memeraki": {
+  "meiraas": {
    "pages": 6,
+   "contact": "https://meiraas.com/contact-us/",
+   "bulk": {
+    "quote": "6- Do you take corporate orders/B2B orders?",
+    "from": "https://meiraas.com/faqs/"
+   },
+   "abroad": {
+    "quote": "International Shipping We ship worldwide.",
+    "from": "https://meiraas.com/shipping/"
+   },
+   "returns": {
+    "quote": "No Refund/Cancellation is legible on any Made on Order product due to timeline, as explained above.",
+    "from": "https://meiraas.com/shipping/"
+   }
+  },
+  "memeraki": {
+   "pages": 7,
    "contact": "https://www.memeraki.com/pages/contact-us",
    "bulk": {
     "quote": "We have also worked with multiple B2B clients to enable brands and organisations to incorporate heritage art and culture in their brand storytelling in compelling ways.",
@@ -731,14 +1026,10 @@
    "abroad": {
     "quote": "Ships in 3-4 Days 🌍 Worldwide Shipping",
     "from": "https://www.memeraki.com/"
-   }
-  },
-  "naagin": {
-   "pages": 4,
-   "contact": "https://www.naaginsauce.com/pages/contact-us",
-   "bulk": {
-    "quote": "Useful Links Media Careers Corporate & Wholesale Contact Us Policies FAQs Terms & Conditions Policies Follow Me Facebook Twitter Instagram Youtube Copyright &copy; 2026 Naagin .",
-    "from": "https://www.naaginsauce.com/"
+   },
+   "returns": {
+    "quote": "…RETURNS & REFUND Policy Since all our artworks are made to order, we currently do not accept returns or refunds for orders that are received in expected condition.…",
+    "from": "https://www.memeraki.com/policies/refund-policy"
    }
   },
   "mitticool": {
@@ -748,6 +1039,10 @@
    "bulk": {
     "quote": "For more information or bulk orders, please contact us.",
     "from": "https://mitticool.com/"
+   },
+   "returns": {
+    "quote": "We provide a full refund or replacement for any defective products if the product is purchased from our website (mitticool.com) and return request reported within 2 days from the date of delivery .",
+    "from": "https://mitticool.com/frequently-asked-questions/"
    }
   },
   "nor-black-nor-white": {
@@ -757,6 +1052,10 @@
     "quote": "Love, Mriga & Amrit 🛍 MADE TO ORDER 🌈 SIZE INCLUSIVE ✂️ CUSTOM FITS TOO!",
     "from": "https://norblacknorwhite.in/pages/about-us"
    }
+  },
+  "nolwa": {
+   "pages": 3,
+   "contact": "https://nolwastudio.com/Contacts"
   },
   "nappa-dori": {
    "pages": 5,
@@ -772,22 +1071,48 @@
    "abroad": {
     "quote": "In cases of International shipping , prices may vary when logging into the site from different postal codes and locations.",
     "from": "https://www.nappadori.com/pages/terms-conditions"
+   },
+   "returns": {
+    "quote": "…been hampered or damaged while transportation MUST be notified by email within 48 hours of the product being delivered and returned to our warehouse within a strict time period of one week, else Napp…",
+    "from": "https://www.nappadori.com/pages/terms-conditions"
    }
   },
+  "pascati": {
+   "pages": 3
+  },
   "nicobar": {
-   "pages": 5,
+   "pages": 6,
    "contact": "https://www.nicobar.com/pages/contact-us",
    "bulk": {
-    "quote": "…pr enquires: pr@nicobar.com Collaborations: marketingteam@nicobar.com Corporate/bulk orders: corporate@nicobar.com Nicobar Design Private Limited Second Floor, Khasra No 390, Between Pillor no 112-113…",
-    "from": "https://www.nicobar.com/pages/contact-us"
+    "quote": "…pr enquires: pr@nicobar.com Collaborations: marketingteam@nicobar.com Corporate/bulk orders: corporate@nicobar.com Loading..…",
+    "from": "https://www.nicobar.com/pages/shipping-returns"
    },
    "abroad": {
     "quote": "See T&Cs We ship worldwide We ship worldwide visit global.nicobar.com Secure Payment Safer, faster, and more secure online payment Cash on delivery COD available Find a store near you care@nicobar.com…",
     "from": "https://www.nicobar.com/"
+   },
+   "returns": {
+    "quote": "SIGN ME UP Easy returns Return within 15 days of order delivery.",
+    "from": "https://www.nicobar.com/"
+   },
+   "cod": {
+    "quote": "…global.nicobar.com Secure Payment Safer, faster, and more secure online payment Cash on delivery COD available Find a store near you care@nicobar.com corporate@nicobar.com pr@nicobar.com +91 858800015…",
+    "from": "https://www.nicobar.com/"
+   }
+  },
+  "paaduks": {
+   "pages": 4,
+   "returns": {
+    "quote": "…wear Online for Men & Women - Planet Paaduks End Of Year Sale Dispatched Within 24 Working Hours Easy 7-Day Return and Exchange* Account Cart 0 ₹999 Store ₹1,999 Store ₹2,499 Store Bestsellers Women W…",
+    "from": "https://www.planetpaaduks.in/"
+   },
+   "cod": {
+    "quote": "Partial Cash on Delivery A nominal fee is payable upfront and is non-refundable if the order is cancelled after dispatch.",
+    "from": "https://www.planetpaaduks.in/pages/shipping-returns-exchanges"
    }
   },
   "no-nasties": {
-   "pages": 4,
+   "pages": 6,
    "contact": "https://www.nonasties.in/pages/contact-us",
    "bulk": {
     "quote": "do you take bulk or wholesale orders?",
@@ -800,17 +1125,15 @@
    "abroad": {
     "quote": "returns & exchanges products & orders shipping within India international shipping organic cotton & carbon our story everything else returns & exchanges how do I return or exchange my order?",
     "from": "https://www.nonasties.in/pages/faq"
+   },
+   "returns": {
+    "quote": "within 3 working days of your return reaching our warehouse, we issue the store credit, start the refund or ship the exchange.",
+    "from": "https://www.nonasties.in/pages/faq"
+   },
+   "cod": {
+    "quote": "cash on delivery orders get the refund by bank transfer or UPI.",
+    "from": "https://www.nonasties.in/pages/faq"
    }
-  },
-  "nolwa": {
-   "pages": 3,
-   "contact": "https://nolwastudio.com/Contacts"
-  },
-  "pascati": {
-   "pages": 2
-  },
-  "paaduks": {
-   "pages": 3
   },
   "phool": {
    "pages": 3,
@@ -819,18 +1142,10 @@
    "bulk": {
     "quote": "You can place bulk orders by contacting us via bulk@phool.co or just call us at +91-9561971350 (10 AM - 6 PM, Monday to Saturday).",
     "from": "https://phool.co/pages/shipping-1"
-   }
-  },
-  "p-tal": {
-   "pages": 6,
-   "contact": "https://ptal.in/pages/contact",
-   "bulk": {
-    "quote": "…sentials Shop by set P•TAL As Seen on National TV Th Se Thathera About Us Kalai Corporate Gifting Personal Gifting Contact Us Our Stories Log in Cart Close cart Total MRP ₹0.00 Shipping ₹0.00 Total Pa…",
-    "from": "https://ptal.in/"
    },
-   "custom": {
-    "quote": "…ass and bronze vessels promote health through natural mineral infusion Complete Customisation Logo engraving, custom cards and curated hampers tailored for your requirements Choose From Our Curated Co…",
-    "from": "https://ptal.in/pages/corporate-gifting"
+   "returns": {
+    "quote": "In the event that your receive a damaged product, please initiate a return by reaching out to us within 48 hours after you receive the package.",
+    "from": "https://phool.co/pages/shipping-1"
    }
   },
   "okhai": {
@@ -856,14 +1171,30 @@
    "abroad": {
     "quote": "Kindly note that international orders are also not eligible for return/exchange.",
     "from": "https://okhai.org/pages/frequently-asked-questions"
+   },
+   "returns": {
+    "quote": "Returns are covered by the 30 Day Replacement Guarantee The buyer needs to intimate okhai.org within 30 (thirty) days of receipt of goods about the reason for seeking refund.",
+    "from": "https://okhai.org/pages/refund-and-cancellation-policy"
    }
   },
-  "porgai-artisans": {
-   "pages": 2,
-   "contact": "https://tribalhealth.org/contact-us/"
+  "p-tal": {
+   "pages": 6,
+   "contact": "https://ptal.in/pages/contact",
+   "bulk": {
+    "quote": "…sentials Shop by set P•TAL As Seen on National TV Th Se Thathera About Us Kalai Corporate Gifting Personal Gifting Contact Us Our Stories Log in Cart Close cart Total MRP ₹0.00 Shipping ₹0.00 Total Pa…",
+    "from": "https://ptal.in/"
+   },
+   "custom": {
+    "quote": "…ass and bronze vessels promote health through natural mineral infusion Complete Customisation Logo engraving, custom cards and curated hampers tailored for your requirements Choose From Our Curated Co…",
+    "from": "https://ptal.in/pages/corporate-gifting"
+   },
+   "returns": {
+    "quote": "Returns for Non-Damaged Products If for any reason you are not completely satisfied with your purchase, we are happy to accept return requests within **7 days from the date of delivery**.",
+    "from": "https://ptal.in/policies/refund-policy"
+   }
   },
   "paul-and-mike": {
-   "pages": 5,
+   "pages": 6,
    "contact": "https://www.paulandmike.co/pages/urgent-contact-us",
    "bulk": {
     "quote": "Mon-Fri, 10am-6pm For business/corporate orders- tarun@zenrivabrands.com or +91 7306821979 AS SEEN ON Instagram Facebook Twitter LinkedIn Home About FAQs Contact Mythbusters Privacy Policy Terms & Con…",
@@ -872,7 +1203,22 @@
    "custom": {
     "quote": "Customized Gift Messaging Share your message, and we'll add it to your gift.",
     "from": "https://www.paulandmike.co/pages/corporate-gifting"
+   },
+   "abroad": {
+    "quote": "Is international shipping available?",
+    "from": "https://www.paulandmike.co/pages/faqs"
+   },
+   "returns": {
+    "quote": "Product returns Once products are delivered to you and accepted as accurate and as per the original order, there is no refund or exchange possible.",
+    "from": "https://www.paulandmike.co/pages/shipping-and-return-policy"
+   },
+   "no_cod": {
+    "quote": "COD is not available.",
+    "from": "https://www.paulandmike.co/pages/shipping-and-return-policy"
    }
+  },
+  "rumals-of-chamba": {
+   "pages": 1
   },
   "raw-mango": {
    "pages": 3,
@@ -887,17 +1233,23 @@
     "from": "https://rehwasociety.org/pages/contact-us"
    }
   },
+  "porgai-artisans": {
+   "pages": 2,
+   "contact": "https://tribalhealth.org/contact-us/"
+  },
+  "sahaja-seeds": {
+   "pages": 1
+  },
+  "sarita-handa": {
+   "error": "403"
+  },
   "phantom-hands": {
    "pages": 6,
    "img": "https://phantomhands.in/media/_1200x630_crop_center-center_82_none/01_Banner_Image_AR_2026-03-18-034022_ltyg.jpeg?v=1795614215",
-   "contact": "https://phantomhands.in/contact"
-  },
-  "rumals-of-chamba": {
-   "pages": 3,
-   "contact": "https://www.rumalsofchamba.com/contact-us/",
-   "custom": {
-    "quote": "…e Accessories Wall Hangings Coasters Cushion Covers Frames Handbags Home Accent Customisation Saree Dupatta Jackets Shirts Blouse Our Services Our Story Publications Books Partitions Dhaknu (Coverlets…",
-    "from": "https://www.rumalsofchamba.com/"
+   "contact": "https://phantomhands.in/contact",
+   "abroad": {
+    "quote": "Do you ship internationally?",
+    "from": "https://phantomhands.in/faqs"
    }
   },
   "pilgrim": {
@@ -913,11 +1265,16 @@
    },
    "abroad": {
     "quote": "Do you ship outside India?",
-    "from": "https://discoverpilgrim.com/pages/contact"
+    "from": "https://discoverpilgrim.com/pages/faq"
+   },
+   "returns": {
+    "quote": "The return/ replacement request is generated after 3 days from the date of delivery Order Cancellation We allow order cancellation before your order is processed.",
+    "from": "https://discoverpilgrim.com/pages/copy-of-shipping-returns"
+   },
+   "cod": {
+    "quote": "We also offer Cash-On-Delivery .",
+    "from": "https://discoverpilgrim.com/pages/copy-of-shipping-returns"
    }
-  },
-  "sarita-handa": {
-   "error": "403"
   },
   "ras-luxury-skincare": {
    "pages": 6,
@@ -934,44 +1291,44 @@
    "abroad": {
     "quote": "Do you offer international shipping?",
     "from": "https://www.rasluxuryoils.com/en-us/pages/faqs"
-   }
-  },
-  "ruby-s-organics": {
-   "pages": 5,
-   "img": "https://cdn.shopify.com/s/files/1/0590/1303/8252/files/SOCIAL-WEBSITE.jpg?v=1653484973",
-   "contact": "https://rubysorganics.in/pages/contact",
-   "abroad": {
-    "quote": "WE SHIP INTERNATIONALLY!",
-    "from": "https://rubysorganics.in/"
+   },
+   "returns": {
+    "quote": "No return or exchange on lipsticks.",
+    "from": "https://www.rasluxuryoils.com/en-us/pages/shipping-returns"
+   },
+   "cod": {
+    "quote": "Free Delivery Cash On Delivery Hassle Free Return Let's keep in touch QUICK LINKS Locations FAQs Recycle with RAS Awards & Press RAS Professional Track Your Order INFORMATION Our Story Our Ingredients…",
+    "from": "https://www.rasluxuryoils.com/en-us"
    }
   },
   "shrujan": {
    "pages": 2,
    "contact": "https://shrujan.org/contact-us/"
   },
-  "meiraas": {
-   "pages": 5,
-   "contact": "https://meiraas.com/contact-us/",
-   "bulk": {
-    "quote": "Do you take corporate orders/B2B orders?",
-    "from": "https://meiraas.com/contact-us/"
-   },
+  "ruby-s-organics": {
+   "pages": 6,
+   "img": "https://cdn.shopify.com/s/files/1/0590/1303/8252/files/SOCIAL-WEBSITE.jpg?v=1653484973",
+   "contact": "https://rubysorganics.in/pages/contact",
    "abroad": {
-    "quote": "International Shipping We ship worldwide.",
-    "from": "https://meiraas.com/shipping/"
+    "quote": "WE SHIP INTERNATIONALLY!",
+    "from": "https://rubysorganics.in/"
+   },
+   "returns": {
+    "quote": "Learn About Our Refund & Shipping Policy - Ruby's Organics Skip to content 🚚 ORDERS DISPATCHED WITHIN 48 HOURS 🎁 FREE GIFT ON ORDERS ABOVE ₹1099 🎁 Cart Rs.",
+    "from": "https://rubysorganics.in/pages/refund-cancellation-shipping-policy"
    }
   },
-  "rustic-art": {
-   "pages": 6,
-   "img": "https://www.rusticart.in/cdn/shop/files/Gemini_Generated_Image_4ukzj24ukzj24ukz_880x1216.webp?v=1769359512",
-   "contact": "https://www.rusticart.in/en-us/pages/contact-us",
-   "bulk": {
-    "quote": "B2B: Retail Enquiry",
-    "from": "https://www.rusticart.in/en-us/pages/b2b-retail-enquiry"
-   },
+  "sadhna": {
+   "pages": 5,
+   "img": "https://sadhna.org/cdn/shop/files/Screenshot_2024-10-08_at_2.23.46_PM.png?v=1728377645",
+   "contact": "https://sadhna.org/pages/contact-us",
    "abroad": {
-    "quote": "Home Care International Shipping Available",
-    "from": "https://www.rusticart.in/en-us"
+    "quote": "International orders may take up to 7 days to ship, and another 7 to reach you.",
+    "from": "https://sadhna.org/pages/cancellation-return-policy"
+   },
+   "returns": {
+    "quote": "…ded to your cart View cart Check out Continue shopping SHIPPING, CANCELLATION & RETURN POLICY Shipping Policy All products will be shipped 7-10 days after placing your order unless otherwise stated or…",
+    "from": "https://sadhna.org/pages/cancellation-return-policy"
    }
   },
   "runway-nagaland": {
@@ -988,16 +1345,51 @@
    "abroad": {
     "quote": "Shipping & Delivery We ship bulk orders worldwide with care and efficiency.",
     "from": "https://runwaynagaland.com/pages/bulk-order-inquiry"
+   },
+   "returns": {
+    "quote": "Replacements/ Return : Items will be eligible for free replacement, within 7 days of delivery, in an unlikely event of defective or different/wrong item delivered to you.",
+    "from": "https://runwaynagaland.com/pages/shipping-and-returns"
+   },
+   "cod": {
+    "quote": "Do you offer Cash on Delivery (COD)?",
+    "from": "https://runwaynagaland.com/pages/faq"
    }
   },
-  "sadhna": {
-   "pages": 5,
-   "img": "https://sadhna.org/cdn/shop/files/Screenshot_2024-10-08_at_2.23.46_PM.png?v=1728377645",
-   "contact": "https://sadhna.org/pages/contact-us",
+  "rustic-art": {
+   "pages": 7,
+   "img": "https://www.rusticart.in/cdn/shop/files/Gemini_Generated_Image_4ukzj24ukzj24ukz_880x1216.webp?v=1769359512",
+   "contact": "https://www.rusticart.in/en-us/pages/contact-us",
+   "bulk": {
+    "quote": "B2B: Retail Enquiry",
+    "from": "https://www.rusticart.in/en-us/pages/b2b-retail-enquiry"
+   },
    "abroad": {
-    "quote": "International orders may take up to 7 days to ship, and another 7 to reach you.",
-    "from": "https://sadhna.org/pages/cancellation-return-policy"
+    "quote": "Home Care International Shipping Available",
+    "from": "https://www.rusticart.in/en-us"
+   },
+   "returns": {
+    "quote": "Refund is processed within 1-2 business days after receiving the shipment back to our warehouse or after cancellation in original mode of payment.",
+    "from": "https://www.rusticart.in/en-us/policies/refund-policy"
    }
+  },
+  "shumee": {
+   "pages": 5,
+   "contact": "https://www.shumee.in/pages/contact-us",
+   "bulk": {
+    "quote": "…9148581222 (Available from 9:30am to 6pm IST, Monday-Friday ) For corporate and bulk orders write to business@shumee.in For corporate and bulk orders write to business@shumee.in Instagram Facebook You…",
+    "from": "https://www.shumee.in/"
+   },
+   "abroad": {
+    "quote": "#2 International Shipping We ship to most countries outside India, particularly in the USA, Europe, Singapore, and the Middle East.",
+    "from": "https://www.shumee.in/pages/copy-of-shipping-and-return-policy"
+   },
+   "returns": {
+    "quote": "…urn Gifts E-Gift Card New Arrivals Rewards Club Search Log in Cart Shipping and Return Policy #1 Shipping within India We ship orders within 2 working days of receiving them.…",
+    "from": "https://www.shumee.in/pages/copy-of-shipping-and-return-policy"
+   }
+  },
+  "spiti-ecosphere": {
+   "error": "403"
   },
   "sasha": {
    "pages": 5,
@@ -1011,40 +1403,8 @@
     "from": "https://sashaworld.com/"
    }
   },
-  "shumee": {
-   "pages": 5,
-   "contact": "https://www.shumee.in/pages/contact-us",
-   "bulk": {
-    "quote": "…9148581222 (Available from 9:30am to 6pm IST, Monday-Friday ) For corporate and bulk orders write to business@shumee.in For corporate and bulk orders write to business@shumee.in Instagram Facebook You…",
-    "from": "https://www.shumee.in/"
-   },
-   "abroad": {
-    "quote": "#2 International Shipping We ship to most countries outside India, particularly in the USA, Europe, Singapore, and the Middle East.",
-    "from": "https://www.shumee.in/pages/copy-of-shipping-and-return-policy"
-   }
-  },
-  "sahaja-seeds": {
-   "pages": 3
-  },
-  "soul-travelling": {
-   "pages": 5,
-   "contact": "https://www.soultravelling.in/contact-10",
-   "custom": {
-    "quote": "…Careers Terms & Conditions Privacy Policy Contact Us PLAN YOUR TRIP Travel Blog Customize Your Own Trail Private & Custom Tours GOA, INDIA We're local.…",
-    "from": "https://www.soultravelling.in/"
-   }
-  },
-  "sleepy-owl": {
-   "pages": 5,
-   "contact": "https://sleepyowl.co/pages/contact",
-   "bulk": {
-    "quote": "…Sleepy Owl Coffee Search Close Shop Site navigation Instant Coffee bestsellers Bulk Orders Search 0 Search Close Cancel 100% Arabica Instant Coffee Xpresso: Instant Coffee Cold Brew Coffee Bags Groun…",
-    "from": "https://sleepyowl.co/"
-   },
-   "custom": {
-    "quote": "Can I customise the mug?",
-    "from": "https://sleepyowl.co/pages/faq"
-   }
+  "storytrails": {
+   "error": "fetch failed"
   },
   "soklet": {
    "pages": 5,
@@ -1056,10 +1416,55 @@
    "abroad": {
     "quote": "International Shipping Policy We ship products to the USA We offer free shipping for orders above $100 USD.",
     "from": "https://soklet.in/pages/shipping-returns"
+   },
+   "returns": {
+    "quote": "We do not accept returns.",
+    "from": "https://soklet.in/pages/shipping-returns"
+   }
+  },
+  "sleepy-owl": {
+   "pages": 6,
+   "contact": "https://sleepyowl.co/pages/contact",
+   "bulk": {
+    "quote": "…Sleepy Owl Coffee Search Close Shop Site navigation Instant Coffee bestsellers Bulk Orders Search 0 Search Close Cancel 100% Arabica Instant Coffee Xpresso: Instant Coffee Cold Brew Coffee Bags Groun…",
+    "from": "https://sleepyowl.co/"
+   },
+   "custom": {
+    "quote": "Can I customise the mug?",
+    "from": "https://sleepyowl.co/pages/faq"
+   },
+   "returns": {
+    "quote": "…by emailing us at help@sleepyowl.co In case payment has already been made, the refund will be processed via PayU or RazorPay within 2-3 working days.…",
+    "from": "https://sleepyowl.co/pages/cancellation-returns"
+   }
+  },
+  "soul-travelling": {
+   "pages": 6,
+   "contact": "https://www.soultravelling.in/contact-10",
+   "custom": {
+    "quote": "…Careers Terms & Conditions Privacy Policy Contact Us PLAN YOUR TRIP Travel Blog Customize Your Own Trail Private & Custom Tours GOA, INDIA We're local.…",
+    "from": "https://www.soultravelling.in/"
+   },
+   "returns": {
+    "quote": "Daily Scheduled Trails &mdash; Cancellation Policy The following refund schedule applies to cancellations initiated by the customer: More than 24 hours before the start time: 100% refund.",
+    "from": "https://www.soultravelling.in/terms-and-conditions"
+   }
+  },
+  "sirohi": {
+   "pages": 6,
+   "img": "https://sirohi.org/cdn/shop/files/IMG_4082_40066ffa-fd57-47cb-a589-4ccb032fb257.jpg?v=1685596408",
+   "contact": "https://sirohi.org/pages/contact-us",
+   "bulk": {
+    "quote": "Shop Unique Artisanal Creations &ndash; Sirohi.org Skip to content Planning a wedding or corporate gifting?",
+    "from": "https://sirohi.org/"
+   },
+   "custom": {
+    "quote": "Shop All Wedding Baskets & Boxes Wedding Trunks Trousseau Boxes BESPOKE GIFTING Gifting, made personal.",
+    "from": "https://sirohi.org/"
    }
   },
   "slurrp-farm": {
-   "pages": 5,
+   "pages": 6,
    "img": "https://slurrpfarm.com/cdn/shop/files/Slurrp_Farm-Red_blurb_2.png?v=1738765563",
    "contact": "https://slurrpfarm.com/pages/contact-us-2",
    "bulk": {
@@ -1073,23 +1478,22 @@
    "abroad": {
     "quote": "International Orders: Major cards such as Visa, MasterCard, Amex, Diners Club, and more are accepted.",
     "from": "https://slurrpfarm.com/"
-   }
-  },
-  "sirohi": {
-   "pages": 5,
-   "img": "https://sirohi.org/cdn/shop/files/IMG_4082_40066ffa-fd57-47cb-a589-4ccb032fb257.jpg?v=1685596408",
-   "contact": "https://sirohi.org/pages/contact-us",
-   "bulk": {
-    "quote": "Shop Unique Artisanal Creations &ndash; Sirohi.org Skip to content Planning a wedding or corporate gifting?",
-    "from": "https://sirohi.org/"
    },
-   "custom": {
-    "quote": "Shop All Wedding Baskets & Boxes Wedding Trunks Trousseau Boxes BESPOKE GIFTING Gifting, made personal.",
-    "from": "https://sirohi.org/"
+   "returns": {
+    "quote": "Don’t worry, if the payment was debited but the order didn’t go through, it will auto-refund to your original payment mode within 5–7 working days.",
+    "from": "https://slurrpfarm.com/"
+   },
+   "cod": {
+    "quote": "We accept all major and convenient payment options to make your checkout smooth: Domestic Orders: UPI, wallets, debit/credit cards, net banking, and Cash on Delivery (with an additional ₹30 fee).",
+    "from": "https://slurrpfarm.com/"
    }
   },
-  "subko": {
-   "pages": 3
+  "tharangini-studio": {
+   "pages": 2,
+   "returns": {
+    "quote": "…Impact Our roots Item added to your cart View cart Check out Continue shopping Refund policy We have a 30-day return policy, which means you have 30 days after receiving your item to request a return…",
+    "from": "https://tharanginistudio.com/policies/refund-policy"
+   }
   },
   "suta": {
    "pages": 3,
@@ -1104,21 +1508,14 @@
    "abroad": {
     "quote": "For international shipping it takes about 10–12 days.",
     "from": "https://suta.in/pages/frequently-asked-questions"
-   }
-  },
-  "tharangini-studio": {
-   "pages": 1
-  },
-  "soultree": {
-   "pages": 6,
-   "contact": "https://www.soultree.in/pages/contact-us",
-   "bulk": {
-    "quote": "Search STORE LOCATOR SOULTREE ABOUT SOULTREE SOULTREE BLOG CORPORATE GIFTING INGREDIENT shop by SKIN CARE HAIR CARE BATH CARE MAKEUP RITUALS GIFTING Customer service FAQs CONTACT US SHIPPING AND RETUR…",
-    "from": "https://www.soultree.in/"
    },
-   "custom": {
-    "quote": "…Institutional Sales & Corporate Gifts Wedding Gifts Our Hotels & Spas We offer bespoke handcrafted amenities for hotels, resorts & spas that combine Ayurveda's true principles with ethically sourced…",
-    "from": "https://www.soultree.in/pages/corporate-gifting-1"
+   "returns": {
+    "quote": "…ll assume in good faith that the package delivery was not attempted and we will refund the entire amount within 7 days from the date of raising a complaint with us.…",
+    "from": "https://suta.in/pages/frequently-asked-questions"
+   },
+   "no_cod": {
+    "quote": "Why is Cash on Delivery not available at my location?",
+    "from": "https://suta.in/pages/frequently-asked-questions"
    }
   },
   "studio-coppre": {
@@ -1135,7 +1532,34 @@
    "abroad": {
     "quote": "International Shipping: A flat fee (freight charges) based on the order value to any part of the world outside India will be calculated at checkout.",
     "from": "https://www.studiocoppre.com/pages/shipping-returns-policy"
+   },
+   "returns": {
+    "quote": "Returns & Exchanges Policy: We DO NOT offer refunds or exchanges unless there is damage in transit or a verified manufacturing defect.",
+    "from": "https://www.studiocoppre.com/pages/shipping-returns-policy"
    }
+  },
+  "soultree": {
+   "pages": 6,
+   "contact": "https://www.soultree.in/pages/contact-us",
+   "bulk": {
+    "quote": "Search STORE LOCATOR SOULTREE ABOUT SOULTREE SOULTREE BLOG CORPORATE GIFTING INGREDIENT shop by SKIN CARE HAIR CARE BATH CARE MAKEUP RITUALS GIFTING Customer service FAQs CONTACT US SHIPPING AND RETUR…",
+    "from": "https://www.soultree.in/"
+   },
+   "custom": {
+    "quote": "…Institutional Sales & Corporate Gifts Wedding Gifts Our Hotels & Spas We offer bespoke handcrafted amenities for hotels, resorts & spas that combine Ayurveda's true principles with ethically sourced…",
+    "from": "https://www.soultree.in/pages/corporate-gifting-1"
+   },
+   "returns": {
+    "quote": "We do not offer returns or monetary refunds.",
+    "from": "https://www.soultree.in/pages/policy"
+   },
+   "cod": {
+    "quote": "Shipping Privileges As part of your experience with Soultree, we offer complimentary shipping on all Prepaid Orders, and on Cash on Delivery orders above ₹1500.",
+    "from": "https://www.soultree.in/pages/policy"
+   }
+  },
+  "subko": {
+   "pages": 4
   },
   "tamul-plates": {
    "pages": 2
@@ -1146,14 +1570,10 @@
    "abroad": {
     "quote": "…Dark Cocoa Bars Why Prices Change Protein Test Reports Food Drink Test Reports International Orders Corporate Pantry Unauthorized Sellers Food Safety Connect App Food Safety Connect app lets users re…",
     "from": "https://thewholetruthfoods.com/"
-   }
-  },
-  "spiti-ecosphere": {
-   "pages": 4,
-   "contact": "https://spitiecosphere.com/contact/",
-   "custom": {
-    "quote": "Customize Your Trip Customize your trip To help us plan a memorable trip for you, please fill in your requirements below: Destination Name Email Mobile/Whatsapp Your requirements ( Please leave your m…",
-    "from": "https://spitiecosphere.com/"
+   },
+   "cod": {
+    "quote": "and Cash On Delivery too :) Truth-seekers, unite!",
+    "from": "https://thewholetruthfoods.com/"
    }
   },
   "the-blue-yonder": {
@@ -1168,8 +1588,28 @@
     "from": "https://theblueyonder.com/partner-with-us.html"
    }
   },
-  "the-good-gift-the-good-doll": {
+  "vahdam": {
    "pages": 5,
+   "contact": "https://www.vahdam.in/pages/contact-us",
+   "bulk": {
+    "quote": "…nts Herbal Infusions Teas Gifts Accessories Sampler Support Shipping Contact Us Bulk Orders Returns & Exchanges My Account Account Orders Sign-Up For Newsletter E-mail Subscribe Privacy Policy…",
+    "from": "https://www.vahdam.in/pages/corporate-social-responsibility"
+   },
+   "abroad": {
+    "quote": "…eas, spices & herbs - sourced direct from farmers, packaged fresh at origin and delivered to consumers globally without unnecessary middlemen.…",
+    "from": "https://www.vahdam.in/"
+   },
+   "returns": {
+    "quote": "*We do not accept returns, orders are eligible for replacement only in the above scenarios.",
+    "from": "https://www.vahdam.in/pages/shipping-delivery"
+   },
+   "cod": {
+    "quote": "…of delivery, a shipping fee of INR 200 will be deducted from the refund amount COD (Cash On Delivery) orders: A nominal fee of INR 25 will be applied in addition to shipping charges of INR 50 on COD…",
+    "from": "https://www.vahdam.in/pages/shipping-delivery"
+   }
+  },
+  "the-good-gift-the-good-doll": {
+   "pages": 6,
    "img": "https://thegooddoll.in/cdn/shop/files/TGD-social-sharing-image-1200.jpg?v=1796747971&width=2048",
    "contact": "https://thegooddoll.in/pages/contact",
    "bulk": {
@@ -1179,12 +1619,50 @@
    "abroad": {
     "quote": "We currently deliver across the globe.",
     "from": "https://thegooddoll.in/pages/shipping"
+   },
+   "returns": {
+    "quote": "If The Good Doll agrees to a refund, then you must send the product back to The Good Doll within 7 days of The Good Doll agreeing to the refund.",
+    "from": "https://thegooddoll.in/pages/returns-policy"
    }
   },
-  "storytrails": {
+  "upasana": {
    "pages": 6,
-   "img": "https://storytrails.in/wp-content/uploads/2023/01/Group-110.png",
-   "contact": "https://storytrails.in/contact-us/"
+   "img": "https://cdn.shopify.com/s/files/1/0257/5279/7256/files/Upasana_Web_Banner.jpg?v=1753699906",
+   "contact": "https://www.upasana.in/pages/contact",
+   "custom": {
+    "quote": "…Conscious Gifting Create with Upasana Creative & Manufacturing Partnership The Bespoke Atelier Learning Designing the Self Residency Collective Explorations Mindful Maker About Guiding Philosophy Mee…",
+    "from": "https://www.upasana.in/"
+   },
+   "abroad": {
+    "quote": "…We ship through registered courier companies for orders within India as well as international orders.…",
+    "from": "https://www.upasana.in/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "Returns Our policy lasts 30 days.",
+    "from": "https://www.upasana.in/policies/refund-policy"
+   }
+  },
+  "thannal": {
+   "pages": 5,
+   "img": "https://thannal.com/wp-content/uploads/2020/11/Thannal-Natural-building-India-4.jpg",
+   "contact": "https://thannal.com/contact-us/"
+  },
+  "two-brothers-organic-farms": {
+   "pages": 6,
+   "img": "https://twobrothersindiashop.com/cdn/shop/files/TBIF.jpg?v=1787721743&width=1024",
+   "contact": "https://twobrothersindiashop.com/pages/contact",
+   "bulk": {
+    "quote": "…thersindia.com ajinkya@twobrothersindia.com 🎁 Gifting / Corporate / Weddings / B2B kapil@twobrothersindia.com Name E-mail Phone Number Message Submit Added to Cart!…",
+    "from": "https://twobrothersindiashop.com/pages/contact-us"
+   },
+   "abroad": {
+    "quote": "&#915; 🔄 International Orders, 65+ Countries and 250k+ Happy Families Skip to content 🎁 The more you shop, the more gifts we drop!",
+    "from": "https://twobrothersindiashop.com/pages/international-orders"
+   },
+   "returns": {
+    "quote": "No Thanks Cart Your cart is empty Start shopping Add order note Save Refund policy Once an order is confirmed, TBOF will not accept return or refund requests .",
+    "from": "https://twobrothersindiashop.com/policies/refund-policy"
+   }
   },
   "thenga": {
    "pages": 6,
@@ -1200,73 +1678,12 @@
    }
   },
   "tara-books": {
-   "pages": 4,
+   "pages": 5,
    "img": "https://tarabooks.com/wp-content/uploads/2021/12/tara-coins_final.jpg",
-   "contact": "https://tarabooks.com/contact/"
-  },
-  "two-brothers-organic-farms": {
-   "pages": 6,
-   "img": "https://twobrothersindiashop.com/cdn/shop/files/TBIF.jpg?v=1787721743&width=1024",
-   "contact": "https://twobrothersindiashop.com/pages/contact",
-   "bulk": {
-    "quote": "…thersindia.com ajinkya@twobrothersindia.com 🎁 Gifting / Corporate / Weddings / B2B kapil@twobrothersindia.com Name E-mail Phone Number Message Submit Added to Cart!…",
-    "from": "https://twobrothersindiashop.com/pages/contact-us"
-   },
-   "abroad": {
-    "quote": "&#915; 🔄 International Orders, 65+ Countries and 250k+ Happy Families Skip to content 🎁 The more you shop, the more gifts we drop!",
-    "from": "https://twobrothersindiashop.com/pages/international-orders"
-   }
-  },
-  "vahdam": {
-   "pages": 5,
-   "contact": "https://www.vahdam.in/pages/contact-us",
-   "bulk": {
-    "quote": "…nts Herbal Infusions Teas Gifts Accessories Sampler Support Shipping Contact Us Bulk Orders Returns & Exchanges My Account Account Orders Sign-Up For Newsletter E-mail Subscribe Privacy Policy…",
-    "from": "https://www.vahdam.in/pages/corporate-social-responsibility"
-   },
-   "abroad": {
-    "quote": "…eas, spices & herbs - sourced direct from farmers, packaged fresh at origin and delivered to consumers globally without unnecessary middlemen.…",
-    "from": "https://www.vahdam.in/"
-   }
-  },
-  "zishta": {
-   "pages": 3,
-   "img": "https://www.zishta.com/cdn/shop/files/zishta-range-traditional-cookware.jpg?v=1744218176&width=2048",
-   "contact": "https://www.zishta.com/en-us/pages/contact-zishta",
-   "bulk": {
-    "quote": "…S LAMPS & DIYAS TRADITIONAL DOLLS & TOYS HOME & LIVING GIFTING OCCASION GIFTING CORPORATE GIFTING RETURN GIFTS WEDDING GIFTS OFFERS WINTER SALE FESTIVAL COMBOS ABOUT US OUR JOURNEY BODHA \"BLOGS\" HAPPY…",
-    "from": "https://www.zishta.com/en-us"
-   }
-  },
-  "upasana": {
-   "pages": 6,
-   "img": "https://cdn.shopify.com/s/files/1/0257/5279/7256/files/Upasana_Web_Banner.jpg?v=1753699906",
-   "contact": "https://www.upasana.in/pages/contact",
-   "custom": {
-    "quote": "…Conscious Gifting Create with Upasana Creative & Manufacturing Partnership The Bespoke Atelier Learning Designing the Self Residency Collective Explorations Mindful Maker About Guiding Philosophy Mee…",
-    "from": "https://www.upasana.in/"
-   },
-   "abroad": {
-    "quote": "…We ship through registered courier companies for orders within India as well as international orders.…",
-    "from": "https://www.upasana.in/policies/shipping-policy"
-   }
-  },
-  "thannal": {
-   "pages": 5,
-   "img": "https://thannal.com/wp-content/uploads/2020/11/Thannal-Natural-building-India-4.jpg",
-   "contact": "https://thannal.com/contact-us/"
-  },
-  "vilvah": {
-   "pages": 5,
-   "img": "https://www.vilvahstore.com/cdn/shop/files/vilvah_store_banner_1.jpg?v=1773724920&width=2048",
-   "contact": "https://www.vilvahstore.com/pages/contact-us",
-   "bulk": {
-    "quote": "Bulk Order Information: For bulk orders, retailing, or corporate gifting, contact us at business@vilvahstore.com.",
-    "from": "https://www.vilvahstore.com/policies/shipping-policy"
-   },
-   "abroad": {
-    "quote": "Delivery Time: After processing, our logistics partner (DTDC or Bluedart or Delhivery for Domestic orders and DHL for International orders) will collect your order from our warehouse.",
-    "from": "https://www.vilvahstore.com/policies/shipping-policy"
+   "contact": "https://tarabooks.com/contact/",
+   "returns": {
+    "quote": "…Tote Bags About Book Building Films News Partners Blog Shop My Account Contact Returns Policy &mdash; Our policy lasts 30 days for orders shipped to an address in India.…",
+    "from": "https://tarabooks.com/returns/"
    }
   },
   "vedi-kade": {
@@ -1279,10 +1696,64 @@
    "abroad": {
     "quote": "INTERNATIONAL SHIPPING At present, VEDI.KADE ships only within India unless specifically stated otherwise on our website.",
     "from": "https://vedikade.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "SIZE EXCHANGES We offer one size exchange per order within 10 days of delivery , subject to availability.",
+    "from": "https://vedikade.com/policies/refund-policy"
+   },
+   "cod": {
+    "quote": "CASH ON DELIVERY (COD) If COD is offered for your pin code, the availability of COD and any applicable COD charges will be displayed during checkout.",
+    "from": "https://vedikade.com/policies/shipping-policy"
+   }
+  },
+  "zishta": {
+   "pages": 5,
+   "img": "https://www.zishta.com/cdn/shop/files/zishta-range-traditional-cookware.jpg?v=1744218176&width=2048",
+   "contact": "https://www.zishta.com/en-us/pages/contact-zishta",
+   "bulk": {
+    "quote": "…S LAMPS & DIYAS TRADITIONAL DOLLS & TOYS HOME & LIVING GIFTING OCCASION GIFTING CORPORATE GIFTING RETURN GIFTS WEDDING GIFTS OFFERS WINTER SALE FESTIVAL COMBOS ABOUT US OUR JOURNEY BODHA \"BLOGS\" HAPPY…",
+    "from": "https://www.zishta.com/en-us"
+   },
+   "custom": {
+    "quote": "However, some products that are mentioned as made-to-order will take longer timeline to craft and the timeline would be mentioned in the product page.",
+    "from": "https://www.zishta.com/en-us/pages/cancellation-refund-policy"
+   },
+   "abroad": {
+    "quote": "Return & Replacement Policy- Shipments outside India Region Please note our team takes special precautions and protection for international shipping to make sure all the products reach you safely.",
+    "from": "https://www.zishta.com/en-us/pages/return-policy"
+   },
+   "returns": {
+    "quote": "You must submit the return & replacement form here or email us at [email&#160;protected] about any damaged items within 2 days of receiving your order and also send us a picture of the damaged item.",
+    "from": "https://www.zishta.com/en-us/pages/return-policy"
+   },
+   "cod": {
+    "quote": "Refund for Cash on Delivery orders will be only through Store credit.",
+    "from": "https://www.zishta.com/en-us/pages/return-policy"
+   }
+  },
+  "vilvah": {
+   "pages": 6,
+   "img": "https://www.vilvahstore.com/cdn/shop/files/vilvah_store_banner_1.jpg?v=1773724920&width=2048",
+   "contact": "https://www.vilvahstore.com/pages/contact-us",
+   "bulk": {
+    "quote": "Bulk Order Information: For bulk orders, retailing, or corporate gifting, contact us at business@vilvahstore.com.",
+    "from": "https://www.vilvahstore.com/policies/shipping-policy"
+   },
+   "abroad": {
+    "quote": "Delivery Time: After processing, our logistics partner (DTDC or Bluedart or Delhivery for Domestic orders and DHL for International orders) will collect your order from our warehouse.",
+    "from": "https://www.vilvahstore.com/policies/shipping-policy"
+   },
+   "returns": {
+    "quote": "No exchange or returns and refunds will be processed in case of allergies/skin reactions, dislikes of fragrance or color variations.",
+    "from": "https://www.vilvahstore.com/policies/shipping-policy"
+   },
+   "cod": {
+    "quote": "Cancellation of Partially Paid COD Order: A fee of ₹120 is collected upfront as the shipping fee.",
+    "from": "https://www.vilvahstore.com/policies/shipping-policy"
    }
   },
   "zouk": {
-   "pages": 5,
+   "pages": 6,
    "contact": "https://zouk.co.in/pages/contact-us",
    "bulk": {
     "quote": "Corporate Gifting Skip to content Avail App Exclusive Offers 4.6 ⭐ Rating",
@@ -1291,6 +1762,10 @@
    "custom": {
     "quote": "…ags, Laptop Sleeves, Laptop Bags, Tote Bags, Wallets, Pouches, Backpacks & more Customization Available – Logo printing, personalized tags & box packaging Minimum Order Flexibility – Starting from jus…",
     "from": "https://zouk.co.in/pages/corporate-gifting"
+   },
+   "returns": {
+    "quote": "The entire exchange or return process typically takes 10 to 15 working days; however, timelines may vary based on your shipping location.",
+    "from": "https://zouk.co.in/pages/refund-policy"
    }
   }
  }
