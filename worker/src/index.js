@@ -2,6 +2,7 @@
 // Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
@@ -39,7 +40,14 @@ export async function fetchText(raw, ctx) {
     const hit = await cache.match(key);
     if (hit) return { url: hit.headers.get("x-final-url") || url, html: await hit.text() };
   }
-  const r = await fetch(url, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9" }, redirect: "follow" });
+  // Follow redirects by hand so every hop is checked against the same rules (no private or local addresses), with a time limit.
+  let r, at = url;
+  for (let hop = 0; hop < 5; hop++) {
+    r = await fetch(at, { headers: { "user-agent": UA, accept: "text/html,text/plain;q=0.9" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
+    if (r.status < 300 || r.status >= 400 || !r.headers.get("location")) break;
+    at = checkUrl(new URL(r.headers.get("location"), at).href);
+    if (hop === 4) throw new Error("Too many redirects.");
+  }
   if (!r.ok) throw new Error(`The page answered ${r.status}.`);
   const ct = r.headers.get("content-type") || "";
   if (!/html|text|xml/.test(ct)) throw new Error("Not a text page; skipped to save data.");
@@ -54,7 +62,7 @@ export async function fetchText(raw, ctx) {
   }
   reader.cancel().catch(() => {});
   const html = new TextDecoder().decode(concat(parts).slice(0, MAX_BYTES));
-  const finalUrl = checkUrl(r.url || url);
+  const finalUrl = checkUrl(at);
   if (cache) {
     const res = new Response(html, { headers: { "cache-control": "max-age=86400", "x-final-url": finalUrl } });
     const p = cache.put(key, res);
@@ -365,6 +373,18 @@ const worker = {
         case "/":
         case "/api":
           return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+        case "/api/reviews":
+          return json(await reviewsList(env, String(q("item") || "")));
+        case "/api/review":
+          if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
+          return json(await reviewAdd(env, body, req));
+        case "/api/helpful":
+          return json(await reviewHelpful(env, body));
+        case "/api/intake":
+          if (req.method !== "POST") return json({ error: "POST only." }, 405);
+          return json(await intakeAdd(env, body));
+        case "/api/needs":
+          return json(await monthlyNeeds(env));
         case "/api/skills":
           return json({ skills: listSkills(), add: "Add a folder with a SKILL.md under skills/ in github.com/zeroingindia-png/zeroing-boot; the next push deploys it." });
         case "/api/ask": {

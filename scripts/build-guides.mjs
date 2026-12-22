@@ -19,7 +19,7 @@ mkdirSync(out, { recursive: true });
 const head = (title, desc, canonical, extra = "") => `<!doctype html>
 <html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${esc(canonical)}">
-<meta name="theme-color" content="#f7f4ee"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="guide.css">
+<meta name="theme-color" content="#f7f4ee"><link rel="icon" href="../icon-192.png"><link rel="stylesheet" href="guide.css"><link rel="stylesheet" href="../reviews.css">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${extra}</head><body>
 <header class="top"><a class="mark" href="../#find" aria-label="Boot, home">boot<i></i></a><a class="all" href="./">All guides</a></header><main>`;
 const foot = `</main><footer><p>Boot reads public pages and quotes them. A guide is not a verdict on a brand. <a href="https://zeroingnow.com/standards">Read the standard</a> · <a href="../#find">Open Boot</a></p></footer></body></html>\n`;
@@ -33,7 +33,7 @@ for (const it of catalog) {
   if (it.price != null) ld.offers = { "@type": "Offer", price: String(it.price), priceCurrency: "INR", url: it.url };
   const desc = `${it.name} by ${it.brand}${it.price != null ? `, ${rupees(it.price)}` : ""}: what it is, who makes it, the price, what to check on the label and questions to ask. Plus similar picks from other Indian brands.`;
   const extra = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
-  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }) + foot);
+  writeFileSync(join(out, it.gid + ".html"), head(`${it.name} by ${it.brand} · Boot guide`, desc, SITE + it.gid + ".html", extra) + guideHtml(m, { link, live }) + `<section class="rv" data-reviews="guide:${it.gid}"></section><script src="../config.js"></script><script src="../reviews.js" defer></script>` + foot);
 }
 
 // The index: every guide, grouped by category, with the category's icon.
