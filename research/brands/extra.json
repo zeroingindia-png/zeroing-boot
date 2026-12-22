@@ -93,5 +93,41 @@
    "brand source only",
    "works with Zeroing"
   ]
+ },
+ {
+  "name": "Coco Leni",
+  "url": "https://cocoleni.com",
+  "category": "Accessories",
+  "city": "",
+  "state": "Goa",
+  "founded": null,
+  "founders": [
+   "Arjun Sagar",
+   "Matthias Haase"
+  ],
+  "makes": "Handmade spectacles and sunglasses",
+  "story": "The brand began in Germany and moved to Goa in 2015, where local women now make the frames by hand.",
+  "craft": "Bio-acetate frames shaped by hand",
+  "sources": [
+   {
+    "fact": "story, founders",
+    "title": "YourStory: Goa-based eyewear brand Coco Leni",
+    "href": "https://yourstory.com/weekender/goa-luxury-sustainable-eyewear-brand-coco-leni-lifestyle"
+   },
+   {
+    "fact": "story",
+    "title": "Homegrown: From Goa, with love",
+    "href": "https://homegrown.co.in/homegrown-supply/from-goa-with-love-coco-leni-eyewear-embodies-craftsmanship-community-conservation"
+   },
+   {
+    "fact": "craft",
+    "title": "Gomantak Times: Coco Leni's vision",
+    "href": "https://www.gomantaktimes.com/news/business/goas-coco-leni-has-a-sustainable-vision-for-a-greener-future"
+   }
+  ],
+  "flags": [
+   "began in Germany; included by ZI, 23 Dec 2026, because it is made in Goa by local women",
+   "founding year differs by source: 1946 workshop, 2013 brand name"
+  ]
  }
 ]

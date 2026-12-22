@@ -61,7 +61,7 @@ ${b.items.length ? `<section><h2>On Boot</h2><ul class="minis">${b.items.slice(0
 const uniq = (a) => [...new Set(a.filter(Boolean))].sort();
 const opts = (a) => a.map((x) => `<option>${esc(x)}</option>`).join("");
 const cats = uniq(brands.map((b) => b.category)), states = uniq(brands.map((b) => b.state));
-const index = `<h1>Indian brands, A to Z</h1><p class="lede">${brands.length} brands that started in India: what they make, where, and who is behind them. If a bigger company owns one now, we say so.</p>
+const index = `<h1>Indian brands, A to Z</h1><p class="lede">${brands.length} Indian brands: what they make, where, and who is behind them. If a bigger company owns one now, we say so.</p>
 <form class="bf" id="bf" role="search"><input type="search" id="bq" placeholder="Search a brand, craft or city" aria-label="Search brands" autocomplete="off">
 <select id="bc" aria-label="Kind"><option value="">Every kind</option>${opts(cats)}</select><select id="bs" aria-label="State"><option value="">Every state</option>${opts(states)}</select>
 <select id="bw" aria-label="Who runs it"><option value="">Everyone</option><option value="women">Women among the founders</option><option value="social">Collectives and social enterprises</option><option value="indie">Not owned by a bigger company</option></select></form>
@@ -71,4 +71,4 @@ const index = `<h1>Indian brands, A to Z</h1><p class="lede">${brands.length} br
 <script>(function(){var g=function(i){return document.getElementById(i)},L=[].slice.call(document.querySelectorAll("#bl li"));function f(){var q=g("bq").value.trim().toLowerCase(),c=g("bc").value,s=g("bs").value,w=g("bw").value,n=0;L.forEach(function(l){var ok=(!q||l.textContent.toLowerCase().indexOf(q)>-1)&&(!c||l.dataset.c===c)&&(!s||l.dataset.s===s)&&(!w||(" "+l.dataset.w+" ").indexOf(" "+w+" ")>-1);l.hidden=!ok;if(ok)n++});g("bn").textContent=n+(n===1?" brand":" brands");g("bnone").hidden=n>0}g("bf").addEventListener("input",f);g("bf").addEventListener("submit",function(e){e.preventDefault()});f()})()</script>`;
 writeFileSync(join(out, "index.html"), page("Indian brands, A to Z · Boot by Zeroing", `${brands.length} Indian brands: what each makes, where it is from, who founded it and who owns it now. Buy direct from each brand.`, SITE, index, { wide: true }));
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...brands.map((b) => b.id + ".html")].map((u) => `<url><loc>${SITE}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
-console.log(`brands: ${brands.length} pages (${brands.filter((b) => !OWNERS[b.name]).length} independent), ${states.length} states`);
+console.log(`brands: ${brands.length} pages (${brands.filter((b) => !OWNERS[b.name] && !LINKED[b.name]).length} eligible for the Zeroing 100), ${states.length} states`);
