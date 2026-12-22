@@ -14,3 +14,5 @@ console.log("lens: ok");
 const o = parseLens({ item: "gel jar", category: "Skincare", colours: ["orange"], confidence: "high" });
 if (o.item !== "gel jar" || o.category !== "Skincare") throw new Error("already-parsed JSON");
 console.log("lens object output: ok");
+if (parseLens({ item: "jar", material: "empty", brand_seen: "none" }).material !== "") throw new Error("'empty' is blank");
+console.log("lens blanks: ok");

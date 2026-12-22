@@ -5,14 +5,14 @@ export const LENS_MODEL = "@cf/meta/llama-3.2-11b-vision-instruct";
 const MAX = 1_600_000; // base64 characters, about 1.2 MB of JPEG
 
 const PROMPT = `You are reading one photo for an Indian shopping helper. Reply with JSON only, no prose:
-{"item":"what the product is, in 2-4 plain words","category":"one of Skincare, Hair and body, Clothing, Accessories, Food, Home, Stationery, Other","colours":["..."],"material":"if visible, else empty","pattern_or_craft":"e.g. block print, handloom, embroidery, else empty","brand_seen":"brand name only if clearly printed, else empty","label_text":"every word printed on any label or pack you can read, exactly as written, else empty","confidence":"high, medium or low"}
+{"item":"the kind of product, in 2-4 plain words, e.g. face gel jar, cotton kurta (not the brand)","category":"one of Skincare, Hair and body, Clothing, Accessories, Food, Home, Stationery, Other","colours":["..."],"material":"if visible, else empty","pattern_or_craft":"e.g. block print, handloom, embroidery, else empty","brand_seen":"brand name only if clearly printed, else empty","label_text":"every word printed on any label or pack you can read, exactly as written, else empty","confidence":"high, medium or low"}
 Never guess a brand or a number you cannot read.`;
 
 export function parseLens(raw) {
   let o = {};
   if (raw && typeof raw === "object") o = raw; // some models return the JSON already parsed
   else { const m = String(raw || "").match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; } }
-  const str = (v, n) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, n);
+  const str = (v, n) => { const t = String(v ?? "").replace(/[<>]/g, "").trim(); return /^(empty|none|n\/?a|null|unknown|-)$/i.test(t) ? "" : t.slice(0, n); };
   const cats = ["Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery", "Other"];
   return {
     item: str(o.item, 60), category: cats.includes(o.category) ? o.category : "Other",
