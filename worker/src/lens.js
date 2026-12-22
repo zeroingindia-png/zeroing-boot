@@ -36,8 +36,9 @@ export async function lens(env, body) {
     // Meta's model asks for a one-time licence agreement on each account.
     if (/agree/i.test(String(e?.message || e))) { await env.AI.run(LENS_MODEL, { prompt: "agree" }).catch(() => {}); out = await run(); } else throw e;
   }
-  const seen = parseLens(out?.response ?? out);
+  const rawText = typeof out === "string" ? out : out?.response ?? out?.result?.response ?? JSON.stringify(out ?? "");
+  const seen = parseLens(rawText);
   const words = [seen.item, seen.material, seen.craft, ...seen.colours].filter(Boolean).join(" ");
   const label = seen.label_text ? labelDetails(seen.label_text, { name: seen.item }) : null;
-  return { seen, search: words, label, note: "Read from your photo once and not stored. Check anything important on the pack itself." };
+  return { seen, search: words, label, ...(seen.item ? {} : { unread: String(rawText).slice(0, 300) }), note: "Read from your photo once and not stored. Check anything important on the pack itself." };
 }
