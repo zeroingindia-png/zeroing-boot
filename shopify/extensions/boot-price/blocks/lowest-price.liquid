@@ -1,0 +1,28 @@
+{%- liquid
+  assign item = block.settings.product
+  assign own = item.metafields.custom.lowest_price_30_days.value
+  assign variant = item.selected_or_first_available_variant
+-%}
+{%- if item and variant.compare_at_price > variant.price -%}
+  {%- if own -%}
+    <p class="boot-price" {{ block.shopify_attributes }}>{{ block.settings.text | escape }} {{ own | times: 100 | money }}</p>
+  {%- elsif block.settings.record -%}
+    <p class="boot-price" data-boot-price="{{ item.url | escape }}" data-text="{{ block.settings.text | escape }}" hidden {{ block.shopify_attributes }}></p>
+    <script src="{{ 'boot-price.js' | asset_url }}" defer></script>
+  {%- endif -%}
+{%- endif -%}
+{% stylesheet %}
+  .boot-price { margin: 0.5rem 0; font-size: 0.9em; }
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "Lowest price, 30 days",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "autofill": true },
+    { "type": "text", "id": "text", "label": "Words before the price", "default": "Lowest price in the last 30 days:" },
+    { "type": "checkbox", "id": "record", "label": "Use Boot's daily record when I haven't filled in the price", "default": true }
+  ]
+}
+{% endschema %}

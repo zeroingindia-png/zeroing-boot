@@ -1,0 +1,15 @@
+# Fill in client_id after creating the app in the Shopify Dev Dashboard, or run: shopify app config link
+client_id = ""
+name = "Boot price tag"
+application_url = "https://zeroingnow.com/boot/shopify.html"
+embedded = false
+
+[access_scopes]
+# The tag reads only what the theme already shows, so it asks for no access to orders, customers or products.
+scopes = ""
+
+[auth]
+redirect_urls = ["https://zeroingnow.com/boot/shopify.html"]
+
+[webhooks]
+api_version = "2026-01"
