@@ -47,7 +47,7 @@ const topOf = (o) => Object.entries(o || {}).sort((a, b) => b[1] - a[1])[0] || [
 async function api(path, body) {
   const r = await fetch(ENGINE + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   const d = await r.json().catch(() => ({ error: "The engine did not answer. Try again in a minute." }));
-  if (d.error) throw new Error(d.error);
+  if (d.error) { const e = new Error(d.error); e.fallback = d.fallback || ""; throw e; }
   return d;
 }
 
@@ -288,11 +288,15 @@ async function checkProduct(raw) {
     track("check_result", { verdict: r.verdict.key, marketplace: !!r.product.marketplace, error: "none" });
   } catch (e) {
     $("perr").textContent = e.message; show("perr", true);
+    if (e.fallback === "screenshot" && window.BootLens) { // never a dead end: read a screenshot of the page instead
+      const b = document.createElement("button"); b.type = "button"; b.className = "btn line shot"; b.textContent = "Read a screenshot instead";
+      b.addEventListener("click", () => { track("screenshot_fallback", {}); window.BootLens.open(); }); $("perr").appendChild(document.createElement("br")); $("perr").appendChild(b);
+    }
     track("check_result", { verdict: "none", error: errKind(e.message) });
   } finally { clearInterval(tick); show("pload", false); $("pgo").disabled = false; checkSource = "paste"; }
 }
 let checkSource = "paste";
-const errKind = (m) => /block|robot|captcha/i.test(m) ? "blocked" : /did not answer|fetch|network|load/i.test(m) ? "network" : /link|address|url/i.test(m) ? "bad_link" : /too many|wait|limit/i.test(m) ? "busy" : "other";
+const errKind = (m) => /block|robot|captcha|doesn't let apps/i.test(m) ? "blocked" : /doesn't exist/i.test(m) ? "not_found" : /did not answer|fetch|network|load/i.test(m) ? "network" : /link|address|url/i.test(m) ? "bad_link" : /too many|wait|limit/i.test(m) ? "busy" : "other";
 // ---------- "what these words mean": shown until opened twice ----------
 const TIPS = {
   mrp: "MRP is the Maximum Retail Price printed by law. No shop may charge more. A discount is only real if the product actually sold at the MRP.",

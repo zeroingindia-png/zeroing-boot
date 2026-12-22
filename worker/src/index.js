@@ -9,7 +9,7 @@ import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
 
 const UA = "BootByZeroing/0.1 (+https://github.com/zeroingindia-png/zeroing-boot)";
-const MAX_BYTES = 2_000_000;
+const MAX_BYTES = 4_000_000; // big marketplace pages keep product details near the end
 
 const CORS = {
   "access-control-allow-origin": "*",
@@ -557,8 +557,14 @@ const worker = {
       }
     } catch (e) {
       tally("error");
-      const blocked = /\b(403|429|503)\b/.test(e.message);
-      return json({ error: blocked ? "That shop blocks automatic reading. Try the brand's own product page, or another link." : e.message }, 400);
+      // plain words, and always a way forward: a shop that blocks reading can still be read from a screenshot (Lens)
+      const m = String(e.message || ""), code = Number((m.match(/answered (\d{3})/) || [])[1] || 0);
+      let error = m, fallback = "";
+      if (/\b(401|403|429|503|520|521|522|523|524|525|526)\b/.test(m)) { error = "This shop doesn't let apps read its pages. Take a screenshot of the product page, including the product details, and Boot will read that instead."; fallback = "screenshot"; }
+      else if (code === 404 || code === 410) error = "That page doesn't exist any more. Check the link, or copy it again from the shop.";
+      else if (code >= 500) { error = "The shop's website didn't respond properly. Try again in a minute, or use a screenshot."; fallback = "screenshot"; }
+      else if (/timeout|timed out|aborted/i.test(m)) { error = "The shop took too long to answer. Try again, or use a screenshot."; fallback = "screenshot"; }
+      return json({ error, ...(fallback ? { fallback } : {}) }, 400);
     }
   },
 };
