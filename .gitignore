@@ -3,3 +3,5 @@ __pycache__/
 dist/
 node_modules/
 tests/persona_results.json
+graphify-out/
+src/graphify-out/

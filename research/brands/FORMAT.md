@@ -1,0 +1,15 @@
+# Brand record format (one JSON array per file)
+Each record:
+{"name","url" (brand's own site),"category" (Skincare|Hair and body|Clothing|Accessories|Food|Home|Stationery|Toys and kids|Wellness),
+ "city","state","founded" (year int or null),"founders" ([names] or []),
+ "makes" (max 90 chars, plain),"story" (max 200 chars, own words, one human fact),
+ "craft" (named craft/material/region or ""),
+ "sources":[{"fact":"founded|founders|city|story|craft","title","href"}],
+ "flags":[] }
+Rules
+- Homegrown means started in India and run from India. If a large company now owns it, say so in flags ("owned by X") with a source.
+- Every founded, founders, city and story needs a source you actually opened or saw in search results. Unknown = null, [] or "". Never guess.
+- Public web pages and press only. Never use a brand's Shopify endpoints (products.json, admin, API), logins or paid databases.
+- Paraphrase. No copied sentences, no superlatives, no health claims, no "best", "first", "only".
+- At least one source per brand should be independent press, not the brand. If none, add flag "brand source only".
+- Closed, inactive or badly disputed brands: leave out, and list them with the reason in the final report.
