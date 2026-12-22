@@ -1,6 +1,17 @@
 {
  "read": "2026-12-23",
  "items": {
+  "akaaro": {
+   "pages": 2,
+   "custom": {
+    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
+    "from": "https://akaaro.com/pages/shipping-payment"
+   },
+   "abroad": {
+    "quote": "DELIVERY TIMELINES Domestic (India): 2–8 business days International: 7–15 business days Pre-orders / Made-to-order: up to 40 days Please note: Saturdays, Sundays, and public holidays are not considered working days.",
+    "from": "https://akaaro.com/pages/shipping-payment"
+   }
+  },
   "ampor": {
    "pages": 2,
    "bulk": {
@@ -22,10 +33,12 @@
   },
   "anahad-foundation": {
    "pages": 3,
+   "img": "https://anahad.ngo/wp-content/uploads/2019/08/IMG_9689.jpg",
    "contact": "https://anahad.ngo/contact/"
   },
   "bandhej": {
    "pages": 4,
+   "img": "https://bandhej.com/cdn/shop/files/Screenshot_2025-01-02_171422.png?height=628&pad_color=ffffff&v=1758019408&width=1200",
    "contact": "https://bandhej.com/pages/contact",
    "abroad": {
     "quote": "DOMESTIC AND INTERNATIONAL SHIPPING It will take 7-10 working days approximately to ship the order.",
@@ -34,6 +47,7 @@
   },
   "araku-coffee": {
    "pages": 5,
+   "img": "https://www.arakucoffee.in/cdn/shop/files/Araku_Coffee_Black_with_R_7d6d61a2-af67-47d3-987e-208e9ca14e72.png?v=1745228194",
    "bulk": {
     "quote": "…& Workshops Our Locations Account Shop Coffee Equipment Serveware ARAKUxCollabs Corporate Gifting & Bulk Orders View all results Cart Your cart is empty Start shopping Add order note Save --> padding-…",
     "from": "https://www.arakucoffee.in/"
@@ -49,6 +63,7 @@
   },
   "11-11-eleven-eleven": {
    "pages": 6,
+   "img": "https://11-11.in/cdn/shop/files/3_Laydown_100_hm_13db59ba-5b9c-4fd9-b82b-c74729adbfc7.jpg?v=1628167032&width=2048",
    "contact": "https://11-11.in/pages/contact-us",
    "custom": {
     "quote": "What makes 11.11 stand out is that every piece is handcrafted and made-to-order with care.",
@@ -66,12 +81,9 @@
     "from": "https://arirotoys.com/pages/international"
    }
   },
-  "avani": {
-   "pages": 3,
-   "contact": "https://avani-kumaon.org/contact-us/"
-  },
   "anand-prakash": {
-   "pages": 6,
+   "pages": 5,
+   "img": "https://cdn.shopify.com/s/files/1/0509/6371/0103/files/1200x628_social_media_2_093eaeb0-ec12-42b3-ad07-b1a26eaf9c88.jpg?v=1628532510",
    "contact": "https://anandprakash.com/pages/contact-us",
    "bulk": {
     "quote": "Premium & Luxury Gifts Skip to content Shop Christmas Gifts New Corporate Gifts Collections Need help?",
@@ -88,6 +100,7 @@
   },
   "bare-necessities": {
    "pages": 6,
+   "img": "https://barenecessities.in/cdn/shop/files/LinkedIn_Banner_2.png?v=1785149654",
    "contact": "https://barenecessities.in/pages/contact-us",
    "bulk": {
     "quote": "…r Skincare Sets Deep hydration for dry, tight skin Gifting Curated Gift Hampers Corporate Gifting E-Gift Cards Merry Christmas Gift Hampers Workshops & Partnerships Corporate Workshops & Programs Empl…",
@@ -98,11 +111,40 @@
     "from": "https://barenecessities.in/pages/faq"
    }
   },
+  "blue-tokai": {
+   "pages": 5,
+   "img": "https://bluetokaicoffee.com/cdn/shop/files/og-image_fb86e907-95f5-4bce-a80f-c940e284474d.jpg?v=1692794605",
+   "contact": "https://bluetokaicoffee.com/pages/contact",
+   "bulk": {
+    "quote": "…Press Combo Got Tea Matcha Kits Gifting Equipment Others + - Merchandise Pantry Wholesale Grounds For Play Farm Tour 2027 Learn + - Events Blog Recipe Community Recipes Brewing Guides Indian Flavour W…",
+    "from": "https://bluetokaicoffee.com/"
+   },
+   "custom": {
+    "quote": "…th doorstep deliveries 03 / Experiment more with new and different coffees 04 / Customise your plan completely 05 / Stay stocked and never run out of coffee!…",
+    "from": "https://bluetokaicoffee.com/"
+   }
+  },
   "calcutta-walks": {
-   "pages": 1
+   "pages": 1,
+   "img": "https://calcuttawalks.com/images/tours/wm-raj.jpg"
+  },
+  "avani": {
+   "pages": 3,
+   "img": "https://avani-kumaon.org/ficopem/2023/05/Who-we-are_11zon-1024x768.jpg",
+   "contact": "https://avani-kumaon.org/contact-us/"
+  },
+  "boito": {
+   "pages": 5,
+   "img": "https://boito.in/cdn/shop/files/L1150542_1aa.jpg?v=1718715746",
+   "contact": "https://boito.in/pages/contact",
+   "custom": {
+    "quote": "Does Boito offer custom orders or bespoke pieces?",
+    "from": "https://boito.in/pages/faqs"
+   }
   },
   "bihart": {
    "pages": 5,
+   "img": "https://bihart.in/cdn/shop/files/Bihart_Website_Banner_40-40.jpg?v=1727348396",
    "contact": "https://bihart.in/pages/contact-us",
    "bulk": {
     "quote": "…tory Weaves & Crafts Contact Company Our Story Weaves & Crafts Contact Services B2B & Bulk Orders Shipping Services B2B & Bulk Orders Shipping Socials Instagram Facebook YouTube LinkedIn Socials Insta…",
@@ -117,32 +159,9 @@
     "from": "https://bihart.in/"
    }
   },
-  "blue-tokai": {
-   "pages": 5,
-   "contact": "https://bluetokaicoffee.com/pages/contact",
-   "bulk": {
-    "quote": "…Press Combo Got Tea Matcha Kits Gifting Equipment Others + - Merchandise Pantry Wholesale Grounds For Play Farm Tour 2027 Learn + - Events Blog Recipe Community Recipes Brewing Guides Indian Flavour W…",
-    "from": "https://bluetokaicoffee.com/"
-   },
-   "custom": {
-    "quote": "…th doorstep deliveries 03 / Experiment more with new and different coffees 04 / Customise your plan completely 05 / Stay stocked and never run out of coffee!…",
-    "from": "https://bluetokaicoffee.com/"
-   }
-  },
-  "boito": {
-   "pages": 5,
-   "contact": "https://boito.in/pages/contact",
-   "custom": {
-    "quote": "Does Boito offer custom orders or bespoke pieces?",
-    "from": "https://boito.in/pages/faqs"
-   }
-  },
-  "chamar-studio": {
-   "pages": 2,
-   "contact": "https://chamar.com/contact/"
-  },
   "bombay-sweet-shop": {
    "pages": 6,
+   "img": "https://bombaysweetshop.com/cdn/shop/files/Resize_Images_DSC05257.jpg?v=1773130927",
    "bulk": {
     "quote": "Bulk Gifting From corporate gifting to wedding favours and festive gifts, we are your one-stop gifting solution.",
     "from": "https://bombaysweetshop.com/"
@@ -168,24 +187,13 @@
     "from": "https://boondfragrances.com/en-us/pages/wedding-gifting-tally-form"
    }
   },
-  "bunai": {
-   "pages": 6,
-   "contact": "https://www.bunai.com/pages/contact-us",
-   "bulk": {
-    "quote": "…ens Sale Discover Blog Celebrities in Bunai Women Of Bunai Sitemap Refer & Earn Become a Stockist Information About Us My Account Track Order Privacy Policy Delivery Information Refund, Exchanges and…",
-    "from": "https://www.bunai.com/"
-   },
-   "custom": {
-    "quote": "But, most of our ethnic and fusion wear is made-to-order, and the shipping may take 15–20 business days.",
-    "from": "https://www.bunai.com/pages/faq"
-   },
-   "abroad": {
-    "quote": "International Shipping We proudly ship worldwide, subject to availability at checkout.",
-    "from": "https://www.bunai.com/pages/shipping-delivery-policy"
-   }
+  "chamar-studio": {
+   "pages": 2,
+   "contact": "https://chamar.com/contact/"
   },
   "cananor-guild": {
    "pages": 4,
+   "img": "https://cananorguild.com/cdn/shop/files/Sakura-Cloud-Blue-2_b1099d88-a30b-4d72-ac5b-4b730543bae3.webp?v=1796622924",
    "contact": "https://cananorguild.com/pages/contact",
    "bulk": {
     "quote": "LEARN MORE Custom Monogram Birthday Baby Shower Gifts Under 1000 Corporate Gifts for Him/Her Christmas In The Press What our clients have to say Read genuine stories and feedback from customers celebr…",
@@ -202,6 +210,7 @@
   },
   "chidiyaa": {
    "pages": 5,
+   "img": "https://chidiyaa.com/cdn/shop/files/website_banner_mango_5cdcacc1-de45-4f46-bea2-a9f4b5a5327d.jpg?v=1776769999",
    "contact": "https://chidiyaa.com/pages/contact",
    "custom": {
     "quote": "Since all our products are handmade and some made to order, there many be some delay in shipping, Should this happen, we will keep you informed by email..",
@@ -212,8 +221,26 @@
     "from": "https://chidiyaa.com/pages/customer-service"
    }
   },
+  "bunai": {
+   "pages": 6,
+   "img": "https://www.bunai.com/cdn/shop/files/link_image.png?v=1787206850&width=300",
+   "contact": "https://www.bunai.com/pages/contact-us",
+   "bulk": {
+    "quote": "…ens Sale Discover Blog Celebrities in Bunai Women Of Bunai Sitemap Refer & Earn Become a Stockist Information About Us My Account Track Order Privacy Policy Delivery Information Refund, Exchanges and…",
+    "from": "https://www.bunai.com/"
+   },
+   "custom": {
+    "quote": "But, most of our ethnic and fusion wear is made-to-order, and the shipping may take 15–20 business days.",
+    "from": "https://www.bunai.com/pages/faq"
+   },
+   "abroad": {
+    "quote": "International Shipping We proudly ship worldwide, subject to availability at checkout.",
+    "from": "https://www.bunai.com/pages/shipping-delivery-policy"
+   }
+  },
   "coco-leni": {
    "pages": 3,
+   "img": "https://cocoleni.com/cdn/shop/files/5_99844766-490d-41ad-9760-96ca8cc0200c.jpg?v=1791194409&width=2048",
    "contact": "https://cocoleni.com/pages/contact",
    "custom": {
     "quote": "EXPLORE SINGULAR MAKE YOUR OWN PAIR WITH BESPOKE FIT LEARN MORE Previous Down to the Hinge Rome once paid India in gold.",
@@ -226,6 +253,7 @@
   },
   "chumbak": {
    "pages": 5,
+   "img": "https://www.chumbak.com/cdn/shop/files/test.png?v=1686152413&width=2048",
    "contact": "https://www.chumbak.com/pages/contact-us",
    "bulk": {
     "quote": "…re Locator Return & Exchange Site Map ABOUT US Our Story #WithChumbak Community Corporate Gifts Chumbak Daily COMPANY Privacy Policy Terms Of Use Contact Us OUR APPS © 2026 - Chumbak Gifts by Occasion…",
@@ -267,16 +295,9 @@
     "from": "https://claymen.in/policies/shipping-policy"
    }
   },
-  "eco-femme": {
-   "pages": 4,
-   "contact": "https://ecofemme.org/contact/",
-   "abroad": {
-    "quote": "For shipping outside India, shipping charges are included in your purchase, so you won’t incur any extra transport costs.",
-    "from": "https://ecofemme.org/shipping-cancellation-returns/"
-   }
-  },
   "ellementry": {
    "pages": 4,
+   "img": "https://www.ellementry.com/cdn/shop/files/WA_Image.png?v=1729488453",
    "contact": "https://www.ellementry.com/pages/contact-us",
    "bulk": {
     "quote": "…and Gifts for Festivals Rakhi Gifts Diwali Gifts Christmas Gifts New year Gifts Corporate Gifts Friendship Day Gifts Gifts for Special Occasions Birthday Gifts Anniversary Gifts Wedding gifts Housewar…",
@@ -291,20 +312,9 @@
     "from": "https://www.ellementry.com/pages/shipping-returns"
    }
   },
-  "grassroutes": {
-   "pages": 2,
-   "contact": "https://www.grassroutes.co.in/contact-us"
-  },
-  "earth-rhythm": {
-   "pages": 5,
-   "contact": "https://earthrhythm.com/pages/contact-us",
-   "bulk": {
-    "quote": "Subscribe About Us About Us Who we are Why Earth Rhythm FAQs Careers Become a distributor Export Useful Links Useful Links Blog Disclaimer Privacy Policy Terms & Conditions Shipping & Returns Contact…",
-    "from": "https://earthrhythm.com/"
-   }
-  },
   "bluecat-paper": {
    "pages": 6,
+   "img": "https://www.bluecatpaper.com/wp-content/uploads/2025/11/Home-page-banner.jpg",
    "contact": "https://www.bluecatpaper.com/contact-us/",
    "bulk": {
     "quote": "100% Tree-Free Paper and Handmade Paper Skip to content EMAIL us B2B Inquiry Form Shop New Arrivals Books Coptic Bound Notebooks Hardbound Notebooks Accordion Books Japanese Stitch Notebooks Art Books",
@@ -317,6 +327,27 @@
    "abroad": {
     "quote": "International Shipping We ship globally to over 40 countries.",
     "from": "https://www.bluecatpaper.com/shipping-policy/"
+   }
+  },
+  "eco-femme": {
+   "pages": 4,
+   "contact": "https://ecofemme.org/contact/",
+   "abroad": {
+    "quote": "For shipping outside India, shipping charges are included in your purchase, so you won’t incur any extra transport costs.",
+    "from": "https://ecofemme.org/shipping-cancellation-returns/"
+   }
+  },
+  "grassroutes": {
+   "pages": 2,
+   "img": "https://user-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_630,w_1200,f_auto,q_auto/1424209/846389_256587.png",
+   "contact": "https://www.grassroutes.co.in/contact-us"
+  },
+  "earth-rhythm": {
+   "pages": 5,
+   "contact": "https://earthrhythm.com/pages/contact-us",
+   "bulk": {
+    "quote": "Subscribe About Us About Us Who we are Why Earth Rhythm FAQs Careers Become a distributor Export Useful Links Useful Links Blog Disclaimer Privacy Policy Terms & Conditions Shipping & Returns Contact…",
+    "from": "https://earthrhythm.com/"
    }
   },
   "fizzy-goblet": {
@@ -335,8 +366,12 @@
     "from": "https://www.fizzygoblet.com/pages/shipping-delivery"
    }
   },
+  "jigmat-couture": {
+   "error": "404"
+  },
   "freedom-tree": {
    "pages": 5,
+   "img": "https://cdn.shopify.com/s/files/1/0258/1394/2371/files/Untitled_design_5_0df1e7f8-c9ea-4081-8529-e0e340c4f1e5.jpg?v=1738640558",
    "contact": "https://freedomtree.in/pages/contact-us",
    "bulk": {
     "quote": "…le Gifting Gifting Special Curated Gifts Wedding Gifts Gift Card Wrapping Paper Corporate Gifting Gifting Guide Shipping & Returns Policy Shipping & Returns Policy We offer free shipping on most produ…",
@@ -351,29 +386,13 @@
     "from": "https://freedomtree.in/"
    }
   },
-  "juicy-chemistry": {
-   "pages": 3,
-   "abroad": {
-    "quote": "Shipped PAN India and worldwide, packed with the same care we put into what's inside the box.",
-    "from": "https://juicychemistry.com/pages/shipping-policy"
-   }
-  },
-  "kala-raksha": {
-   "pages": 1
-  },
   "ethicus": {
    "pages": 5,
+   "img": "https://www.ethicus.in/cdn/shop/files/Ethicus-share-image-1200x628.jpg?v=1791899333",
    "contact": "https://www.ethicus.in/pages/contact",
    "abroad": {
     "quote": "For international orders, shipping is charged at actual courier rates, based on the destination country and the weight of your parcel (including packaging).",
     "from": "https://www.ethicus.in/pages/shipping-payment-policy"
-   }
-  },
-  "kama-ayurveda": {
-   "pages": 1,
-   "abroad": {
-    "quote": "Switch to our International Website for International shipping.",
-    "from": "https://www.kamaayurveda.com/in"
    }
   },
   "house-of-ekam": {
@@ -388,8 +407,19 @@
     "from": "https://houseofekam.com/"
    }
   },
+  "kala-raksha": {
+   "pages": 1
+  },
+  "juicy-chemistry": {
+   "pages": 3,
+   "abroad": {
+    "quote": "Shipped PAN India and worldwide, packed with the same care we put into what's inside the box.",
+    "from": "https://juicychemistry.com/pages/shipping-policy"
+   }
+  },
   "indso": {
    "pages": 5,
+   "img": "https://indso.in/cdn/shop/files/Untitled-1.png?v=1780980904&width=1200",
    "contact": "https://indso.in/pages/contact",
    "no_abroad": {
     "quote": "International shipping INDSO currently ships within India only.",
@@ -400,8 +430,33 @@
    "pages": 5,
    "contact": "https://www.jhajistore.com/pages/contact-jhaji-store"
   },
+  "injiri": {
+   "pages": 5,
+   "contact": "https://www.injiri.com/pages/contact-us",
+   "bulk": {
+    "quote": "…act Us for Inquiries and Support For General Assistance : shop@injiri.co.in For Wholesale and Trade Inquiries : info@injiri.co.in For Press and Collaboration Requests : resource@injiri.co.in FAQ & Sup…",
+    "from": "https://www.injiri.com/pages/contact-us"
+   },
+   "custom": {
+    "quote": "Made-to-Order Products: Shipping timelines for made-to-order items vary based on the design and production requirements.",
+    "from": "https://www.injiri.com/policies/shipping-policy"
+   },
+   "abroad": {
+    "quote": "International Orders Delivery Timeline: All ready-to-ship garments will be dispatched within 14 business days from the date of dispatch.",
+    "from": "https://www.injiri.com/policies/shipping-policy"
+   }
+  },
+  "kama-ayurveda": {
+   "pages": 1,
+   "img": "https://www.kamaayurveda.com/in/media/homepage_images/banners/Kama_November-2021_Webloader_Amarrupa_440x500px_1_1.jpg",
+   "abroad": {
+    "quote": "Switch to our International Website for International shipping.",
+    "from": "https://www.kamaayurveda.com/in"
+   }
+  },
   "hidesign": {
    "pages": 5,
+   "img": "https://cdn.shopify.com/s/files/1/0416/3049/8971/files/og-1.png?v=1718619329",
    "contact": "https://hidesign.com/pages/contact",
    "bulk": {
     "quote": "LIVE NOW Store Locator My account Corporate Gifting Search Women Categories Bags Wallets Slings & Clutches Totes & Satchels Shoulder Bags Laptop Bags Footwear Belts Featured Icons East India Atelier M…",
@@ -416,11 +471,9 @@
     "from": "https://hidesign.com/pages/faq"
    }
   },
-  "khaki-tours": {
-   "pages": 1
-  },
   "kara-weaves": {
    "pages": 3,
+   "img": "https://www.karaweaves.com/cdn/shop/files/slider5.jpg?v=1750100576",
    "bulk": {
     "quote": "…t, GA The Fort, NC Crabby Chic , NC Jolli Home Accent, SC Two Smart Cookies, GA Wholesale: Faire Powered By People India Dusaan Flourish Jaypore Aambal Bunti You will also find our products in-house a…",
     "from": "https://www.karaweaves.com/pages/stockist-new"
@@ -429,6 +482,10 @@
     "quote": "International shipping was This is our second purchase & we love your products.",
     "from": "https://www.karaweaves.com/"
    }
+  },
+  "khaki-tours": {
+   "pages": 1,
+   "img": "https://res.cloudinary.com/dsnnuxkfu/image/upload/c_fill,w_1200,h_630,q_auto,f_jpg/v1775119245/5_zvc3jn.png"
   },
   "kapi-kottai": {
    "pages": 4,
@@ -454,17 +511,9 @@
     "from": "https://www.ka-sha.com/"
    }
   },
-  "kashmirbox": {
-   "pages": 4,
-   "contact": "https://www.kashmirbox.com/pages/contact",
-   "custom": {
-    "quote": "The following are not eligible for returns or exchanges: Customized orders Products bought during a sale on the website Damaged, tampered-with, or used products Reverse Pickup Reverse pickup is availa…",
-    "from": "https://www.kashmirbox.com/pages/return-policy"
-   },
-   "abroad": {
-    "quote": "For international orders, shipping costs are based on weight and may vary with order volume and delivery location.",
-    "from": "https://www.kashmirbox.com/pages/return-policy"
-   }
+  "katkatha-puppet-arts-trust": {
+   "pages": 3,
+   "contact": "https://katkatha.org/contact-us/"
   },
   "kadam-haat": {
    "pages": 6,
@@ -482,8 +531,17 @@
     "from": "https://www.kadamhaat.com/"
    }
   },
-  "kiniho": {
-   "pages": 2
+  "kashmirbox": {
+   "pages": 4,
+   "contact": "https://www.kashmirbox.com/pages/contact",
+   "custom": {
+    "quote": "The following are not eligible for returns or exchanges: Customized orders Products bought during a sale on the website Damaged, tampered-with, or used products Reverse Pickup Reverse pickup is availa…",
+    "from": "https://www.kashmirbox.com/pages/return-policy"
+   },
+   "abroad": {
+    "quote": "For international orders, shipping costs are based on weight and may vary with order volume and delivery location.",
+    "from": "https://www.kashmirbox.com/pages/return-policy"
+   }
   },
   "kashmir-loom": {
    "pages": 5,
@@ -499,6 +557,7 @@
   },
   "khara-kapas": {
    "pages": 4,
+   "img": "https://kharakapas.com/cdn/shop/files/kk-aw26-divider-desktop-54ac1.png?v=1796013439&width=2048",
    "custom": {
     "quote": "please note that the product is one of a kind and shall not be customized, exchanged or returned at any stage.",
     "from": "https://kharakapas.com/pages/shipping-and-return"
@@ -507,6 +566,12 @@
     "quote": "FALL WINTER '26 THE KHARA KAPAS EXPERIENCE All-Natural Fabrics Free shipping worldwide Easy 14-day exchanges STORIES What to Shop During an End of Season Sale: A Complete Fashion Guide An end of seaso…",
     "from": "https://kharakapas.com/"
    }
+  },
+  "krya": {
+   "pages": 2
+  },
+  "kiniho": {
+   "pages": 2
   },
   "khamir": {
    "pages": 5,
@@ -519,19 +584,33 @@
     "from": "https://shop.khamir.org/"
    }
   },
-  "krya": {
-   "pages": 2
-  },
   "kullvi-whims": {
    "pages": 3,
+   "img": "https://kullviwhims.com/cdn/shop/files/3F3A3189.jpg?v=1647354268",
    "contact": "https://kullviwhims.com/pages/contact",
    "abroad": {
     "quote": "🌍 International Shipping We offer worldwide shipping to most countries.",
     "from": "https://kullviwhims.com/policies/shipping-policy"
    }
   },
+  "kreeda": {
+   "pages": 5,
+   "bulk": {
+    "quote": "Corporate gifting Kreeda games are ideal for gifting on festive occasions.",
+    "from": "https://kreedagames.com/pages/corporate"
+   }
+  },
+  "kumbhi-kagaz": {
+   "pages": 4,
+   "contact": "https://www.kumbhikagaz.com/pages/contact",
+   "abroad": {
+    "quote": "View cart Check out Continue shopping Shipping policy For International buyers, orders are shipped and delivered through registered international courier companies and/or International speed post only.",
+    "from": "https://www.kumbhikagaz.com/policies/shipping-policy"
+   }
+  },
   "maavni-designs": {
    "pages": 2,
+   "img": "https://maavni.com/cdn/shop/files/hand_painted_pattachitra_horse.jpg?v=1774009183",
    "contact": "https://maavni.com/pages/contact",
    "custom": {
     "quote": "Women Empowerment Sustainability Authentic Art Customisation Global Reach Manufacturers Honoring India’s heritage through handcrafted art, where age-old traditions meet timeless craftsmanship.",
@@ -558,21 +637,6 @@
     "from": "https://www.kimirica.shop/pages/faqs"
    }
   },
-  "kumbhi-kagaz": {
-   "pages": 4,
-   "contact": "https://www.kumbhikagaz.com/pages/contact",
-   "abroad": {
-    "quote": "View cart Check out Continue shopping Shipping policy For International buyers, orders are shipped and delivered through registered international courier companies and/or International speed post only.",
-    "from": "https://www.kumbhikagaz.com/policies/shipping-policy"
-   }
-  },
-  "kreeda": {
-   "pages": 5,
-   "bulk": {
-    "quote": "Corporate gifting Kreeda games are ideal for gifting on festive occasions.",
-    "from": "https://kreedagames.com/pages/corporate"
-   }
-  },
   "karghewale": {
    "pages": 4,
    "contact": "https://www.karghewale.com/contact-us",
@@ -587,17 +651,34 @@
   },
   "last-forest": {
    "pages": 5,
+   "img": "https://cdn.shopify.com/s/files/1/0013/7923/7933/files/preview_images/107f901cf08148f18c92aa197207cae6.thumbnail.0000000_1200x.jpg?v=1654205146",
    "contact": "https://lastforest.in/contact"
   },
   "malai": {
    "pages": 3,
+   "img": "https://malai.eco/cdn/shop/files/CB219488-5C8B-4E6E-A989-ACB8D6787EDA.jpg?v=1635226380",
    "contact": "https://malai.eco/pages/contact"
   },
-  "neemli-naturals": {
-   "pages": 1
+  "maati-ghar": {
+   "pages": 5,
+   "img": "https://static.wixstatic.com/media/9dd462_87c1c37bd1eb45c4b8adba792de8c0f7~mv2.jpg/v1/fill/w_1536,h_1020,al_c/9dd462_87c1c37bd1eb45c4b8adba792de8c0f7~mv2.jpg",
+   "contact": "https://www.maatighar.com/contact",
+   "bulk": {
+    "quote": "Do you offer wholesale or bulk ordering?",
+    "from": "https://www.maatighar.com/faqs"
+   },
+   "custom": {
+    "quote": "…ntings Dhokra Metal Art Ledra Textile Art Contact Rewards My Account Log In For customized, bulk, and international orders, please contact us via WhatsApp on +91-7260815628 or Email at maatikaghar@gma…",
+    "from": "https://www.maatighar.com/"
+   },
+   "abroad": {
+    "quote": "…t Ledra Textile Art Contact Rewards My Account Log In For customized, bulk, and international orders, please contact us via WhatsApp on +91-7260815628 or Email at maatikaghar@gmail.com Shop Now Discov…",
+    "from": "https://www.maatighar.com/"
+   }
   },
   "manam-chocolate": {
    "pages": 5,
+   "img": "https://manamchocolate.com/cdn/shop/files/Desktop_1_1855b3ba-c671-4a7d-a6a4-c6d9e24e5b5b.jpg?v=1785907461",
    "contact": "https://manamchocolate.com/pages/contact",
    "bulk": {
     "quote": "…Gifting Collection Award Winning About Our Story In the News Wallpaper HELPDESK BULK ORDER REFUND POLICY SHIPPING POLICY TRACK YOUR ORDER SHOP Tablet Collection Indulgence Collection Snacking Collecti…",
@@ -608,13 +689,8 @@
     "from": "https://manamchocolate.com/pages/corporate-bulk-ordering"
    }
   },
-  "naagin": {
-   "pages": 4,
-   "contact": "https://www.naaginsauce.com/pages/contact-us",
-   "bulk": {
-    "quote": "Useful Links Media Careers Corporate & Wholesale Contact Us Policies FAQs Terms & Conditions Policies Follow Me Facebook Twitter Instagram Youtube Copyright &copy; 2026 Naagin .",
-    "from": "https://www.naaginsauce.com/"
-   }
+  "neemli-naturals": {
+   "pages": 1
   },
   "muezart": {
    "pages": 5,
@@ -628,16 +704,17 @@
     "from": "https://www.muezart.com/pages/copy-of-shipping-return-policies"
    }
   },
-  "meiraas": {
-   "pages": 5,
-   "contact": "https://meiraas.com/contact-us/",
+  "moralfibre": {
+   "pages": 6,
+   "img": "https://moralfibre-fabrics.com/cdn/shop/files/Asset_2_bd1909b7-93ae-48a9-bae0-6290382aca1e.png?height=628&pad_color=ffffff&v=1741679799&width=1200",
+   "contact": "https://moralfibre-fabrics.com/pages/contact",
    "bulk": {
-    "quote": "Do you take corporate orders/B2B orders?",
-    "from": "https://meiraas.com/contact-us/"
+    "quote": "…Plain Dyed Coorporate Gifting Accessories Accessories Bags Toys Masks Jewellery B2B inquiry B2B inquiry B2B detail Download Brochure Log in Country/region United States…",
+    "from": "https://moralfibre-fabrics.com/"
    },
-   "abroad": {
-    "quote": "International Shipping We ship worldwide.",
-    "from": "https://meiraas.com/shipping/"
+   "custom": {
+    "quote": "Wardrobe Essentials Everyday styles crafted for timeless elegance Fabrics Sustainable, handwoven fabrics- ideal for bespoke creations or conscious gifting.",
+    "from": "https://moralfibre-fabrics.com/"
    }
   },
   "memeraki": {
@@ -656,8 +733,26 @@
     "from": "https://www.memeraki.com/"
    }
   },
+  "naagin": {
+   "pages": 4,
+   "contact": "https://www.naaginsauce.com/pages/contact-us",
+   "bulk": {
+    "quote": "Useful Links Media Careers Corporate & Wholesale Contact Us Policies FAQs Terms & Conditions Policies Follow Me Facebook Twitter Instagram Youtube Copyright &copy; 2026 Naagin .",
+    "from": "https://www.naaginsauce.com/"
+   }
+  },
+  "mitticool": {
+   "pages": 6,
+   "img": "https://mitticool.com/wp-content/uploads/2022/08/Mitticool-bottle-image-copy-9-min-1-scaled.jpg",
+   "contact": "https://mitticool.com/contact-us/",
+   "bulk": {
+    "quote": "For more information or bulk orders, please contact us.",
+    "from": "https://mitticool.com/"
+   }
+  },
   "nor-black-nor-white": {
    "pages": 2,
+   "img": "https://norblacknorwhite.in/cdn/shop/files/Desktop_Slider_Process_1.jpg?v=1692775308",
    "custom": {
     "quote": "Love, Mriga & Amrit 🛍 MADE TO ORDER 🌈 SIZE INCLUSIVE ✂️ CUSTOM FITS TOO!",
     "from": "https://norblacknorwhite.in/pages/about-us"
@@ -679,16 +774,16 @@
     "from": "https://www.nappadori.com/pages/terms-conditions"
    }
   },
-  "nolwa": {
-   "pages": 3,
-   "contact": "https://nolwastudio.com/Contacts"
-  },
-  "mitticool": {
-   "pages": 6,
-   "contact": "https://mitticool.com/contact-us/",
+  "nicobar": {
+   "pages": 5,
+   "contact": "https://www.nicobar.com/pages/contact-us",
    "bulk": {
-    "quote": "For more information or bulk orders, please contact us.",
-    "from": "https://mitticool.com/"
+    "quote": "…pr enquires: pr@nicobar.com Collaborations: marketingteam@nicobar.com Corporate/bulk orders: corporate@nicobar.com Nicobar Design Private Limited Second Floor, Khasra No 390, Between Pillor no 112-113…",
+    "from": "https://www.nicobar.com/pages/contact-us"
+   },
+   "abroad": {
+    "quote": "See T&Cs We ship worldwide We ship worldwide visit global.nicobar.com Secure Payment Safer, faster, and more secure online payment Cash on delivery COD available Find a store near you care@nicobar.com…",
+    "from": "https://www.nicobar.com/"
    }
   },
   "no-nasties": {
@@ -707,35 +802,24 @@
     "from": "https://www.nonasties.in/pages/faq"
    }
   },
-  "nicobar": {
-   "pages": 5,
-   "contact": "https://www.nicobar.com/pages/contact-us",
-   "bulk": {
-    "quote": "…pr enquires: pr@nicobar.com Collaborations: marketingteam@nicobar.com Corporate/bulk orders: corporate@nicobar.com Nicobar Design Private Limited Second Floor, Khasra No 390, Between Pillor no 112-113…",
-    "from": "https://www.nicobar.com/pages/contact-us"
-   },
-   "abroad": {
-    "quote": "See T&Cs We ship worldwide We ship worldwide visit global.nicobar.com Secure Payment Safer, faster, and more secure online payment Cash on delivery COD available Find a store near you care@nicobar.com…",
-    "from": "https://www.nicobar.com/"
-   }
+  "nolwa": {
+   "pages": 3,
+   "contact": "https://nolwastudio.com/Contacts"
   },
   "pascati": {
    "pages": 2
   },
+  "paaduks": {
+   "pages": 3
+  },
   "phool": {
    "pages": 3,
+   "img": "https://cdn.shopify.com/s/files/1/0017/0639/3644/files/Untitled_design_2_7af1ef01-b723-4645-8894-f2a5152d0a7e.jpg?v=1606973211",
    "contact": "https://phool.co/pages/contact-us",
    "bulk": {
     "quote": "You can place bulk orders by contacting us via bulk@phool.co or just call us at +91-9561971350 (10 AM - 6 PM, Monday to Saturday).",
     "from": "https://phool.co/pages/shipping-1"
    }
-  },
-  "paaduks": {
-   "pages": 3
-  },
-  "porgai-artisans": {
-   "pages": 2,
-   "contact": "https://tribalhealth.org/contact-us/"
   },
   "p-tal": {
    "pages": 6,
@@ -749,32 +833,9 @@
     "from": "https://ptal.in/pages/corporate-gifting"
    }
   },
-  "raw-mango": {
-   "pages": 3,
-   "contact": "https://rawmango.com/pages/contact-us"
-  },
-  "rehwa-society": {
-   "pages": 3,
-   "contact": "https://rehwasociety.org/pages/contact-us",
-   "custom": {
-    "quote": "For Marketing or Collaborations : +91-8120001388 sales@rehwasociety.org For Customized Design Orders : +91-8120001389 programco@rehwasociety.org Quick Links Home Shop Rehwa Blog Our Story Contact Us P…",
-    "from": "https://rehwasociety.org/pages/contact-us"
-   }
-  },
-  "paul-and-mike": {
-   "pages": 5,
-   "contact": "https://www.paulandmike.co/pages/urgent-contact-us",
-   "bulk": {
-    "quote": "Mon-Fri, 10am-6pm For business/corporate orders- tarun@zenrivabrands.com or +91 7306821979 AS SEEN ON Instagram Facebook Twitter LinkedIn Home About FAQs Contact Mythbusters Privacy Policy Terms & Con…",
-    "from": "https://www.paulandmike.co/"
-   },
-   "custom": {
-    "quote": "Customized Gift Messaging Share your message, and we'll add it to your gift.",
-    "from": "https://www.paulandmike.co/pages/corporate-gifting"
-   }
-  },
   "okhai": {
    "pages": 5,
+   "img": "https://okhai.org/cdn/shop/files/Group_15848.png?height=628&pad_color=fff&v=1691154131&width=1200",
    "contact": "https://okhai.org/pages/contact-us",
    "bulk": {
     "quote": "…touch with us Explore About us Partner onboarding News and events Work with us Bulk Order Return Order Blogs Help Privacy and terms of use Shipping and cancellation FAQ’s Connect with us Contact us 0…",
@@ -797,9 +858,47 @@
     "from": "https://okhai.org/pages/frequently-asked-questions"
    }
   },
+  "porgai-artisans": {
+   "pages": 2,
+   "contact": "https://tribalhealth.org/contact-us/"
+  },
+  "paul-and-mike": {
+   "pages": 5,
+   "contact": "https://www.paulandmike.co/pages/urgent-contact-us",
+   "bulk": {
+    "quote": "Mon-Fri, 10am-6pm For business/corporate orders- tarun@zenrivabrands.com or +91 7306821979 AS SEEN ON Instagram Facebook Twitter LinkedIn Home About FAQs Contact Mythbusters Privacy Policy Terms & Con…",
+    "from": "https://www.paulandmike.co/"
+   },
+   "custom": {
+    "quote": "Customized Gift Messaging Share your message, and we'll add it to your gift.",
+    "from": "https://www.paulandmike.co/pages/corporate-gifting"
+   }
+  },
+  "raw-mango": {
+   "pages": 3,
+   "img": "https://rawmango.com/cdn/shop/files/Social_Sharing_Image_PreviewArtboard_1_2538b67b-0495-4ab6-9968-102b03244ce2.png?v=1607582661",
+   "contact": "https://rawmango.com/pages/contact-us"
+  },
+  "rehwa-society": {
+   "pages": 3,
+   "contact": "https://rehwasociety.org/pages/contact-us",
+   "custom": {
+    "quote": "For Marketing or Collaborations : +91-8120001388 sales@rehwasociety.org For Customized Design Orders : +91-8120001389 programco@rehwasociety.org Quick Links Home Shop Rehwa Blog Our Story Contact Us P…",
+    "from": "https://rehwasociety.org/pages/contact-us"
+   }
+  },
   "phantom-hands": {
    "pages": 6,
+   "img": "https://phantomhands.in/media/_1200x630_crop_center-center_82_none/01_Banner_Image_AR_2026-03-18-034022_ltyg.jpeg?v=1795614215",
    "contact": "https://phantomhands.in/contact"
+  },
+  "rumals-of-chamba": {
+   "pages": 3,
+   "contact": "https://www.rumalsofchamba.com/contact-us/",
+   "custom": {
+    "quote": "…e Accessories Wall Hangings Coasters Cushion Covers Frames Handbags Home Accent Customisation Saree Dupatta Jackets Shirts Blouse Our Services Our Story Publications Books Partitions Dhaknu (Coverlets…",
+    "from": "https://www.rumalsofchamba.com/"
+   }
   },
   "pilgrim": {
    "pages": 6,
@@ -820,16 +919,9 @@
   "sarita-handa": {
    "error": "403"
   },
-  "rumals-of-chamba": {
-   "pages": 3,
-   "contact": "https://www.rumalsofchamba.com/contact-us/",
-   "custom": {
-    "quote": "…e Accessories Wall Hangings Coasters Cushion Covers Frames Handbags Home Accent Customisation Saree Dupatta Jackets Shirts Blouse Our Services Our Story Publications Books Partitions Dhaknu (Coverlets…",
-    "from": "https://www.rumalsofchamba.com/"
-   }
-  },
   "ras-luxury-skincare": {
    "pages": 6,
+   "img": "https://www.rasluxuryoils.com/cdn/shop/files/Untitled_design_4_1.jpg?v=1704964908",
    "contact": "https://www.rasluxuryoils.com/en-us/pages/contact-us",
    "custom": {
     "quote": "To customize your order or for bulk gifting inquiries, get in touch with us OFFICE ADDRESS Mumbai Office: RAS BEAUTY PRIVATE LIMITED, 104, 105, 106 Creative Industrial Estate, 1st Floor, N.M.",
@@ -844,24 +936,42 @@
     "from": "https://www.rasluxuryoils.com/en-us/pages/faqs"
    }
   },
-  "shrujan": {
-   "pages": 2,
-   "contact": "https://shrujan.org/contact-us/"
-  },
   "ruby-s-organics": {
    "pages": 5,
+   "img": "https://cdn.shopify.com/s/files/1/0590/1303/8252/files/SOCIAL-WEBSITE.jpg?v=1653484973",
    "contact": "https://rubysorganics.in/pages/contact",
    "abroad": {
     "quote": "WE SHIP INTERNATIONALLY!",
     "from": "https://rubysorganics.in/"
    }
   },
-  "sadhna": {
+  "shrujan": {
+   "pages": 2,
+   "contact": "https://shrujan.org/contact-us/"
+  },
+  "meiraas": {
    "pages": 5,
-   "contact": "https://sadhna.org/pages/contact-us",
+   "contact": "https://meiraas.com/contact-us/",
+   "bulk": {
+    "quote": "Do you take corporate orders/B2B orders?",
+    "from": "https://meiraas.com/contact-us/"
+   },
    "abroad": {
-    "quote": "International orders may take up to 7 days to ship, and another 7 to reach you.",
-    "from": "https://sadhna.org/pages/cancellation-return-policy"
+    "quote": "International Shipping We ship worldwide.",
+    "from": "https://meiraas.com/shipping/"
+   }
+  },
+  "rustic-art": {
+   "pages": 6,
+   "img": "https://www.rusticart.in/cdn/shop/files/Gemini_Generated_Image_4ukzj24ukzj24ukz_880x1216.webp?v=1769359512",
+   "contact": "https://www.rusticart.in/en-us/pages/contact-us",
+   "bulk": {
+    "quote": "B2B: Retail Enquiry",
+    "from": "https://www.rusticart.in/en-us/pages/b2b-retail-enquiry"
+   },
+   "abroad": {
+    "quote": "Home Care International Shipping Available",
+    "from": "https://www.rusticart.in/en-us"
    }
   },
   "runway-nagaland": {
@@ -880,31 +990,13 @@
     "from": "https://runwaynagaland.com/pages/bulk-order-inquiry"
    }
   },
-  "rustic-art": {
-   "pages": 6,
-   "contact": "https://www.rusticart.in/en-us/pages/contact-us",
-   "bulk": {
-    "quote": "B2B: Retail Enquiry",
-    "from": "https://www.rusticart.in/en-us/pages/b2b-retail-enquiry"
-   },
-   "abroad": {
-    "quote": "Home Care International Shipping Available",
-    "from": "https://www.rusticart.in/en-us"
-   }
-  },
-  "sahaja-seeds": {
-   "pages": 3
-  },
-  "shumee": {
+  "sadhna": {
    "pages": 5,
-   "contact": "https://www.shumee.in/pages/contact-us",
-   "bulk": {
-    "quote": "…9148581222 (Available from 9:30am to 6pm IST, Monday-Friday ) For corporate and bulk orders write to business@shumee.in For corporate and bulk orders write to business@shumee.in Instagram Facebook You…",
-    "from": "https://www.shumee.in/"
-   },
+   "img": "https://sadhna.org/cdn/shop/files/Screenshot_2024-10-08_at_2.23.46_PM.png?v=1728377645",
+   "contact": "https://sadhna.org/pages/contact-us",
    "abroad": {
-    "quote": "#2 International Shipping We ship to most countries outside India, particularly in the USA, Europe, Singapore, and the Middle East.",
-    "from": "https://www.shumee.in/pages/copy-of-shipping-and-return-policy"
+    "quote": "International orders may take up to 7 days to ship, and another 7 to reach you.",
+    "from": "https://sadhna.org/pages/cancellation-return-policy"
    }
   },
   "sasha": {
@@ -919,24 +1011,27 @@
     "from": "https://sashaworld.com/"
    }
   },
+  "shumee": {
+   "pages": 5,
+   "contact": "https://www.shumee.in/pages/contact-us",
+   "bulk": {
+    "quote": "…9148581222 (Available from 9:30am to 6pm IST, Monday-Friday ) For corporate and bulk orders write to business@shumee.in For corporate and bulk orders write to business@shumee.in Instagram Facebook You…",
+    "from": "https://www.shumee.in/"
+   },
+   "abroad": {
+    "quote": "#2 International Shipping We ship to most countries outside India, particularly in the USA, Europe, Singapore, and the Middle East.",
+    "from": "https://www.shumee.in/pages/copy-of-shipping-and-return-policy"
+   }
+  },
+  "sahaja-seeds": {
+   "pages": 3
+  },
   "soul-travelling": {
    "pages": 5,
    "contact": "https://www.soultravelling.in/contact-10",
    "custom": {
     "quote": "…Careers Terms & Conditions Privacy Policy Contact Us PLAN YOUR TRIP Travel Blog Customize Your Own Trail Private & Custom Tours GOA, INDIA We're local.…",
     "from": "https://www.soultravelling.in/"
-   }
-  },
-  "sirohi": {
-   "pages": 5,
-   "contact": "https://sirohi.org/pages/contact-us",
-   "bulk": {
-    "quote": "Shop Unique Artisanal Creations &ndash; Sirohi.org Skip to content Planning a wedding or corporate gifting?",
-    "from": "https://sirohi.org/"
-   },
-   "custom": {
-    "quote": "Shop All Wedding Baskets & Boxes Wedding Trunks Trousseau Boxes BESPOKE GIFTING Gifting, made personal.",
-    "from": "https://sirohi.org/"
    }
   },
   "sleepy-owl": {
@@ -965,6 +1060,7 @@
   },
   "slurrp-farm": {
    "pages": 5,
+   "img": "https://slurrpfarm.com/cdn/shop/files/Slurrp_Farm-Red_blurb_2.png?v=1738765563",
    "contact": "https://slurrpfarm.com/pages/contact-us-2",
    "bulk": {
     "quote": "…reakfast Cereals Crunchers Deal of the Day Build your Box Starting Solids Guide Bulk Orders Know us better About us Our Community Our Philosophy Blogs Slurrp Wallet Mille - For your Family Log in Cont…",
@@ -977,6 +1073,19 @@
    "abroad": {
     "quote": "International Orders: Major cards such as Visa, MasterCard, Amex, Diners Club, and more are accepted.",
     "from": "https://slurrpfarm.com/"
+   }
+  },
+  "sirohi": {
+   "pages": 5,
+   "img": "https://sirohi.org/cdn/shop/files/IMG_4082_40066ffa-fd57-47cb-a589-4ccb032fb257.jpg?v=1685596408",
+   "contact": "https://sirohi.org/pages/contact-us",
+   "bulk": {
+    "quote": "Shop Unique Artisanal Creations &ndash; Sirohi.org Skip to content Planning a wedding or corporate gifting?",
+    "from": "https://sirohi.org/"
+   },
+   "custom": {
+    "quote": "Shop All Wedding Baskets & Boxes Wedding Trunks Trousseau Boxes BESPOKE GIFTING Gifting, made personal.",
+    "from": "https://sirohi.org/"
    }
   },
   "subko": {
@@ -997,11 +1106,20 @@
     "from": "https://suta.in/pages/frequently-asked-questions"
    }
   },
-  "tamul-plates": {
-   "pages": 2
-  },
   "tharangini-studio": {
    "pages": 1
+  },
+  "soultree": {
+   "pages": 6,
+   "contact": "https://www.soultree.in/pages/contact-us",
+   "bulk": {
+    "quote": "Search STORE LOCATOR SOULTREE ABOUT SOULTREE SOULTREE BLOG CORPORATE GIFTING INGREDIENT shop by SKIN CARE HAIR CARE BATH CARE MAKEUP RITUALS GIFTING Customer service FAQs CONTACT US SHIPPING AND RETUR…",
+    "from": "https://www.soultree.in/"
+   },
+   "custom": {
+    "quote": "…Institutional Sales & Corporate Gifts Wedding Gifts Our Hotels & Spas We offer bespoke handcrafted amenities for hotels, resorts & spas that combine Ayurveda's true principles with ethically sourced…",
+    "from": "https://www.soultree.in/pages/corporate-gifting-1"
+   }
   },
   "studio-coppre": {
    "pages": 4,
@@ -1019,17 +1137,8 @@
     "from": "https://www.studiocoppre.com/pages/shipping-returns-policy"
    }
   },
-  "soultree": {
-   "pages": 6,
-   "contact": "https://www.soultree.in/pages/contact-us",
-   "bulk": {
-    "quote": "Search STORE LOCATOR SOULTREE ABOUT SOULTREE SOULTREE BLOG CORPORATE GIFTING INGREDIENT shop by SKIN CARE HAIR CARE BATH CARE MAKEUP RITUALS GIFTING Customer service FAQs CONTACT US SHIPPING AND RETUR…",
-    "from": "https://www.soultree.in/"
-   },
-   "custom": {
-    "quote": "…Institutional Sales & Corporate Gifts Wedding Gifts Our Hotels & Spas We offer bespoke handcrafted amenities for hotels, resorts & spas that combine Ayurveda's true principles with ethically sourced…",
-    "from": "https://www.soultree.in/pages/corporate-gifting-1"
-   }
+  "tamul-plates": {
+   "pages": 2
   },
   "the-whole-truth": {
    "pages": 2,
@@ -1049,6 +1158,7 @@
   },
   "the-blue-yonder": {
    "pages": 4,
+   "img": "https://theblueyonder.com/assets/images/index-meta.jpg",
    "bulk": {
     "quote": "…ives Our Team Awards & Recognition Destinations Experiences Responsible Tourism B2B Contact Creating better places for people to live and to visit.…",
     "from": "https://theblueyonder.com/"
@@ -1058,16 +1168,9 @@
     "from": "https://theblueyonder.com/partner-with-us.html"
    }
   },
-  "storytrails": {
-   "pages": 6,
-   "contact": "https://storytrails.in/contact-us/"
-  },
-  "tara-books": {
-   "pages": 4,
-   "contact": "https://tarabooks.com/contact/"
-  },
   "the-good-gift-the-good-doll": {
    "pages": 5,
+   "img": "https://thegooddoll.in/cdn/shop/files/TGD-social-sharing-image-1200.jpg?v=1796747971&width=2048",
    "contact": "https://thegooddoll.in/pages/contact",
    "bulk": {
     "quote": "…e Nilgiris Quick Links Shop Our Story Gifts Under ₹799 Combo Deals Blog Careers Bulk Enquiries Brand Collaborations Policies Return & Refund Shipping & Delivery Privacy Policy Terms & Conditions Get I…",
@@ -1078,12 +1181,14 @@
     "from": "https://thegooddoll.in/pages/shipping"
    }
   },
-  "thannal": {
-   "pages": 5,
-   "contact": "https://thannal.com/contact-us/"
+  "storytrails": {
+   "pages": 6,
+   "img": "https://storytrails.in/wp-content/uploads/2023/01/Group-110.png",
+   "contact": "https://storytrails.in/contact-us/"
   },
   "thenga": {
    "pages": 6,
+   "img": "https://www.thengacoco.com/cdn/shop/files/thenga-coconut-shell-products-eco-friendly-kerala.jpg?v=1778844369",
    "contact": "https://www.thengacoco.com/en-us/pages/contact",
    "bulk": {
     "quote": "…p All Products Tableware Cups Bowls Decor Candles Kitchen Home & Garden Gifting Corporate Gifts About Brand Story Our Team The Thenga Model FAQ Wholesale Bulk Gifting Export Blogs Contact Search Accou…",
@@ -1094,8 +1199,14 @@
     "from": "https://www.thengacoco.com/en-us/pages/wholesale"
    }
   },
+  "tara-books": {
+   "pages": 4,
+   "img": "https://tarabooks.com/wp-content/uploads/2021/12/tara-coins_final.jpg",
+   "contact": "https://tarabooks.com/contact/"
+  },
   "two-brothers-organic-farms": {
    "pages": 6,
+   "img": "https://twobrothersindiashop.com/cdn/shop/files/TBIF.jpg?v=1787721743&width=1024",
    "contact": "https://twobrothersindiashop.com/pages/contact",
    "bulk": {
     "quote": "…thersindia.com ajinkya@twobrothersindia.com 🎁 Gifting / Corporate / Weddings / B2B kapil@twobrothersindia.com Name E-mail Phone Number Message Submit Added to Cart!…",
@@ -1104,26 +1215,6 @@
    "abroad": {
     "quote": "&#915; 🔄 International Orders, 65+ Countries and 250k+ Happy Families Skip to content 🎁 The more you shop, the more gifts we drop!",
     "from": "https://twobrothersindiashop.com/pages/international-orders"
-   }
-  },
-  "upasana": {
-   "pages": 6,
-   "contact": "https://www.upasana.in/pages/contact",
-   "custom": {
-    "quote": "…Conscious Gifting Create with Upasana Creative & Manufacturing Partnership The Bespoke Atelier Learning Designing the Self Residency Collective Explorations Mindful Maker About Guiding Philosophy Mee…",
-    "from": "https://www.upasana.in/"
-   },
-   "abroad": {
-    "quote": "…We ship through registered courier companies for orders within India as well as international orders.…",
-    "from": "https://www.upasana.in/policies/shipping-policy"
-   }
-  },
-  "zishta": {
-   "pages": 3,
-   "contact": "https://www.zishta.com/en-us/pages/contact-zishta",
-   "bulk": {
-    "quote": "…S LAMPS & DIYAS TRADITIONAL DOLLS & TOYS HOME & LIVING GIFTING OCCASION GIFTING CORPORATE GIFTING RETURN GIFTS WEDDING GIFTS OFFERS WINTER SALE FESTIVAL COMBOS ABOUT US OUR JOURNEY BODHA \"BLOGS\" HAPPY…",
-    "from": "https://www.zishta.com/en-us"
    }
   },
   "vahdam": {
@@ -1138,8 +1229,36 @@
     "from": "https://www.vahdam.in/"
    }
   },
+  "zishta": {
+   "pages": 3,
+   "img": "https://www.zishta.com/cdn/shop/files/zishta-range-traditional-cookware.jpg?v=1744218176&width=2048",
+   "contact": "https://www.zishta.com/en-us/pages/contact-zishta",
+   "bulk": {
+    "quote": "…S LAMPS & DIYAS TRADITIONAL DOLLS & TOYS HOME & LIVING GIFTING OCCASION GIFTING CORPORATE GIFTING RETURN GIFTS WEDDING GIFTS OFFERS WINTER SALE FESTIVAL COMBOS ABOUT US OUR JOURNEY BODHA \"BLOGS\" HAPPY…",
+    "from": "https://www.zishta.com/en-us"
+   }
+  },
+  "upasana": {
+   "pages": 6,
+   "img": "https://cdn.shopify.com/s/files/1/0257/5279/7256/files/Upasana_Web_Banner.jpg?v=1753699906",
+   "contact": "https://www.upasana.in/pages/contact",
+   "custom": {
+    "quote": "…Conscious Gifting Create with Upasana Creative & Manufacturing Partnership The Bespoke Atelier Learning Designing the Self Residency Collective Explorations Mindful Maker About Guiding Philosophy Mee…",
+    "from": "https://www.upasana.in/"
+   },
+   "abroad": {
+    "quote": "…We ship through registered courier companies for orders within India as well as international orders.…",
+    "from": "https://www.upasana.in/policies/shipping-policy"
+   }
+  },
+  "thannal": {
+   "pages": 5,
+   "img": "https://thannal.com/wp-content/uploads/2020/11/Thannal-Natural-building-India-4.jpg",
+   "contact": "https://thannal.com/contact-us/"
+  },
   "vilvah": {
    "pages": 5,
+   "img": "https://www.vilvahstore.com/cdn/shop/files/vilvah_store_banner_1.jpg?v=1773724920&width=2048",
    "contact": "https://www.vilvahstore.com/pages/contact-us",
    "bulk": {
     "quote": "Bulk Order Information: For bulk orders, retailing, or corporate gifting, contact us at business@vilvahstore.com.",
