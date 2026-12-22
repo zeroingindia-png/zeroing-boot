@@ -2,6 +2,7 @@ name: Daily price record
 on:
   schedule: [{ cron: "17 21 * * *" }]   # 2:47 am in India, when shops are quiet
   workflow_dispatch:
+    inputs: { fresh: { description: "Start the record again", type: boolean, default: false } }
 permissions: { contents: write }
 concurrency: prices
 jobs:
@@ -16,6 +17,7 @@ jobs:
         run: |
           (cd worker && node build-skills.mjs)
           mkdir -p /tmp/data && git fetch origin data 2>/dev/null && git show origin/data:prices.json > /tmp/data/in.json || rm -f /tmp/data/in.json
+          if [ "${{ inputs.fresh }}" = "true" ]; then rm -f /tmp/data/in.json; fi
           node scripts/price-watch.mjs /tmp/data/in.json /tmp/data/prices.json
       - name: Write it down
         run: |
