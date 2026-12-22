@@ -80,7 +80,9 @@
   "city": "Delhi",
   "state": "Delhi",
   "founded": null,
-  "founders": [],
+  "founders": [
+   "Anand Prakash"
+  ],
   "makes": "Handmade paper stationery, brass and teak objects, textile goods",
   "story": "Its founder went to Delhi to study economics, then bought a ten-rupee sheet of handmade paper, cut it into cards and took them shop to shop.",
   "craft": "Handmade paper, hand bookbinding, screen printing, brass",
@@ -99,11 +101,20 @@
     "fact": "craft",
     "title": "History (Anand Prakash)",
     "href": "https://anandprakash.com/pages/history"
+   },
+   {
+    "fact": "founders",
+    "title": "Business Standard: classy stationery",
+    "href": "https://business-standard.com/article/pf/classy-stationery-for-those-who-believe-the-pen-is-mightier-than-the-keypad-121042300301_1.html"
+   },
+   {
+    "fact": "press",
+    "title": "Business Standard: classy stationery",
+    "href": "https://business-standard.com/article/pf/classy-stationery-for-those-who-believe-the-pen-is-mightier-than-the-keypad-121042300301_1.html"
    }
   ],
   "flags": [
-   "brand source only",
-   "founder's full name and founding year not stated on the history page"
+   "founding year not stated"
   ]
  },
  {
@@ -731,7 +742,7 @@
   ],
   "makes": "Skin and hair care products",
   "story": "After reading the ingredient list on a product sold as natural, Megha and Pritesh Asher began in a 10x10 ft kitchen with Rs 5,000.",
-  "craft": "",
+  "craft": "Cold-process soap and body butter making",
   "sources": [
    {
     "fact": "founded",
@@ -750,6 +761,11 @@
    },
    {
     "fact": "story",
+    "title": "Juicy Chemistry (YourStory Startup Bharat)",
+    "href": "https://yourstory.com/2021/07/startup-bharat-d2c-beauty-startup-juicy-chemistry"
+   },
+   {
+    "fact": "craft",
     "title": "Juicy Chemistry (YourStory Startup Bharat)",
     "href": "https://yourstory.com/2021/07/startup-bharat-d2c-beauty-startup-juicy-chemistry"
    }
@@ -815,7 +831,9 @@
   "city": "Chennai",
   "state": "Tamil Nadu",
   "founded": null,
-  "founders": [],
+  "founders": [
+   "Akshay Vaidyanathan"
+  ],
   "makes": "Roasted traceable coffee, sold as beans, grounds and subscriptions",
   "story": "According to its site, the roasting is done by a Carnatic musician, using coffee sourced directly from farms with tree cover.",
   "craft": "Shade-grown coffee",
@@ -834,12 +852,25 @@
     "fact": "craft",
     "title": "Kapi Kottai website",
     "href": "https://kapikottai.coffee/"
+   },
+   {
+    "fact": "founders",
+    "title": "GOTN: coffee meets Carnatic music",
+    "href": "https://www.gotn.in/coffee-meets-carnatic-music"
+   },
+   {
+    "fact": "city",
+    "title": "GOTN: coffee meets Carnatic music",
+    "href": "https://www.gotn.in/coffee-meets-carnatic-music"
+   },
+   {
+    "fact": "press",
+    "title": "GOTN: coffee meets Carnatic music",
+    "href": "https://www.gotn.in/coffee-meets-carnatic-music"
    }
   ],
   "flags": [
-   "brand source only",
-   "city taken only from the map on the brand's site",
-   "founder and founding year not found"
+   "founding year not found"
   ]
  },
  {
@@ -891,10 +922,12 @@
   "state": "",
   "founded": null,
   "founders": [
-   "Mikhel Rajani"
+   "Mikhel Rajani",
+   "Arjun Rastogi",
+   "Kshitij Neelakantan"
   ],
   "makes": "Hot sauces",
-  "story": "Co-founder Mikhel Rajani has spoken about putting indigenous Indian chillies on the global map.",
+  "story": "Mikhel Rajani says the team spent about three and a half years working with farmers to build a supply of Indian chillies such as Sankeshwari and Kanthari.",
   "craft": "Indigenous Indian chillies",
   "sources": [
    {
@@ -911,11 +944,20 @@
     "fact": "craft",
     "title": "Mikhel Rajani of Naagin sauce on indigenous chillies (The Established)",
     "href": "https://www.theestablished.com/community/business/rising-stars-mikhel-rajani-of-naagin-sauce-on-putting-indigenous-chillies-on-the-global-map"
+   },
+   {
+    "fact": "founders",
+    "title": "Entrepreneur India: Naagin raises INR 18 cr",
+    "href": "https://india.entrepreneur.com/news-and-trends/naagin-raises-inr-18-cr-led-by-360-one-asset-to-expand/492817"
+   },
+   {
+    "fact": "story",
+    "title": "The Established: Mikhel Rajani of Naagin",
+    "href": "https://www.theestablished.com/community/business/rising-stars-mikhel-rajani-of-naagin-sauce-on-putting-indigenous-chillies-on-the-global-map"
    }
   ],
   "flags": [
-   "weak sourcing: based on headlines only, pages not opened",
-   "other co-founders, city and founding year not confirmed"
+   "base city not stated in pages opened"
   ]
  }
 ]

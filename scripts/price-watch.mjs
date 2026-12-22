@@ -32,10 +32,10 @@ async function read(url) {
   const all = offers(doc.products[0]); // the smallest pack or first option, the same one every day
   if (all.some((o) => o.cur && o.cur !== "INR") || (p.pricing.currency && p.pricing.currency !== "INR")) throw new Error("not INR");
   const price = all.length ? Math.min(...all.map((o) => o.price)) : p.pricing.price;
-  return { price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
+  return { many: all.length > 1 && Math.max(...all.map((o) => o.price)) > price, price: price ? Math.round(price) : null, mrp: p.pricing.mrp && p.pricing.price === price ? Math.round(p.pricing.mrp) : null };
 }
 
-const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. gone: page no longer there.", items: { ...old.items } };
+const out = { updated: today, note: "Price shown on each brand's own page on the day read. p: [day, price, MRP or 0], written only when something changed. c: last day read. n: times read. m: 1 when the price is for the smallest size or first option and others cost more. gone: page no longer there.", items: { ...old.items } };
 const lanes = new Map(); // one shop at a time per host, with a pause, so no small brand's site feels it
 for (const it of items.slice(0, Number(LIMIT) || items.length)) { const h = new URL(it.url).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(it); }
 const tally = { read: 0, changed: 0, gone: 0, failed: 0 };
@@ -51,7 +51,7 @@ await Promise.all([...lanes].map(async ([h, list]) => {
       if (r.price && last && r.price !== last[1]) { await wait(4000); const again = await read(it.url); if (again.price !== r.price) throw new Error("unsteady"); } // a change is written only if two reads agree
       if (r.gone) { rec.gone = today; tally.gone++; }
       else if (r.price) {
-        delete rec.gone;
+        delete rec.gone; if (r.many) rec.m = 1; else delete rec.m; // m: other sizes cost more
         const m = r.mrp > r.price ? r.mrp : 0;
         if (!last || last[1] !== r.price || last[2] !== m) { rec.p.push([today, r.price, m]); if (last && last[1] !== r.price) tally.changed++; }
         rec.c = today; rec.n = (rec.n || 0) + 1; tally.read++;

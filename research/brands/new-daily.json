@@ -44,7 +44,10 @@
   "city": "Darbhanga",
   "state": "Bihar",
   "founded": null,
-  "founders": [],
+  "founders": [
+   "Kalpana",
+   "Uma Jha"
+  ],
   "makes": "Pickles and chutneys made in Mithila style",
   "story": "Two sisters-in-law from Darbhanga turned the pickle making of their Mithila homes into a business.",
   "craft": "Mithila pickles",
@@ -63,11 +66,16 @@
     "fact": "craft",
     "title": "The Better India: Jha sisters-in-law and Mithila pickles",
     "href": "https://thebetterindia.com/277097/sisters-in-law-bihar-mithila-mango-chilli-lemon-jhaji-pickles-shark-tank"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: Jha sisters-in-law and Mithila pickles",
+    "href": "https://thebetterindia.com/277097/sisters-in-law-bihar-mithila-mango-chilli-lemon-jhaji-pickles-shark-tank"
    }
   ],
   "flags": [
    "women-founded",
-   "founder names not captured from an opened source; add before publishing"
+   "Kalpana's surname not stated in the source"
   ]
  },
  {
@@ -239,9 +247,9 @@
   "name": "Slurrp Farm",
   "url": "https://slurrpfarm.com",
   "category": "Food",
-  "city": "",
-  "state": "",
-  "founded": null,
+  "city": "Gurugram",
+  "state": "Haryana",
+  "founded": 2016,
   "founders": [
    "Shauravi Malik",
    "Meghana Narayan"
@@ -264,12 +272,25 @@
     "fact": "craft",
     "title": "The Better India: Slurrp Farm and millets (sponsored)",
     "href": "https://thebetterindia.com/419241/moms-millet-healthy-wholsum-foods-slurrp-farm-mille/amp"
+   },
+   {
+    "fact": "founded",
+    "title": "YourStory: the women behind Slurrp Farm",
+    "href": "https://yourstory.com/herstory/2021/01/women-entrepreneurs-slurrp-farm-healthy-snacks-children"
+   },
+   {
+    "fact": "press",
+    "title": "YourStory: the women behind Slurrp Farm",
+    "href": "https://yourstory.com/herstory/2021/01/women-entrepreneurs-slurrp-farm-healthy-snacks-children"
+   },
+   {
+    "fact": "city",
+    "title": "Entrepreneur India",
+    "href": "https://entrepreneur.com/article/368722"
    }
   ],
   "flags": [
-   "women-founded",
-   "brand source only (opened article is sponsored)",
-   "city and year not sourced"
+   "women-founded"
   ]
  },
  {
@@ -331,7 +352,9 @@
   "city": "Gurugram",
   "state": "Haryana",
   "founded": null,
-  "founders": [],
+  "founders": [
+   "Vishal Bhandari"
+  ],
   "makes": "Ayurveda-based face, body and beauty products",
   "story": "Its Soumya Rasa body care range uses essential oils such as wild mountain rose, neroli and Madurai jasmine.",
   "craft": "Ayurveda",
@@ -350,10 +373,15 @@
     "fact": "craft",
     "title": "CosmeticsDesign-Asia: SoulTree body care (2024)",
     "href": "https://cosmeticsdesign-asia.com/Article/2024/03/13/soultree-puts-ayurvedic-spin-on-body-care-to-meet-increasing-expectations"
+   },
+   {
+    "fact": "founders",
+    "title": "YourStory: SoulTree",
+    "href": "https://yourstory.com/2014/11/soul-tree-ayurvedic-cosmetic"
    }
   ],
   "flags": [
-   "founder and year not confirmed"
+   "founding year not confirmed"
   ]
  },
  {
@@ -436,23 +464,45 @@
   "name": "Krya",
   "url": "https://krya.in",
   "category": "Hair and body",
-  "city": "",
-  "state": "",
+  "city": "Chennai",
+  "state": "Tamil Nadu",
   "founded": null,
-  "founders": [],
+  "founders": [
+   "Preethi Sukumaran",
+   "Srinivas Krishnaswamy"
+  ],
   "makes": "Skin, hair and home care products",
   "story": "Describes itself as a self-funded Indian company that is fully owned by its founders.",
-  "craft": "",
+  "craft": "Soapnut (soapberry) cleaners",
   "sources": [
    {
     "fact": "story",
     "title": "Krya: About us",
     "href": "https://krya.in/pages/about-us"
+   },
+   {
+    "fact": "founders",
+    "title": "SmartCEO: the eco entrepreneurs",
+    "href": "https://smartceo.co/the-eco-entrepreneurs"
+   },
+   {
+    "fact": "city",
+    "title": "SmartCEO: the eco entrepreneurs",
+    "href": "https://smartceo.co/the-eco-entrepreneurs"
+   },
+   {
+    "fact": "craft",
+    "title": "SmartCEO: the eco entrepreneurs",
+    "href": "https://smartceo.co/the-eco-entrepreneurs"
+   },
+   {
+    "fact": "press",
+    "title": "SmartCEO: the eco entrepreneurs",
+    "href": "https://smartceo.co/the-eco-entrepreneurs"
    }
   ],
   "flags": [
-   "brand source only",
-   "founder, city and year not confirmed; check before publishing"
+   "founding year unclear: article says formed May 2010, page data says 2012"
   ]
  },
  {
@@ -665,12 +715,16 @@
     "fact": "craft",
     "title": "Eco Femme: About us",
     "href": "https://ecofemme.org/about-us/"
+   },
+   {
+    "fact": "press",
+    "title": "YourStory: Eco Femme reusable pads",
+    "href": "https://yourstory.com/2013/11/eco-femme-empower-women-resuable-sanitary-pad/"
    }
   ],
   "flags": [
    "social enterprise",
    "women-founded",
-   "brand source only",
    "surnames and founding year not stated on page"
   ]
  }

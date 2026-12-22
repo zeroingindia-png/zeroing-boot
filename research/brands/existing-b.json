@@ -3,8 +3,8 @@
   "name": "Nicobar",
   "url": "https://www.nicobar.com",
   "category": "Clothing",
-  "city": "",
-  "state": "",
+  "city": "New Delhi",
+  "state": "Delhi",
   "founded": 2016,
   "founders": [
    "Simran Lal",
@@ -33,18 +33,21 @@
     "fact": "craft",
     "title": "Elle India: Nicobar at ten",
     "href": "https://elle.in/fashion/nicobar-at-ten-a-decade-of-design-community-and-modern-indian-dressing-11187051"
+   },
+   {
+    "fact": "city",
+    "title": "Nicobar journal, press",
+    "href": "https://journal.nicobar.com/?p=2720"
    }
   ],
-  "flags": [
-   "city not confirmed in an opened source"
-  ]
+  "flags": []
  },
  {
   "name": "No Nasties",
   "url": "https://www.nonasties.in",
   "category": "Clothing",
-  "city": "",
-  "state": "",
+  "city": "Assagao",
+  "state": "Goa",
   "founded": 2011,
   "founders": [
    "Apurva Kothari"
@@ -72,10 +75,15 @@
     "fact": "craft",
     "title": "Local Samosa: Apurva Kothari on building No Nasties",
     "href": "https://www.localsamosa.com/business/no-nasties-on-building-actually-with-abhishansa-12754166"
+   },
+   {
+    "fact": "city",
+    "title": "Gomantak Times: homegrown in Goa",
+    "href": "https://www.gomantaktimes.com/my-goa/shopping-in-goa/cool-cosy-and-homegrown-in-goa"
    }
   ],
   "flags": [
-   "headquarters city not stated; started in Mumbai, flagship store in Goa"
+   "started in Mumbai; now in Assagao, Goa"
   ]
  },
  {
@@ -149,12 +157,16 @@
     "fact": "city",
     "title": "Tata newsroom: Okhai, brand with a soul",
     "href": "https://www.tata.com/newsroom/okhai-brand-with-a-soul"
+   },
+   {
+    "fact": "press",
+    "title": "30 Stades: Okhai and rural women artisans",
+    "href": "https://30stades.com/enterprise/how-okhai-handcrafted-success-story-with-25000-rural-women-artisans-and-ecommerce-platform-1701320"
    }
   ],
   "flags": [
    "founding year disputed: 2002 and 2008 both given",
-   "grew out of Tata Chemicals Society for Rural Development; registered as Okhai Centre for Empowerment",
-   "brand source only (Tata group page)"
+   "grew out of Tata Chemicals Society for Rural Development; registered as Okhai Centre for Empowerment"
   ]
  },
  {
@@ -332,9 +344,9 @@
   "name": "Raw Mango",
   "url": "https://rawmango.com",
   "category": "Clothing",
-  "city": "",
-  "state": "",
-  "founded": null,
+  "city": "New Delhi",
+  "state": "Delhi",
+  "founded": 2008,
   "founders": [
    "Sanjay Garg"
   ],
@@ -356,11 +368,19 @@
     "fact": "craft",
     "title": "Quartz India: Sanjay Garg's Raw Mango",
     "href": "https://qz.com/india/1102949/sanjay-gargs-raw-mango-an-indian-designer-is-turning-handwoven-textiles-into-museum-worthy-works-of-art"
+   },
+   {
+    "fact": "city",
+    "title": "Business Standard: Sanjay Garg and Raw Mango",
+    "href": "https://business-standard.com/article/current-affairs/sanjay-garg-the-man-behind-distinctive-boutique-handloom-brand-raw-mango-118081001384_1.html"
+   },
+   {
+    "fact": "founded",
+    "title": "Business Standard: Sanjay Garg and Raw Mango",
+    "href": "https://business-standard.com/article/current-affairs/sanjay-garg-the-man-behind-distinctive-boutique-handloom-brand-raw-mango-118081001384_1.html"
    }
   ],
-  "flags": [
-   "founding year and city not confirmed in an opened source"
-  ]
+  "flags": []
  },
  {
   "name": "Rustic Art",
@@ -396,7 +416,7 @@
    }
   ],
   "flags": [
-   "founder sources differ: The Better India names Sunita Jaju; a 2011 YourStory headline calls it Swati Maheshwari's venture"
+   "founder sources differ: The Better India names Sunita Jaju; SheThePeople names Surabhi and Sunita Jaju; YourStory (2011) names Swati Maheshwari and her aunt"
   ]
  },
  {
@@ -490,7 +510,7 @@
   ],
   "makes": "Coffee, including cold brew",
   "story": "Co-founder Ajai Thandi had worked as an investment banker in New York before the coffee venture.",
-  "craft": "",
+  "craft": "Cold brew coffee",
   "sources": [
    {
     "fact": "founded",
@@ -509,6 +529,11 @@
    },
    {
     "fact": "story",
+    "title": "Indian Startup Times: Sleepy Owl deep dive",
+    "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
+   },
+   {
+    "fact": "craft",
     "title": "Indian Startup Times: Sleepy Owl deep dive",
     "href": "https://www.indianstartuptimes.com/startup-deep-dive/sleepy-owl-deep-dive/"
    }
@@ -734,8 +759,8 @@
   "name": "Vahdam",
   "url": "https://www.vahdam.in",
   "category": "Food",
-  "city": "",
-  "state": "",
+  "city": "New Delhi",
+  "state": "Delhi",
   "founded": 2015,
   "founders": [
    "Bala Sarda"
@@ -763,10 +788,14 @@
     "fact": "craft",
     "title": "Global Indian: Bala Sarda and Vahdam",
     "href": "https://www.globalindian.com/story/cover-story/vahdams-got-the-tea-how-bala-sarda-built-his-made-in-india-for-the-world-brand/"
+   },
+   {
+    "fact": "city",
+    "title": "YourStory: Vahdam Teas",
+    "href": "https://yourstory.com/smbstory/vahdam-teas-indian-brand-delhi-entrepreneur-export-chai"
    }
   ],
   "flags": [
-   "city not stated; factory is in the NCR",
    "investor backed"
   ]
  },
@@ -781,7 +810,7 @@
    "Kruthika Kumaran"
   ],
   "makes": "Skin and hair care made with goat milk, oils and butters",
-  "story": "",
+  "story": "Kruthika Kumaran began with goat milk soap made at home, took a natural cosmetology course to refine the recipes, and sources the milk from her family's farm near Coimbatore.",
   "craft": "goat milk from the family farm",
   "sources": [
    {

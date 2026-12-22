@@ -320,7 +320,10 @@
   "city": "Mumbai",
   "state": "Maharashtra",
   "founded": 2013,
-  "founders": [],
+  "founders": [
+   "Jay Rege",
+   "Jothsna Rege"
+  ],
   "makes": "Footwear with recycled tyre soles, made by cobblers",
   "story": "The workshop is in Chembur, where the chief cobbler and his team are paid about three times the usual making charge per pair.",
   "craft": "Recycled tyre rubber, cobbler-made",
@@ -344,12 +347,27 @@
     "fact": "craft",
     "title": "The Better India: cobblers, old tyres and Paaduks",
     "href": "https://www.thebetterindia.com/18410/cobblers-old-tyres-recycled-fashionable-footwear-paaduks/"
+   },
+   {
+    "fact": "founders",
+    "title": "The Better India: cobblers, old tyres and Paaduks",
+    "href": "https://www.thebetterindia.com/18410/cobblers-old-tyres-recycled-fashionable-footwear-paaduks/"
+   },
+   {
+    "fact": "founders",
+    "title": "The Weekend Leader: green cobblers",
+    "href": "https://www.theweekendleader.com/Innovation/2098/green-cobblers.html"
+   },
+   {
+    "fact": "founders",
+    "title": "Entrepreneur India: scrap to strap",
+    "href": "https://india.entrepreneur.com/growth-strategies/scrap-to-strap-this-startup-is-right-choice-for-our/279075"
    }
   ],
   "flags": [
-   "founders differ: The Better India names Jay and Jothsna Rege; YourStory names Aparajit Sangotra as co-founder",
    "pay detail dates from an older article",
-   "current operation not confirmed by 2025-26 coverage or a site visit"
+   "current operation not confirmed by 2025-26 coverage or a site visit",
+   "a YourStory headline also calls Aparajit Sangotra a co-founder"
   ]
  },
  {
@@ -439,8 +457,8 @@
   "name": "Fizzy Goblet",
   "url": "https://www.fizzygoblet.com",
   "category": "Accessories",
-  "city": "",
-  "state": "",
+  "city": "New Delhi",
+  "state": "Delhi",
   "founded": 2013,
   "founders": [
    "Laksheeta Govil"
@@ -468,11 +486,14 @@
     "fact": "craft",
     "title": "The Better India: Fizzy Goblet",
     "href": "https://www.thebetterindia.com/291444/fizzy-goblet-by-laksheeta-govil-makes-modern-juttis-that-empower-artisans/"
+   },
+   {
+    "fact": "city",
+    "title": "Global Indian: Laksheeta Govil and Fizzy Goblet",
+    "href": "https://www.globalindian.com/story/cover-story/indian-entrepreneur-laksheeta-govil-fizzy-goblet-footwear-label/"
    }
   ],
-  "flags": [
-   "base city and state not stated in the source opened"
-  ]
+  "flags": []
  },
  {
   "name": "Zishta",
@@ -604,10 +625,14 @@
     "fact": "craft",
     "title": "Phantom Hands: our story",
     "href": "https://phantomhands.in/about/our-story"
+   },
+   {
+    "fact": "press",
+    "title": "Dezeen: Phantom Hands rereleases Geoffrey Bawa furniture",
+    "href": "https://www.dezeen.com/2025/04/08/phantom-hands-geoffrey-bawa-tropical-modernist-furniture/amp/"
    }
   ],
   "flags": [
-   "brand source only",
    "online checkout not confirmed; may sell by enquiry"
   ]
  },
@@ -644,10 +669,14 @@
     "fact": "craft",
     "title": "MittiCool: about us",
     "href": "https://mitticool.com/about-us"
+   },
+   {
+    "fact": "press",
+    "title": "Business Standard: the story of Mitticool",
+    "href": "https://www.business-standard.com/article/opinion/geetanjali-krishna-the-story-of-mitticool-111073000009_1.html"
    }
   ],
   "flags": [
-   "brand source only",
    "city is the founder's home town as given on the site"
   ]
  },
