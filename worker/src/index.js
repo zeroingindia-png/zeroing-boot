@@ -47,6 +47,11 @@ async function brandPages(url, r, ctx) {
     if (pg.status !== "fulfilled" || !pg.value.text || pg.value.text.length < 200) continue;
     const d = labelDetails(pg.value.text, r.product || {});
     for (const i of d.items) if (need.has(i.key) && i.found) { found.push({ key: i.key, name: i.name, quote: i.quote, from: pg.value.u }); need.delete(i.key); }
+    // a contact page that gives an email or an Indian phone number is a customer-care contact, even without those words
+    if (need.has("care") && /contact/i.test(pg.value.u)) {
+      const m = pg.value.text.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i) || pg.value.text.match(/(?:\+91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/);
+      if (m) { found.push({ key: "care", name: "Customer care contact", quote: m[0], from: pg.value.u }); need.delete("care"); }
+    }
     if (!need.size) break;
   }
   return found;
