@@ -240,6 +240,10 @@
     "That page doesn't exist any more. Check the link, or copy it again from the shop.": "वह पेज अब मौजूद नहीं है। लिंक जाँचें, या दुकान से दोबारा कॉपी करें।",
     "The shop's website didn't respond properly. Try again in a minute, or use a screenshot.": "दुकान की वेबसाइट ने ठीक से जवाब नहीं दिया। एक मिनट बाद फिर कोशिश करें, या स्क्रीनशॉट इस्तेमाल करें।",
     "The shop took too long to answer. Try again, or use a screenshot.": "दुकान ने जवाब देने में बहुत देर की। फिर कोशिश करें, या स्क्रीनशॉट इस्तेमाल करें।",
+    "Shop homegrown": "घरेलू ब्रांडों से ख़रीदें", "Shop": "ख़रीदें",
+    "Honest Indian brands, side by side. You buy straight from each brand's own shop; Zeroing takes no cut.": "ईमानदार भारतीय ब्रांड, एक साथ। आप सीधे हर ब्रांड की अपनी दुकान से ख़रीदते हैं; Zeroing कोई कमीशन नहीं लेता।",
+    "Maker named": "बनाने वाले का नाम", "Honest label": "ईमानदार लेबल", "One fair price": "एक उचित कीमत",
+    "Every brand here is read against the Zeroing standard ›": "यहाँ हर ब्रांड Zeroing मानक पर परखा जाता है ›",
     // more, privacy
     "Every check and answer you get is kept here, on this phone only. Nothing is sent anywhere unless you export it.": "आपकी हर जाँच और जवाब सिर्फ़ इसी फ़ोन पर रहते हैं। जब तक आप एक्सपोर्ट न करें, कुछ भी कहीं नहीं भेजा जाता।",
     "Nothing yet. Check a product or ask Boot something, and it lands here.": "अभी कुछ नहीं। कोई प्रोडक्ट जाँचें या Boot से कुछ पूछें, वह यहाँ आ जाएगा।",

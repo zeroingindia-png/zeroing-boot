@@ -163,7 +163,7 @@ function card(it, best) {
   const price = it.price != null ? `<div class="pr">${it.price_max ? "From " : ""}${rupees(it.price)}${it.mrp && it.mrp > it.price ? ` <s>${rupees(it.mrp)}</s>` : ""}<small>${esc(it.price_note)}</small></div>` : (it.price_note ? `<div class="pr"><small>${esc(it.price_note)}</small></div>` : "");
   return `<div class="item${best ? " best" : ""}"><a class="hit" href="${esc(it.url)}" target="_blank" rel="noopener" aria-label="${esc(it.brand + ": " + it.name)}, opens the brand's shop"></a>
     <div class="row1"><span class="b">${esc(it.brand)}</span><span class="lab">${esc(it.category)}</span></div>
-    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Visit the shop ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
+    <div class="n">${esc(it.name)}</div><div class="w">${esc(it.why)}</div>${price}<span class="go">Buy from ${esc(it.brand)} ↗</span><button type="button" class="ck" data-check="${esc(it.url)}">Check it</button>${it.gid ? `<a class="gd" href="guides/${esc(it.gid)}.html">Guide</a>` : ""}${it.seen ? `<div class="note" style="margin-top:6px">Price on the brand's site, ${esc(day(it.seen))}</div>` : ""}</div>`;
 }
 // Many items, a little at a time; brands interleaved so a shopper sees range, not one shop.
 let SHOWN = 24;
@@ -611,7 +611,7 @@ document.querySelector(".mark").addEventListener("click", (e) => { e.preventDefa
 // Where to open: a link's #tab wins; otherwise the tab this person uses most, once there is a habit; otherwise Check.
 function homeTab() {
   const t = prefs().tabs || {}, total = Object.values(t).reduce((a, b) => a + b, 0), [best] = topOf(t);
-  return total >= 5 && TABS.includes(best) ? best : "product";
+  return total >= 5 && TABS.includes(best) ? best : "find"; // shop first: a new visitor lands on the shelves
 }
 const start = (location.hash || "").slice(1);
 // Shared from another app (Android share sheet) or opened with ?url=: go straight to the product check.
