@@ -15,7 +15,8 @@ jobs:
       - name: Read what each brand says about bulk, custom and overseas orders
         run: |
           (cd worker && node build-skills.mjs)
-          mkdir -p /tmp/data && node scripts/trade-scan.mjs /tmp/data/trade.json
+          mkdir -p /tmp/data; git fetch origin data || true
+          node scripts/trade-scan.mjs /tmp/data/trade.json
       - name: Write it down
         run: |
           git config user.name "Boot price record" && git config user.email "actions@users.noreply.github.com"
