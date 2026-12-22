@@ -2,15 +2,43 @@
 // House rules: hard criticism stays up; abuse is starred out; threats, slurs and other people's personal details are held back.
 // Nothing here identifies a person: no accounts, no raw IP. A daily salted hash only limits how many posts one connection can make.
 
-// The strict scoring system: six things every product is judged on, 1 to 5 each.
-export const CRITERIA = [
-  ["matches_page", "Matches what the page said", 0.25],
-  ["quality", "Quality and how long it lasts", 0.2],
-  ["value", "Worth the money", 0.2],
-  ["label_info", "Label and information complete", 0.15],
-  ["service", "Delivery, returns and replies", 0.1],
-  ["maker", "Open about who made it", 0.1],
-];
+// The strict scoring system: six things per category, 1 to 5 each, weights summing to 1.
+// Each category is judged on what matters to the people who buy it.
+const C = (k, label, w, hint) => [k, label, w, hint];
+export const CRITERIA_BY_CAT = {
+  Skincare: [C("results", "Did what it said", 0.25, "after the time you used it"), C("gentle", "Gentle on skin", 0.2, "no burning, rash or breakouts"),
+    C("matches_page", "Matches the page", 0.15, "ingredients, size, claims"), C("feel", "Texture and feel", 0.1, "absorbs, smell, stickiness"),
+    C("label_info", "Full label", 0.15, "all ingredients, dates, maker"), C("value", "Worth the money", 0.15, "per ml, against what you got")],
+  "Hair and body": [C("results", "Did what it said", 0.25, "after the time you used it"), C("gentle", "Gentle", 0.2, "no itching, dryness or rash"),
+    C("matches_page", "Matches the page", 0.15, ""), C("feel", "Feel and smell", 0.1, ""), C("label_info", "Full label", 0.15, ""), C("value", "Worth the money", 0.15, "")],
+  Clothing: [C("matches_page", "Looks like the photos", 0.2, "colour, print, fabric"), C("fit", "Size is true", 0.2, "against your usual size"),
+    C("fabric", "Fabric quality", 0.2, "feel, weight, breathability"), C("wash", "After washing", 0.2, "colour, shrinking, pilling"),
+    C("making", "Stitching and finish", 0.1, "seams, buttons, hems"), C("value", "Worth the money", 0.1, "")],
+  Accessories: [C("matches_page", "Looks like the photos", 0.2, ""), C("build", "Build quality", 0.25, "materials, joins, hardware"),
+    C("comfort", "Comfort in use", 0.15, ""), C("durability", "Holds up over time", 0.2, ""), C("service", "Delivery, returns, replies", 0.1, ""), C("value", "Worth the money", 0.1, "")],
+  Food: [C("taste", "Taste", 0.25, ""), C("freshness", "Fresh, well within date", 0.2, "date, seal, packaging"), C("ingredients", "Ingredients as stated", 0.2, "no hidden sugar or fillers"),
+    C("matches_page", "Matches the page", 0.1, "weight, claims"), C("value", "Worth the money", 0.15, "per 100 g"), C("service", "Delivery and replies", 0.1, "")],
+  Home: [C("matches_page", "Looks like the photos", 0.2, "size, colour, finish"), C("build", "Build quality", 0.25, ""), C("finish", "Finish and detail", 0.15, ""),
+    C("durability", "Holds up in daily use", 0.2, ""), C("service", "Delivery, packing, replies", 0.1, "arrived safe?"), C("value", "Worth the money", 0.1, "")],
+  Stationery: [C("matches_page", "Matches the page", 0.2, ""), C("paper", "Paper and build", 0.3, "bleed, binding, cover"), C("finish", "Finish", 0.15, ""),
+    C("durability", "Holds up", 0.15, ""), C("service", "Delivery and replies", 0.1, ""), C("value", "Worth the money", 0.1, "")],
+  Other: [C("matches_page", "Matches what the page said", 0.25, ""), C("quality", "Quality and how long it lasts", 0.2, ""), C("value", "Worth the money", 0.2, ""),
+    C("label_info", "Label and information complete", 0.15, ""), C("service", "Delivery, returns and replies", 0.1, ""), C("maker", "Open about who made it", 0.1, "")],
+};
+// Who is reviewing and for how long, like a doctor's note: it lets others find people like them.
+export const CONTEXT_BY_CAT = {
+  Skincare: [["used_for", "Used it for", ["1 week", "1 month", "3 months", "6 months+"]], ["type", "Your skin", ["Oily", "Dry", "Combination", "Sensitive", "Normal"]]],
+  "Hair and body": [["used_for", "Used it for", ["1 week", "1 month", "3 months", "6 months+"]], ["type", "Your hair or skin", ["Oily", "Dry", "Curly", "Sensitive", "Normal"]]],
+  Clothing: [["used_for", "Worn and washed", ["Not yet", "1–5 washes", "6–20 washes", "20+ washes"]], ["type", "The size", ["Runs small", "True to size", "Runs large"]]],
+  Accessories: [["used_for", "Used it for", ["1 week", "1 month", "6 months", "1 year+"]]],
+  Food: [["used_for", "Bought it", ["Once", "2–3 times", "Regularly"]]],
+  Home: [["used_for", "Used it for", ["1 week", "1 month", "6 months", "1 year+"]]],
+  Stationery: [["used_for", "Used it for", ["A few days", "1 month", "Finished it"]]],
+  Other: [["used_for", "Used it for", ["1 week", "1 month", "6 months+"]]],
+};
+export const CATS = Object.keys(CRITERIA_BY_CAT);
+const catOf = (c) => (CATS.includes(c) ? c : "Other");
+export const CRITERIA = CRITERIA_BY_CAT.Other;
 export const KINDS = ["review", "complaint", "tip"];
 export const COMPLAINTS = ["not_delivered", "wrong_item", "damaged", "refund", "misleading_claim", "quality", "overcharged", "other"];
 const ROLES = ["shopper", "brand", "creator"];
@@ -41,20 +69,26 @@ export function moderate(text) {
 
 // One score per product, out of 5, honest about how little is known: shrunk towards 2.5 until enough people have rated it,
 // and pulled down by open complaints. Below 3 ratings it is shown as "not enough reviews yet".
-export function trustScore(rows) {
+export function trustScore(rows, cat = "Other") {
+  const CR = CRITERIA_BY_CAT[catOf(cat)];
   const rated = rows.filter((r) => r.kind === "review" && r.scores);
   const complaints = rows.filter((r) => r.kind === "complaint").length;
-  const per = Object.fromEntries(CRITERIA.map(([k]) => [k, []]));
-  for (const r of rated) { const s = typeof r.scores === "string" ? JSON.parse(r.scores) : r.scores; for (const [k] of CRITERIA) if (s[k] >= 1 && s[k] <= 5) per[k].push(s[k]); }
+  const sc = (r) => (typeof r.scores === "string" ? JSON.parse(r.scores) : r.scores) || {};
+  const cx = (r) => (typeof r.ctx === "string" ? JSON.parse(r.ctx || "{}") : r.ctx) || {};
   const avg = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
-  const criteria = CRITERIA.map(([k, label, w]) => ({ key: k, label, weight: w, avg: avg(per[k]) && Math.round(avg(per[k]) * 10) / 10, n: per[k].length }));
-  const n = rated.length;
+  const one = (r) => { const s = sc(r); const v = CR.map(([k, , w]) => (s[k] >= 1 && s[k] <= 5 ? [s[k], w] : null)).filter(Boolean); const tw = v.reduce((a, [, w]) => a + w, 0); return tw ? v.reduce((a, [x, w]) => a + x * w, 0) / tw : null; };
+  const criteria = CR.map(([k, label, w, hint]) => { const vals = rated.map((r) => sc(r)[k]).filter((x) => x >= 1 && x <= 5); return { key: k, label, weight: w, hint, avg: vals.length ? Math.round(avg(vals) * 10) / 10 : null, n: vals.length }; });
+  const n = rated.length, PRIOR = 5;
   const raw = criteria.reduce((s, c) => s + (c.avg ?? 2.5) * c.weight, 0);
-  const PRIOR = 5;
-  let score = (raw * n + 2.5 * PRIOR) / (n + PRIOR);
-  score -= Math.min(1.5, complaints * 0.25); // every complaint costs a quarter point, up to one and a half
+  let score = (raw * n + 2.5 * PRIOR) / (n + PRIOR) - Math.min(1.5, complaints * 0.25);
   score = Math.max(1, Math.round(score * 10) / 10);
-  return { score: n >= 3 ? score : null, ratings: n, complaints, criteria, note: n >= 3 ? "Weighted, shrunk towards the middle until many people rate it, and lowered by complaints." : "Not enough reviews yet to score fairly." };
+  const again = rated.map((r) => cx(r).again).filter((v) => v === "yes" || v === "no");
+  // "People like you": a group shows only with 3 or more ratings, so no one is singled out and no group is judged on one voice.
+  const groups = (key) => { const m = {}; for (const r of rated) { const g = cx(r)[key]; const v = one(r); if (g && v != null) (m[g] ||= []).push(v); }
+    return Object.entries(m).filter(([, v]) => v.length >= 3).map(([g, v]) => ({ group: g, avg: Math.round(avg(v) * 10) / 10, n: v.length })); };
+  return { score: n >= 3 ? score : null, ratings: n, complaints, criteria, would_again: again.length >= 3 ? Math.round((again.filter((v) => v === "yes").length / again.length) * 100) : null,
+    by_type: groups("type"), over_time: groups("used_for"), category: catOf(cat),
+    note: n >= 3 ? "Weighted for this category, held near the middle until many people rate, and lowered by complaints." : "Not enough reviews yet to score fairly." };
 }
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -65,13 +99,15 @@ async function hashIp(req) {
 }
 const clean = (s, n) => String(s || "").replace(/[<>]/g, "").trim().slice(0, n);
 
-export async function reviewsList(env, item) {
-  if (!env.DB) return { reviews: [], trust: trustScore([]) };
+export async function reviewsList(env, item, cat) {
+  cat = catOf(cat);
+  const form = { criteria: CRITERIA_BY_CAT[cat].map(([k, label, , hint]) => ({ key: k, label, hint })), context: CONTEXT_BY_CAT[cat].map(([k, label, options]) => ({ key: k, label, options })) };
+  if (!env.DB) return { reviews: [], trust: trustScore([], cat), form };
   item = clean(item, 200);
   if (!item) return { error: "Say which product." };
-  const all = await env.DB.prepare("SELECT id, kind, stars, scores, body, name, role, flags, helpful, reply, created FROM reviews WHERE item=? AND status='shown' ORDER BY helpful DESC, id DESC LIMIT 100").bind(item).all();
-  const rows = (all.results || []).map((r) => ({ ...r, scores: r.scores ? JSON.parse(r.scores) : null, flags: r.flags ? JSON.parse(r.flags) : [] }));
-  return { item, trust: trustScore(rows), reviews: rows, rules: "Hard criticism stays. Abuse is starred out. Threats, slurs and personal details are held back." };
+  const all = await env.DB.prepare("SELECT id, kind, stars, scores, ctx, body, name, role, flags, helpful, reply, created FROM reviews WHERE item=? AND status='shown' ORDER BY helpful DESC, id DESC LIMIT 100").bind(item).all();
+  const rows = (all.results || []).map((r) => ({ ...r, scores: r.scores ? JSON.parse(r.scores) : null, flags: r.flags ? JSON.parse(r.flags) : [], ctx: r.ctx ? JSON.parse(r.ctx) : {} }));
+  return { item, form, trust: trustScore(rows, cat), reviews: rows, rules: "Hard criticism stays. Abuse is starred out. Threats, slurs and personal details are held back." };
 }
 
 export async function reviewAdd(env, b, req) {
@@ -83,18 +119,22 @@ export async function reviewAdd(env, b, req) {
   const n = await env.DB.prepare("SELECT COUNT(*) n FROM reviews WHERE ip_hash=? AND created >= ?").bind(ip, today()).first();
   if ((n?.n || 0) >= 5) return { saved: false, error: "That's five posts today from this connection. Please come back tomorrow." };
   const m = moderate(b.body);
+  const cat = catOf(b.cat);
   let scores = null, stars = null;
+  const ctx = {};
+  for (const [k, , opts] of CONTEXT_BY_CAT[cat]) if (opts.includes(b.ctx?.[k])) ctx[k] = b.ctx[k];
+  if (b.ctx?.again === "yes" || b.ctx?.again === "no") ctx.again = b.ctx.again;
   if (kind === "review") {
     scores = {};
-    for (const [k] of CRITERIA) { const v = Number(b.scores?.[k]); if (v >= 1 && v <= 5) scores[k] = Math.round(v); }
-    if (Object.keys(scores).length < 3) return { saved: false, error: "Rate at least three of the six things." };
+    for (const [k] of CRITERIA_BY_CAT[cat]) { const v = Number(b.scores?.[k]); if (v >= 1 && v <= 5) scores[k] = Math.round(v); }
+    if (Object.keys(scores).length < 4) return { saved: false, error: "Rate at least four of the six things. A strict review is a complete one." };
     stars = Math.round(Object.values(scores).reduce((x, y) => x + y, 0) / Object.keys(scores).length);
   }
   const flags = [...m.flags];
   if (kind === "complaint") flags.push("complaint:" + (COMPLAINTS.includes(b.complaint) ? b.complaint : "other"));
   if (role === "brand") flags.push("says_they_are_the_brand_not_verified");
-  await env.DB.prepare("INSERT INTO reviews (item, kind, stars, scores, body, name, role, status, flags, ip_hash, created) VALUES (?,?,?,?,?,?,?,?,?,?,?)")
-    .bind(item, kind, stars, scores && JSON.stringify(scores), m.text, clean(b.name, 40) || null, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).run();
+  await env.DB.prepare("INSERT INTO reviews (item, cat, ctx, kind, stars, scores, body, name, role, status, flags, ip_hash, created) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)")
+    .bind(item, cat, JSON.stringify(ctx), kind, stars, scores && JSON.stringify(scores), m.text, clean(b.name, 40) || null, role, m.status, JSON.stringify(flags), ip, new Date().toISOString()).run();
   return m.status === "shown"
     ? { saved: true, shown: true, flags, note: flags.length ? "Posted. We tidied it: " + flags.join(", ").replace(/_/g, " ") + "." : "Posted. Thank you." }
     : { saved: true, shown: false, note: m.flags.includes("too_short") ? "Too short to help anyone. Say a little more." : "Held back: it reads as a threat or a slur. Say what went wrong with the product instead." };
@@ -123,4 +163,15 @@ export async function monthlyNeeds(env) {
   const total = await env.DB.prepare("SELECT COUNT(*) n FROM intake WHERE month=strftime('%Y-%m','now')").first();
   const rv = await env.DB.prepare("SELECT kind, COUNT(*) n FROM reviews WHERE created >= date('now','start of month') GROUP BY kind").all();
   return { month: new Date().toISOString().slice(0, 7), answers: total?.n || 0, who: await g("who"), wants: await g("wants"), budget: await g("budget"), lang: await g("lang"), city_tier: await g("city_tier"), posts: rv.results };
+}
+
+// Top rated in a category: only products with 3 or more ratings, ranked by the same strict score.
+export async function topRated(env, cat) {
+  cat = catOf(cat);
+  if (!env.DB) return { category: cat, top: [] };
+  const r = await env.DB.prepare("SELECT item, kind, scores, ctx FROM reviews WHERE cat=? AND status='shown' AND item IN (SELECT item FROM reviews WHERE cat=? AND status='shown' AND kind='review' GROUP BY item HAVING COUNT(*)>=3) LIMIT 2000").bind(cat, cat).all();
+  const by = {}; for (const x of r.results || []) (by[x.item] ||= []).push(x);
+  const top = Object.entries(by).map(([item, rows]) => ({ item, ...trustScore(rows, cat) })).filter((t) => t.score != null).sort((a, b) => b.score - a.score || b.ratings - a.ratings).slice(0, 10)
+    .map((t) => ({ item: t.item, score: t.score, ratings: t.ratings, complaints: t.complaints, would_again: t.would_again }));
+  return { category: cat, top, note: "Ranked only among products with 3 or more ratings." };
 }

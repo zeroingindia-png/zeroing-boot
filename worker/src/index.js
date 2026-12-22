@@ -3,7 +3,7 @@
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
 import { lens } from "./lens.js";
-import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds } from "./reviews.js";
+import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds, topRated } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
 import { handleMcp, openapi } from "./mcp.js";
@@ -383,7 +383,9 @@ const worker = {
           return json(r, r.error ? 400 : 200);
         }
         case "/api/reviews":
-          return json(await reviewsList(env, String(q("item") || "")));
+          return json(await reviewsList(env, String(q("item") || ""), String(q("cat") || "")));
+        case "/api/top":
+          return json(await topRated(env, String(q("cat") || "")));
         case "/api/review":
           if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
           { const r = await reviewAdd(env, body, req); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
