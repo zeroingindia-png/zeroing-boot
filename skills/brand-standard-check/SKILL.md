@@ -73,3 +73,18 @@ Official texts:
 - CCPA dark patterns: https://pib.gov.in/PressReleasePage.aspx?PRID=1983994
 - ASCI influencer guidelines: https://www.ascionline.in/social/
 - E-Commerce Rules: https://consumeraffairs.nic.in
+
+## The gold standard for a product page
+
+24 yes-or-no checks, the same for every brand. They rate what the page tells a shopper, not how good the product is. Leave out checks that don't apply (shelf life for a shirt) and count the rest.
+
+1. **Who made it:** maker or marketer with address; country of origin; the town, workshop or people; customer care contact
+2. **What it is:** full ingredients or materials; amounts or measurements; net quantity; how it is made
+3. **Using it:** how to use or care for it; who it suits; allergens, cautions or limits; best before or shelf life
+4. **Honest claims:** proof beside every bold claim; the practice behind any green claim; a licence number; who tested it, by name
+5. **The price:** one clear price; MRP with taxes; no countdowns or pressure; the lowest price of the last 30 days beside a discount (required in India from 1 January 2027)
+6. **After you pay:** delivery time or cost; returns in days; ways to pay; buyer reviews
+
+**Gold:** 90% or more, with maker, origin, full contents and price shown and every bold claim backed. **Silver:** 75%. **Bronze:** 55%.
+
+For each miss, write the exact line to add and leave a blank such as [your address] where only the brand knows the fact. Never invent a licence number, test or claim. If the Boot connector is on, use `check_product` for the count.
