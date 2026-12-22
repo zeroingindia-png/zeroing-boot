@@ -67,7 +67,7 @@ function origin(text, f) {
   }
   const india = find(text, /(country of origin|made in|manufactured in|handmade in|designed and made in|crafted in)\s*[:\-]?\s*india\b/i);
   if (/india/i.test(f.country_of_origin)) india.unshift({ phrase: "countryOfOrigin: India", quote: "The page's product data names India as the country of origin." });
-  const maker = find(text, /(manufactured by|marketed by|made by|crafted by|woven by|stitched by|packed by|our (artisans?|weavers?|karigars?|workshop|studio|unit))\b/i);
+  const maker = find(text, /(manufactured by|marketed by|made by|manufacturer( is| details| name)?\s*:?|name (and|&) address of (the )?manufacturer|crafted by|woven by|stitched by|packed by|our (artisans?|weavers?|karigars?|workshop|studio|unit))\b/i);
   if (india.length && maker.length) return { status: "meets", evidence: [...india, ...maker].slice(0, 3), why: "Says it is made in India and names who makes or markets it.", ask: "" };
   if (india.length || maker.length) return { status: "partly", evidence: [...india, ...maker].slice(0, 3),
     why: india.length ? "Says made in India but not who makes it." : "Names a maker or marketer but not where it is made.",
@@ -122,8 +122,8 @@ function culture(text) {
     ask: "Which place and which makers does this tradition come from, by name?" };
 }
 
-const VAGUE = /eco[- ]friendly|sustainabl[ey]|\bgreen\b|conscious|earth[- ]friendly|planet[- ]friendly|biodegradable|compostable|plastic[- ]free|carbon[- ]neutral|zero[- ]waste|ethical(ly)?/i;
-const SPECIFIC = /\d{1,3}\s?%\s*recycled|recycled (cotton|polyester|paper|plastic|glass|aluminium|pet)|organic cotton|\bgots\b|\bfsc\b|oeko[- ]tex|refill(able)?|repair(s|ed|ing)?\b|reusable|glass (jar|bottle)|aluminium (tin|bottle|can)|paper (box|packaging|tape)|no plastic (in|for) (packaging|shipping)|natural dyes?|azo[- ]free|vegetable[- ]tanned|upcycled|deadstock|is ?17088|en ?13432/i;
+const VAGUE = /eco[- ]friendly|sustainabl[ey]|\b(go|going|think|truly|100%)[- ]green\b|\bgreen (choice|living|product|packaging|planet|brand|beauty|alternative)s?\b|conscious|earth[- ]friendly|planet[- ]friendly|biodegradable|compostable|plastic[- ]free|carbon[- ]neutral|zero[- ]waste|ethical(ly)?/i;
+const SPECIFIC = /\d{1,3}\s?%\s*recycled|recycled (cotton|polyester|paper|plastic|glass|aluminium|pet)|organic cotton|\bgots\b|\bfsc\b|oeko[- ]tex|refill(able)?|(?<!(barrier|skin|hair|damage|cell) )repair(s|ed|ing)?\b|(biodegradable|compostable|plastic[- ]free|plant[- ]based) (pyramid |tea )?(bags?|packaging|pouch(es)?|boxe?s?|tape|mailers?|sachets?)|reusable|glass (jar|bottle)|aluminium (tin|bottle|can)|paper (box|packaging|tape)|no plastic (in|for) (packaging|shipping)|natural dyes?|azo[- ]free|vegetable[- ]tanned|upcycled|deadstock|is ?17088|en ?13432/i;
 
 function sustainability(text) {
   const vague = find(text, VAGUE, 2), specific = find(text, SPECIFIC, 2);
@@ -150,8 +150,24 @@ function nearPrice(text, f) {
 
 function mrpOf(text, f) {
   const num = String.raw`(?:₹|rs\.?|inr)?\s?([\d,]+(?:\.\d{1,2})?)`;
-  return new RegExp(String.raw`\bm\.?\s?r\.?\s?p\.?(?:\s*\([^)]{0,40}\))?\s*[:\-]?\s*` + num, "i").exec(text)
-    || new RegExp(String.raw`(?:was|original price|regular price)\s*:?\s*` + num, "i").exec(f ? nearPrice(text, f) : text);
+  const m = new RegExp(String.raw`\bm\.?\s?r\.?\s?p\.?(?:\s*\([^)]{0,40}\))?\s*[:\-]?\s*` + num, "i").exec(text);
+  if (m) return m;
+  const near = new RegExp(String.raw`(?:was|original price|regular price)\s*:?\s*` + num, "i").exec(f ? nearPrice(text, f) : text) || struckPrice(text, f);
+  if (near) near.index = Math.max(0, text.indexOf(near[0]));   // matched in a slice: point the quote at the full text
+  return near;
+}
+
+// "Rs. 799.00 Rs. 385.00 52% Off": an unlabelled struck price, trusted only when the second number is this
+// product's price and the "% off" matches the two numbers.
+function struckPrice(text, f) {
+  if (!f || !f.price) return null;
+  const cur = String.raw`(?:₹|rs\.?|inr)\s?`, n = String.raw`([\d,]+(?:\.\d{1,2})?)`;
+  const re = new RegExp(cur + n + String.raw`\s*(?:[·|]\s*)?` + cur + n + String.raw`\s*\(?(\d{1,2})\s?%\s*off`, "gi");
+  for (const m of nearPrice(text, f).matchAll(re)) {
+    const a = Number(m[1].replace(/,/g, "")), b = Number(m[2].replace(/,/g, ""));
+    if (b === f.price && a > b && Math.abs(Math.round((1 - b / a) * 100) - Number(m[3])) <= 1) return m;
+  }
+  return null;
 }
 
 function price(text, f) {
@@ -205,11 +221,13 @@ export function productCheck(url, p) {
   else if (meets >= 4) verdict = { key: "strong", label: "Strong fit, worth a closer look", line: "The page backs up most of the standard. Ask the questions below before you trust it fully." };
   else verdict = { key: "unclear", label: "Can't tell yet", line: "The page leaves too much unsaid. The questions below are what a shopper should ask." };
   const thin = text.length < 600;
+  const gi = giNames(body);
+  const label = { ...labelDetails(text, f), gi };
   return {
     url, product: f, verdict, score: { points: score, out_of: GUIDES.length * 2 },
-    label: labelDetails(text, f), pricing: priceDetails(body, f),
+    label, pricing: priceDetails(body, f),
     guidelines,
-    questions: guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })),
+    questions: [...guidelines.filter((g) => g.ask).map((g) => ({ guideline: g.name, ask: g.ask })), ...craftQuestions(body, gi)],
     limits: [
       "This reads only what the page says about itself. It cannot see the factory, the maker or the documents.",
       "The Community guideline (one door opened for another brand) cannot be read from a product page.",
@@ -222,12 +240,62 @@ export function productCheck(url, p) {
   };
 }
 
+// Registered Geographical Indications for Indian crafts and produce (a well-known subset). A name on a page is
+// a reason to ask, not proof either way: only registered authorised users may use a GI name on their goods.
+const GI_REGISTRY = "https://search.ipindia.gov.in/GIRPublicSearch/";
+const GI = [
+  ["Banaras Brocades and Sarees", /\bbanaras(i|ee)?\b|\bbenaras(i|ee)?\b/i],
+  ["Kanchipuram Silk", /\bkanchipuram\b|\bkanj(ee|i)varam\b/i],
+  ["Pochampally Ikat", /\bpochampall(y|i)\b/i],
+  ["Chanderi Fabric", /\bchanderi\b/i],
+  ["Maheshwar Sarees and Fabrics", /\bmaheshwar(i)?\b/i],
+  ["Paithani Sarees", /\bpaithani\b/i],
+  ["Kota Doria", /\bkota doria\b/i],
+  ["Sambalpuri Bandha Saree", /\bsambalpuri\b/i],
+  ["Muga Silk of Assam", /\bmuga silk\b/i],
+  ["Mysore Silk", /\bmysore silk\b/i],
+  ["Kashmir Pashmina", /\bpashmina\b/i],
+  ["Kullu Shawl", /\bkullu shawl\b/i],
+  ["Lucknow Chikan Craft", /\bchikan(kari)?\b/i],
+  ["Phulkari", /\bphulkari\b/i],
+  ["Bagh Prints", /\bbagh print/i],
+  ["Sanganeri Hand Block Printing", /\bsanganeri\b/i],
+  ["Bagru Hand Block Print", /\bbagru print/i],
+  ["Blue Pottery of Jaipur", /\bblue pottery\b/i],
+  ["Channapatna Toys and Dolls", /\bchannapatna\b/i],
+  ["Bidriware", /\bbidri(ware)?\b/i],
+  ["Kolhapuri Chappal", /\bkolhapuri\b/i],
+  ["Madhubani Paintings", /\bmadhubani\b/i],
+  ["Orissa Pattachitra", /\bpattachitra\b/i],
+  ["Darjeeling Tea", /\bdarjeeling tea\b/i],
+  ["Coorg Arabica Coffee", /\bcoorg arabica\b/i],
+  ["Araku Valley Arabica Coffee", /\baraku valley arabica\b/i],
+  ["Malabar Pepper", /\bmalabar pepper\b/i],
+];
+const HANDLOOM_MARK = /handloom mark|india handloom brand/i;
+
+export function giNames(text) {
+  const out = [];
+  for (const [name, re] of GI) {
+    const m = re.exec(text);
+    if (m) out.push({ name, phrase: m[0], quote: snippet(text, m.index, m[0].length), check_at: GI_REGISTRY });
+    if (out.length >= 3) break;
+  }
+  return out;
+}
+
+function craftQuestions(text, gi) {
+  const qs = gi.map((g) => ({ guideline: "Origin", ask: `The page uses "${g.phrase}", a registered Geographical Indication (${g.name}). Is the maker a registered authorised user, and what is the number?` }));
+  if (/\bhandloom\b/i.test(text) && !HANDLOOM_MARK.test(text)) qs.push({ guideline: "Craft", ask: "It says handloom. Does it carry the Handloom Mark or the India Handloom Brand, and can you share the registration?" });
+  return qs;
+}
+
 // ---------- label and price details: what Indian rules ask a listing to show ----------
 const LABEL = [
-  ["maker", "Maker or marketer, with address", /(manufactured|marketed|packed|imported) by\s*[:\-]?\s*[A-Z][^.\n]{6,120}/i],
+  ["maker", "Maker or marketer, with address", /((manufactured|marketed|packed|imported) by|manufacturer is|address of (the )?manufacturer)\s*[:\-]?\s*[A-Z][^\n]{6,120}/i],
   ["origin", "Country of origin", /country of origin\s*[:\-]?\s*[a-z ]{3,30}|made in india/i],
   ["quantity", "Net quantity", /\bnet\s*(qty|quantity|wt|weight|content|vol(ume)?)\.?\s*[:\-]?\s*\d+(\.\d+)?\s*(g|gm|kg|ml|l|pcs|pieces?|units?|sets?|pairs?|items?|nos?\.?|[A-Za-z]{3,20})\b/i],
-  ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|inclusive of all taxes/i],
+  ["mrp", "MRP (inclusive of all taxes)", /\bm\.?r\.?p\.?\b[^.\n]{0,40}(₹|rs\.?|inr)?\s?[\d,]+|\bm\.?r\.?p\.?\s*\(\s*incl[^)]{0,40}\)|incl(usive|\.)? of all taxes/i],
   ["best_before", "Best before or expiry", /best before|use before|expiry|expires|shelf life|\bexp\.?\s*date|\bmfg\.?\s*date|date of manufacture/i],
   ["care", "Customer care contact", /customer care|consumer care|grievance officer|support@|care@|helpline|\+91[\s-]?\d{5}[\s-]?\d{5}/i],
   ["ingredients", "Full ingredient or material list", /\b(full |all |key )?ingredients\b\s*[:\-]\s*[A-Za-z]{3,}|\binci\b|\b(composition|materials?|fabric)\s*[:\-]\s*[A-Za-z][^.\n]{2,60}|\d{1,3}\s?%\s*(cotton|linen|silk|wool|polyester)/i],

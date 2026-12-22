@@ -18,3 +18,11 @@ Every bot and person working on Boot reads this first and adds to it after each 
 - The Zeroing standard (eight guidelines, how we find brands, how we market them): zeroingnow.com/standards
 - Brands worth knowing (non-partners, sourced): zeroingnow.com/brands-we-admire
 - Voice: start from a real Indian moment, one idea, sourced numbers, nothing against any brand.
+
+## Weekly check, 22 Dec 2026 (five real brand pages: tea, kurta, wallet, glassware, skincare gel)
+- **"Green" is often a product, not a claim.** A tea shop's cart drawer said "Green Teas" and the page failed sustainability. "Green" now counts only in eco phrases ("go green", "green packaging").
+- **A named practice is not a vague word.** "Plant-based biodegradable pyramid bags" names the material, so it reads as a specific practice to verify, not a fail. Skincare "barrier repair" is not a repair service.
+- **Makers are named in more than one way.** "Manufacturer is …" and "Name & Address of Manufacturer: …" now count on the label and for origin.
+- **"MRP (incl. of all taxes)" counts as an MRP line**, and an unlabelled struck price ("Rs. 799 Rs. 385 52% Off") is read only when the % off matches the two numbers.
+- **Handloom and GI helper:** a GI name (Kanchipuram, Banarasi, Chanderi …) or "handloom" without the Handloom Mark gives a question and an official place to look, never a verdict.
+- Still open: menus that are not in a nav tag (e.g. a shop's mega-menu in a div) can still feed words like "terracotta" into culture; related-product rows can feed "glass bottle" into sustainability. Neither causes a fail today.
