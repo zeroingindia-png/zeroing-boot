@@ -19,9 +19,10 @@ jobs:
           mkdir -p /tmp/data && git fetch origin data 2>/dev/null && git show origin/data:prices.json > /tmp/data/in.json || rm -f /tmp/data/in.json
           if [ "${{ inputs.fresh }}" = "true" ]; then rm -f /tmp/data/in.json; fi
           node scripts/price-watch.mjs /tmp/data/in.json /tmp/data/prices.json
+          node scripts/build-tags.mjs /tmp/data/prices.json /tmp/data/tag
       - name: Write it down
         run: |
           git config user.name "Boot price record" && git config user.email "actions@users.noreply.github.com"
           if git ls-remote --exit-code origin data >/dev/null; then git checkout -f -B data origin/data; else git checkout --orphan data && git rm -rfq .; fi
-          cp /tmp/data/prices.json prices.json
-          git add prices.json && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && git push origin data
+          cp /tmp/data/prices.json prices.json && rm -rf tag && cp -r /tmp/data/tag tag
+          git add prices.json tag && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && git push origin data
