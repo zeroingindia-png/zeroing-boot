@@ -2,6 +2,7 @@
 // Runs on Cloudflare Workers (free tier). Reads public pages as text only, checks them, and stores
 // a run in the database ONLY when the founder ticks "share to improve Boot".
 
+import { lens } from "./lens.js";
 import { reviewsList, reviewAdd, reviewHelpful, intakeAdd, monthlyNeeds } from "./reviews.js";
 import { productCheck, keepQuoted } from "./product.js";
 import { listSkills, runSkill } from "./router.js";
@@ -347,7 +348,7 @@ ${text}`;
 }
 
 // Counts which tool ran and its overall result per day. No URL, text, IP or identifier is stored.
-const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask", "review", "intake"]);
+const TOOLS = new Set(["check", "read", "keywords", "compare", "product", "ask", "review", "intake", "lens"]);
 async function count(env, tool, result) {
   if (!env.DB || !TOOLS.has(tool)) return;
   await env.DB.prepare("INSERT INTO usage (day, tool, result, n) VALUES (date('now'), ?, ?, 1) ON CONFLICT(day, tool, result) DO UPDATE SET n = n + 1")
@@ -375,6 +376,12 @@ const worker = {
         case "/":
         case "/api":
           return json({ name: "Boot by Zeroing", version: "0.1", endpoints: ["/api/ask", "/api/skills", "/api/product", "/api/check", "/api/read", "/api/keywords", "/api/compare", "/api/share", "/api/forget", "/api/insights"] });
+        case "/api/lens": {
+          if (req.method !== "POST") return json({ error: "Send a photo with POST." }, 405);
+          const r = await lens(env, body);
+          tally(r.error ? "error" : r.seen.confidence);
+          return json(r, r.error ? 400 : 200);
+        }
         case "/api/reviews":
           return json(await reviewsList(env, String(q("item") || "")));
         case "/api/review":
