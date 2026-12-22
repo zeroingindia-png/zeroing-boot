@@ -11,3 +11,6 @@ a(r.label && r.label.items.find((i) => i.key === "quantity").found, "label read 
 a(/not stored/.test(r.note), "privacy note");
 a((await lens(env, { image: "A".repeat(1_700_000) })).error, "size limit");
 console.log("lens: ok");
+const o = parseLens({ item: "gel jar", category: "Skincare", colours: ["orange"], confidence: "high" });
+if (o.item !== "gel jar" || o.category !== "Skincare") throw new Error("already-parsed JSON");
+console.log("lens object output: ok");

@@ -9,10 +9,9 @@ const PROMPT = `You are reading one photo for an Indian shopping helper. Reply w
 Never guess a brand or a number you cannot read.`;
 
 export function parseLens(raw) {
-  const s = String(raw || "");
-  const m = s.match(/\{[\s\S]*\}/);
   let o = {};
-  try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; }
+  if (raw && typeof raw === "object") o = raw; // some models return the JSON already parsed
+  else { const m = String(raw || "").match(/\{[\s\S]*\}/); try { o = m ? JSON.parse(m[0]) : {}; } catch { o = {}; } }
   const str = (v, n) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, n);
   const cats = ["Skincare", "Hair and body", "Clothing", "Accessories", "Food", "Home", "Stationery", "Other"];
   return {
@@ -36,9 +35,9 @@ export async function lens(env, body) {
     // Meta's model asks for a one-time licence agreement on each account.
     if (/agree/i.test(String(e?.message || e))) { await env.AI.run(LENS_MODEL, { prompt: "agree" }).catch(() => {}); out = await run(); } else throw e;
   }
-  const rawText = typeof out === "string" ? out : out?.response ?? out?.result?.response ?? JSON.stringify(out ?? "");
+  const rawText = typeof out === "string" ? out : out?.response ?? out?.result?.response ?? out;
   const seen = parseLens(rawText);
   const words = [seen.item, seen.material, seen.craft, ...seen.colours].filter(Boolean).join(" ");
   const label = seen.label_text ? labelDetails(seen.label_text, { name: seen.item }) : null;
-  return { seen, search: words, label, ...(seen.item ? {} : { unread: String(rawText).slice(0, 300) }), note: "Read from your photo once and not stored. Check anything important on the pack itself." };
+  return { seen, search: words, label, ...(seen.item ? {} : { unread: (typeof rawText === "string" ? rawText : JSON.stringify(rawText)).slice(0, 300) }), note: "Read from your photo once and not stored. Check anything important on the pack itself." };
 }
