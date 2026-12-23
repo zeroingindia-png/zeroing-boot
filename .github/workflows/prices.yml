@@ -2,27 +2,31 @@ name: Daily price record
 on:
   schedule: [{ cron: "17 21 * * *" }]   # 2:47 am in India, when shops are quiet
   workflow_dispatch:
-    inputs: { fresh: { description: "Start the record again", type: boolean, default: false } }
+    inputs:
+      fresh: { description: "Start the record again", type: boolean, default: false }
+      shops: { description: "Read every brand's policy pages today", type: boolean, default: false }
 permissions: { contents: write }
 concurrency: prices
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: "22" }
       - name: Read each listed page once
+        env: { SHOPS: "${{ inputs.shops == true && 'all' || '' }}" }
         run: |
           (cd worker && node build-skills.mjs)
           mkdir -p /tmp/data && git fetch origin data 2>/dev/null && git show origin/data:prices.json > /tmp/data/in.json || rm -f /tmp/data/in.json
           if [ "${{ inputs.fresh }}" = "true" ]; then rm -f /tmp/data/in.json; fi
+          git show origin/data:shops.json > /tmp/data/shops.json 2>/dev/null || rm -f /tmp/data/shops.json
           node scripts/price-watch.mjs /tmp/data/in.json /tmp/data/prices.json
           node scripts/build-tags.mjs /tmp/data/prices.json /tmp/data/tag
       - name: Write it down
         run: |
           git config user.name "Boot price record" && git config user.email "actions@users.noreply.github.com"
           if git ls-remote --exit-code origin data >/dev/null; then git checkout -f -B data origin/data; else git checkout --orphan data && git rm -rfq .; fi
-          cp /tmp/data/prices.json prices.json && rm -rf tag && cp -r /tmp/data/tag tag
-          git add prices.json tag && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && for n in 1 2 3 4; do git push origin data && exit 0; sleep 5; git pull -q --rebase origin data; done; exit 1
+          cp /tmp/data/prices.json prices.json && cp /tmp/data/shops.json shops.json && rm -rf tag && cp -r /tmp/data/tag tag
+          git add prices.json shops.json tag && (git diff --cached --quiet || git commit -qm "Prices read $(TZ=Asia/Kolkata date +%F)") && for n in 1 2 3 4; do git push origin data && exit 0; sleep 5; git pull -q --rebase origin data; done; exit 1
