@@ -36,3 +36,10 @@ Every bot and person working on Boot reads this first and adds to it after each 
 - **When a check fails, read it before believing it.** Two red marks today were the bots' own mistakes: one counted hidden headings, the other could not work under our new rule.
 - **Read the back of the pack, not only the page.** Boxes on file held the maker's address and licence that the page left out. One also said "no animal-derived ingredients" above a list with pearl powder in it.
 - **Words:** India is home, South East Asia is the first region we sell to. `docs/COPY.md` has the rules and eight readers; `tests/test_copy.mjs` checks what a machine can.
+
+## 23 December 2026, later: real names, not made-up people
+- Never show numbers about made-up people. If a page needs people, use real ones, with a name, a place and a source.
+- Luxury here means time: how long it takes, who makes it, what can't be rushed. No hype words. Big pictures, few words.
+- One data file (app/twelve.json), three uses: the page, the app and the carousel. Check the facts once, in one place.
+- Before naming a person, look for news of them. One master weaver we read about had died twelve days earlier.
+- Prices in plain numbers. Readers in South East Asia don't use lakh.
