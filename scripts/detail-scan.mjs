@@ -10,7 +10,9 @@ const NOT = /\b(ship|deliver|dispatch|return|exchange|refund|replace|warranty|gu
 const CRAFT = "ajrakh|jamdani|jacquard|bandhani|bandhej|shibori|ikat|patola|kalamkari|dabu|block[- ]?print|bagru|sanganer|bagh|batik|banarasi|brocade|kadhua|maheshwari|chanderi|kota doria|kanjivaram|kancheepuram|chikankari|zardozi|aari|kantha|sujani|applique|phulkari|sozni|pashmina|tilla|toda|suf|rabari|mirror ?work|eri silk|muga|tussar|matka|khadi|kala cotton|handspun|hand ?woven|handloom|natural(?:ly)? dyed|indigo|dhokra|bidri|kansa|bell ?metal|thathera|hand ?beaten|hammered|longpi|terracotta|blue pottery|stoneware|wheel ?thrown|channapatna|lacquer|pattachitra|madhubani|warli|gond|pichwai|rogan|papier|walnut wood|teak|sheesham|rosewood|cane|rattan|bamboo|moonj|sabai|sitalpati|jute|coir|banana fib|water hyacinth|attar|hydro-?distil|single origin|bean[- ]to[- ]bar|cold[- ]pressed|stone[- ]ground|wood[- ]pressed|a2|bilona";
 const RE = new RegExp(`\\b(?:${CRAFT})\\w*`, "gi"), CLOTH = /\b(cotton|linen|silk|wool|cashmere|hemp|leather|vegan leather|brass|copper|bronze|steel|iron|marble|soapstone|clay|ceramic|porcelain|glass|wood|bamboo|jute|cork|paper|silver|gold[- ]plated|recycled|upcycled|organic)\b/gi;
 const lanes = new Map(); for (const u of new Set(items)) { const h = new URL(u).hostname; if (!lanes.has(h)) lanes.set(h, []); lanes.get(h).push(u); }
-const out = { read: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), pages: 0, failed: 0, items: {} };
+const had = existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : null; // pages already read are not opened twice
+if (had) for (const [h, l] of lanes) { const left = l.filter((u) => !had.items[u]); if (left.length) lanes.set(h, left); else lanes.delete(h); }
+const out = { read: new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10), pages: 0, failed: 0, items: had?.items || {} };
 await Promise.all([...lanes].map(async ([, list]) => {
   let misses = 0;
   for (const u of list) {
