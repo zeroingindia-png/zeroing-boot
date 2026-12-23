@@ -1,0 +1,344 @@
+{
+"brands": [
+{
+"name": "Bangalore Watch Company",
+"id": "bangalore-watch-company",
+"url": "https://www.bangalorewatchco.in/"
+},
+{
+"name": "Jaipur Watch Company",
+"id": "jaipur-watch-company",
+"url": "https://www.jaipur.watch/"
+},
+{
+"name": "Quirksmith",
+"id": "quirksmith",
+"url": "https://www.quirksmith.com/"
+},
+{
+"name": "Eina Ahluwalia",
+"id": "eina-ahluwalia",
+"url": "https://www.einaahluwalia.com/"
+},
+{
+"name": "Zariin",
+"id": "zariin",
+"url": "https://www.zariin.com/"
+},
+{
+"name": "Shop Lune",
+"id": "shop-lune",
+"url": "https://www.shoplune.com/"
+},
+{
+"name": "Aadyaa",
+"id": "aadyaa",
+"url": "https://www.aadyaa.com/"
+},
+{
+"name": "Lai",
+"id": "lai",
+"url": "https://www.laidesigns.com/"
+},
+{
+"name": "Dhora",
+"id": "dhora",
+"url": "https://www.dhora.in/"
+},
+{
+"name": "Jaipur Rugs",
+"id": "jaipur-rugs",
+"url": "https://www.jaipurrugs.com/in"
+},
+{
+"name": "Amouve",
+"id": "amouve",
+"url": "https://amouve.com/"
+},
+{
+"name": "Quilt Culture",
+"id": "quilt-culture",
+"url": "https://www.quiltculture.in/"
+},
+{
+"name": "Oorjaa",
+"id": "oorjaa",
+"url": "https://www.oorjaa.in/"
+},
+{
+"name": "Mianzi",
+"id": "mianzi",
+"url": "https://mianzi.in/"
+},
+{
+"name": "Curators of Clay",
+"id": "curators-of-clay",
+"url": "https://www.curatorsofclay.com/"
+},
+{
+"name": "Andretta Pottery",
+"id": "andretta-pottery",
+"url": "https://www.andrettapottery.com/"
+},
+{
+"name": "Ranga Pens",
+"id": "ranga-pens",
+"url": "https://rangapens.com/"
+},
+{
+"name": "Daak",
+"id": "daak",
+"url": "https://www.daak.co.in/"
+},
+{
+"name": "Tulika Books",
+"id": "tulika-books",
+"url": "https://www.tulikabooks.com/"
+},
+{
+"name": "Blaft",
+"id": "blaft",
+"url": "https://www.blaft.com/"
+},
+{
+"name": "Radel",
+"id": "radel",
+"url": "https://www.radel.in/"
+},
+{
+"name": "Haribhau Vishwanath",
+"id": "haribhau-vishwanath",
+"url": "https://www.haribhauvishwanath.com/"
+},
+{
+"name": "Pakrashi and Co",
+"id": "pakrashi-and-co",
+"url": "https://www.pakrashi-harmonium.com/"
+},
+{
+"name": "Juru Yoga",
+"id": "juru-yoga",
+"url": "https://juruyoga.com/"
+},
+{
+"name": "GR8 Sports",
+"id": "gr8-sports",
+"url": "https://www.gr8sportsindia.com/"
+},
+{
+"name": "SG",
+"id": "sg",
+"url": "https://shop.teamsg.in/"
+},
+{
+"name": "Dogsee Chew",
+"id": "dogsee-chew",
+"url": "https://www.dogseechew.in/"
+},
+{
+"name": "Heads Up For Tails",
+"id": "heads-up-for-tails",
+"url": "https://headsupfortails.com/"
+},
+{
+"name": "Ugaoo",
+"id": "ugaoo",
+"url": "https://www.ugaoo.com/"
+},
+{
+"name": "TrustBasket",
+"id": "trustbasket",
+"url": "https://www.trustbasket.com/"
+},
+{
+"name": "AllThatGrows",
+"id": "allthatgrows",
+"url": "https://www.allthatgrows.in/"
+},
+{
+"name": "Saathi",
+"id": "saathi",
+"url": "https://saathipads.com/"
+},
+{
+"name": "Boondh",
+"id": "boondh",
+"url": "https://www.boondh.co/"
+},
+{
+"name": "Koparo",
+"id": "koparo",
+"url": "https://koparoclean.com/"
+},
+{
+"name": "Beco",
+"id": "beco",
+"url": "https://www.letsbeco.com/"
+},
+{
+"name": "SuperBottoms",
+"id": "superbottoms",
+"url": "https://www.superbottoms.com/"
+},
+{
+"name": "Greendigo",
+"id": "greendigo",
+"url": "https://greendigo.com/"
+},
+{
+"name": "Nino Bambino",
+"id": "nino-bambino",
+"url": "https://ninobambino.in/"
+},
+{
+"name": "Masilo",
+"id": "masilo",
+"url": "https://www.masilo.in/"
+},
+{
+"name": "Tailor and Circus",
+"id": "tailor-and-circus",
+"url": "https://tailorandcircus.com/"
+},
+{
+"name": "Heelium",
+"id": "heelium",
+"url": "https://heelium.in/"
+},
+{
+"name": "Trip Machine",
+"id": "trip-machine",
+"url": "https://www.tripmachineco.com/"
+},
+{
+"name": "Gokyo",
+"id": "gokyo",
+"url": "https://thegokyo.com/"
+},
+{
+"name": "Chappers",
+"id": "chappers",
+"url": "https://chappers.in/"
+},
+{
+"name": "Dorje Teas",
+"id": "dorje-teas",
+"url": "https://dorjeteas.com/"
+},
+{
+"name": "Original Indian Table",
+"id": "original-indian-table",
+"url": "https://www.originalindiantable.com/"
+},
+{
+"name": "Kanz and Muhul",
+"id": "kanz-and-muhul",
+"url": "https://www.kanzmuhul.com/"
+},
+{
+"name": "OOO Farms",
+"id": "ooo-farms",
+"url": "https://www.ooofarms.com/"
+},
+{
+"name": "Isak",
+"id": "isak",
+"url": "https://isakfragrances.com/"
+},
+{
+"name": "Naso Profumi",
+"id": "naso-profumi",
+"url": "https://nasoprofumi.com/"
+},
+{
+"name": "Bombay Perfumery",
+"id": "bombay-perfumery",
+"url": "https://bombayperfumery.com/"
+},
+{
+"name": "Gulab Singh Johrimal",
+"id": "gulab-singh-johrimal",
+"url": "https://gulabsinghjohrimal.com/"
+},
+{
+"name": "Luma World",
+"id": "luma-world",
+"url": "https://lumaworld.in/"
+},
+{
+"name": "Chalk and Chuckles",
+"id": "chalk-and-chuckles",
+"url": "https://www.chalkandchuckles.com/"
+},
+{
+"name": "Varnam",
+"id": "varnam",
+"url": "https://www.varnamcraftcollective.com/"
+},
+{
+"name": "Maya Organic",
+"id": "maya-organic",
+"url": "https://www.mayaorganic.com/"
+},
+{
+"name": "Green Heirloom",
+"id": "green-heirloom",
+"url": "https://greenheirloom.com/"
+},
+{
+"name": "The Indus Valley",
+"id": "the-indus-valley",
+"url": "https://www.theindusvalley.in/"
+},
+{
+"name": "Korra",
+"id": "korra",
+"url": "https://korra.in/"
+},
+{
+"name": "Metaphor Racha",
+"id": "metaphor-racha",
+"url": "https://metaphorracha.com/"
+},
+{
+"name": "Eco Femme",
+"id": "eco-femme",
+"url": "https://ecofemme.org/"
+},
+{
+"name": "Tara Books",
+"id": "tara-books",
+"url": "https://tarabooks.com/"
+},
+{
+"name": "Sahaja Seeds",
+"id": "sahaja-seeds",
+"url": "https://www.sahajaseeds.in/"
+},
+{
+"name": "Anavila",
+"id": "anavila",
+"url": "https://www.anavila.com/"
+},
+{
+"name": "The Good Gift",
+"id": "the-good-gift",
+"url": "https://thegoodgift.in/"
+},
+{
+"name": "Avani",
+"id": "avani",
+"url": "https://www.avani-earthcraft.com/"
+},
+{
+"name": "Sasha",
+"id": "sasha",
+"url": "https://www.sashaworld.com/"
+},
+{
+"name": "Tamul Plates",
+"id": "tamul-plates",
+"url": "https://tamulplates.com/"
+}
+]
+}
