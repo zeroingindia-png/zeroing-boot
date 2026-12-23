@@ -1,0 +1,18 @@
+name: Who made it, a one-time reading
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+concurrency: names
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: (cd worker && node build-skills.mjs) && mkdir -p /tmp/data && node scripts/name-scan.mjs /tmp/data/names.json
+      - name: Write it down
+        run: |
+          git config user.name "Boot price record" && git config user.email "actions@users.noreply.github.com"
+          git fetch origin data && git checkout -f -B data origin/data && cp /tmp/data/names.json names.json && git add names.json && git commit -qm "Names on product pages, read $(TZ=Asia/Kolkata date +%F)"
+          for n in 1 2 3 4; do git push origin data && exit 0; sleep 5; git pull -q --rebase origin data; done; exit 1
