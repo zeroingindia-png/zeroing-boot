@@ -26,3 +26,13 @@ Every bot and person working on Boot reads this first and adds to it after each 
 - **"MRP (incl. of all taxes)" counts as an MRP line**, and an unlabelled struck price ("Rs. 799 Rs. 385 52% Off") is read only when the % off matches the two numbers.
 - **Handloom and GI helper:** a GI name (Kanchipuram, Banarasi, Chanderi …) or "handloom" without the Handloom Mark gives a question and an official place to look, never a verdict.
 - Still open: menus that are not in a nav tag (e.g. a shop's mega-menu in a div) can still feed words like "terracotta" into culture; related-product rows can feed "glass bottle" into sustainability. Neither causes a fail today.
+
+## 23 December 2026: security, counts and words
+- **Only answer to names we wrote.** "/api/creators/constructor" reached JavaScript's own functions and handed back the engine's settings. Every table of actions is now read with `pick()`, and `tests/test_security.mjs` tries the trick on every door. The same hole was in a screen's address bar. Look for `table[name]` anywhere a stranger chooses the name.
+- **A page needs its own rule.** The sign-in token sits in the browser, so one sneaked-in script could take it. Each page now says what may run on it, written by `scripts/stamp.mjs`. An inline handler such as `onerror=` stops working under that rule: use `data-ph` and `safe.js`.
+- **One vote from one place.** "Helpful" could be pressed ten thousand times. Anything that counts needs a ceiling.
+- **A page can talk to the model.** What the model says is shown only when its own quote carries it, and praise is dropped.
+- **Two numbers for one thing means one is wrong.** Explore said 45 because it counted only brands with products. Counts are made once, at build, and the site bot compares them.
+- **When a check fails, read it before believing it.** Two red marks today were the bots' own mistakes: one counted hidden headings, the other could not work under our new rule.
+- **Read the back of the pack, not only the page.** Boxes on file held the maker's address and licence that the page left out. One also said "no animal-derived ingredients" above a list with pearl powder in it.
+- **Words:** India is home, South East Asia is the first region we sell to. `docs/COPY.md` has the rules and eight readers; `tests/test_copy.mjs` checks what a machine can.
