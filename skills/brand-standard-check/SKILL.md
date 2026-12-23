@@ -76,7 +76,7 @@ Official texts:
 
 ## The gold standard for a product page
 
-24 yes-or-no checks, the same for every brand. They rate what the page tells a shopper, not how good the product is. Leave out checks that don't apply (shelf life for a shirt) and count the rest.
+36 yes-or-no checks, the same for every brand: 24 essentials that decide the medal, and 12 that go further. They rate what the page tells a shopper, not how good the product is. Leave out checks that don't apply (shelf life for a shirt) and count the rest.
 
 1. **Who made it:** maker or marketer with address; country of origin; the town, workshop or people; customer care contact
 2. **What it is:** full ingredients or materials; amounts or measurements; net quantity; how it is made
@@ -84,7 +84,8 @@ Official texts:
 4. **Honest claims:** proof beside every bold claim; the practice behind any green claim; a licence number; who tested it, by name
 5. **The price:** one clear price; MRP with taxes; no countdowns or pressure; the lowest price of the last 30 days beside a discount (required in India from 1 January 2027)
 6. **After you pay:** delivery time or cost; returns in days; ways to pay; buyer reviews
+7. **Goes further (12):** a maker credited by name; where a complaint goes; where the main material comes from; how to store or repair it; what the packaging is; vegetarian or vegan; price per 100 g, ml or piece; how to cancel; when a refund arrives; who pays for a return; where it is delivered; common questions
 
-**Gold:** 90% or more, with maker, origin, full contents and price shown and every bold claim backed. **Silver:** 75%. **Bronze:** 55%.
+**Gold:** 90% of the essentials, with maker, origin, full contents and price shown, every bold claim backed, and half of the 12 further checks. **Silver:** 75% of the essentials. **Bronze:** 55%.
 
 For each miss, write the exact line to add and leave a blank such as [your address] where only the brand knows the fact. Never invent a licence number, test or claim. If the Boot connector is on, use `check_product` for the count.
