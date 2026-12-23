@@ -2,7 +2,7 @@ name: Careful reading (new makers, time, crafts)
 on:
   workflow_dispatch:
     inputs:
-      what: { description: "makers, details, crafts or all", type: string, default: "all" }
+      what: { description: "makers, address, details, crafts or all", type: string, default: "all" }
       tag: { description: "A name for this round of new makers", type: string, default: "1" }
 permissions: { contents: write }
 concurrency: research
@@ -19,6 +19,7 @@ jobs:
         run: |
           (cd worker && node build-skills.mjs); mkdir -p /tmp/data; TAG=$(printf %s "$TAG" | tr -cd a-z0-9); git fetch -q origin data; git show origin/data:details.json > /tmp/data/details.json 2>/dev/null || rm -f /tmp/data/details.json
           case "$WHAT" in makers|all) node scripts/about-scan.mjs scripts/candidates.json "/tmp/data/about-$TAG.json"; node scripts/find-products.mjs "/tmp/data/found-$TAG.json" scripts/candidates.json;; esac
+          case "$WHAT" in address) node scripts/address-scan.mjs scripts/candidates.json "/tmp/data/address-$TAG.json";; esac
           case "$WHAT" in crafts|all) node scripts/craft-facts.mjs /tmp/data/crafts.json;; esac
           case "$WHAT" in details|all) node scripts/detail-scan.mjs /tmp/data/details.json "/tmp/data/found-$TAG.json";; esac
       - name: Keep it for review
