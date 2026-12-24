@@ -40,3 +40,10 @@ Settle the words against the live page first, then film once.
 - Three different connections reporting a comment hide it until a person looks. Reports never hide a review: a brand could use that to bury criticism.
 - Never write, seed or "start off" a review or a comment. An empty box is honest.
 - Only the phone that wrote something can take it down. We keep the fingerprint of its key, never the key.
+
+## Khata, the book of memories
+- Pages live on the person's phone. Nothing is sent unless they press "Give it to the India khata", and a person reads every page before it shows.
+- Examples say plainly that we wrote them and that the family isn't real. Never publish an invented memory as someone's own.
+- Never rewrite someone's words. Edit only with them, and only before print.
+- Money: everyone whose page is in something sold shares what it earns. The share, price and date go to each writer first, and nothing is printed until they agree in writing. Never state a percentage in public until the owner has set one.
+- Research lines name their source and say only what the source says.
