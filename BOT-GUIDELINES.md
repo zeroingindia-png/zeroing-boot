@@ -24,3 +24,8 @@ Settle the words against the live page first, then film once.
 - A tag protects the name of a place's work. It never proves that this one is real, and it doesn't say who made it. Boot asks for the registered user's number; it doesn't judge.
 - "Things like this" is a search, not a claim that the thing is the protected one.
 - The thirty ideas are ours. Never call them forecasts.
+
+## The map of India
+- One component (`app/india/map.js`) serves Boot and the app. Outline: Survey of India only. Never redraw it from another source, never crop Jammu and Kashmir, Ladakh or Arunachal Pradesh, and never add a dashed or "disputed" line. How it was made: `research/map/README.md`. `tests/test_map.mjs` guards the shape.
+- What a district is known for comes from the official One District One Product list, not from us. When the government publishes a new list, rebuild; don't add lines by hand.
+- A maker shows only in a district we can point to. Delhi and Mumbai makers show for the city.
