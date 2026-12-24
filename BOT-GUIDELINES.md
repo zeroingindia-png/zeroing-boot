@@ -18,3 +18,9 @@ Settle the words against the live page first, then film once.
 - Live ones reach the app from `/api/listings/live`, join the daily price reading, and use the same rating rule as everyone.
 - `pictures.json` holds each thing's pictures, made with the prices. The app loads it only when a thing is opened.
 - Category tags and pickers are small (34px, with more room to tap around them). Never let a page show its own code: `gallery.py` checks every shelf for it.
+
+## Protected names (GI tags)
+- The list lives in `zeroingnow.com/public/app/names.json` (580 of 822, from Wikipedia's copy of the register) and `worker/src/gi.gen.js`. Say "we have listed 580 so far", never that it is complete.
+- A tag protects the name of a place's work. It never proves that this one is real, and it doesn't say who made it. Boot asks for the registered user's number; it doesn't judge.
+- "Things like this" is a search, not a claim that the thing is the protected one.
+- The thirty ideas are ours. Never call them forecasts.
