@@ -1,6 +1,8 @@
 name = "zeroing-boot"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
+# Keep what is typed into Cloudflare's Variables page when a new version goes out
+keep_vars = true
 
 # The anonymous learning database. Create it once with:
 #   npx wrangler d1 create boot-learning
