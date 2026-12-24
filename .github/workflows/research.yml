@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7
         with: { node-version: "22" }
       - name: Read public pages, one shop at a time
         env: { WHAT: "${{ inputs.what }}", TAG: "${{ inputs.tag }}", NEED: "99", MAX: "12" }
