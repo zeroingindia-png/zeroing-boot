@@ -74,7 +74,7 @@ Official texts:
 - ASCI influencer guidelines: https://www.ascionline.in/social/
 - E-Commerce Rules: https://consumeraffairs.nic.in
 
-## The gold standard for a product page
+## How much a product page tells a shopper
 
 36 yes-or-no checks, the same for every brand: 24 essentials that decide the medal, and 12 that go further. They rate what the page tells a shopper, not how good the product is. Leave out checks that don't apply (shelf life for a shirt) and count the rest.
 
@@ -86,6 +86,6 @@ Official texts:
 6. **After you pay:** delivery time or cost; returns in days; ways to pay; buyer reviews
 7. **Goes further (12):** a maker credited by name; where a complaint goes; where the main material comes from; how to store or repair it; what the packaging is; vegetarian or vegan; price per 100 g, ml or piece; how to cancel; when a refund arrives; who pays for a return; where it is delivered; common questions
 
-**Gold:** 90% of the essentials, with maker, origin, full contents and price shown, every bold claim backed, and half of the 12 further checks. **Silver:** 75% of the essentials. **Bronze:** 55%.
+**Tells you a lot:** two in three answers or more. **Tells you some:** half or more. **Leaves a lot out:** less than half. It is about the page, not how good the product is.
 
 For each miss, write the exact line to add and leave a blank such as [your address] where only the brand knows the fact. Never invent a licence number, test or claim. If the Boot connector is on, use `check_product` for the count.
