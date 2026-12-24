@@ -5,6 +5,7 @@
 Every bot works from this list. If a page, caption or film says otherwise, the page is wrong. Change this list first when something changes.
 
 - **Who we are**: Zeroing is run by Zero India, New Delhi. Public email: contact@zeroingnow.com, everywhere. Write Zeroing™ where the mark matters; never ® until ZI gives a registration number.
+- **Two lists of thirty makers** (Journal, 24 December 2026): "Rooted thirty" (older traditions, all in the directory) and "The next thirty" (young brands: 18 in India, 12 in Nepal, Sri Lanka, Bhutan and Bangladesh; not visited, not in the directory yet). Never call either a ranking, an approval or an award, and never link them to any magazine list. Nobody paid. Take a maker off if they ask.
 - **One grade everywhere**: how many plain questions a page answers. "Tells you a lot" (two in three or more), "Tells you some" (half or more), "Leaves a lot out" (less). Never Gold, Silver, Bronze or a mark out of 100. The rule lives in one place: `level` in app/guides-core.js.
 - **Readings go live every day**: "Daily price record" reads the shops, then the website's own daily publish (tools/fresh.sh) puts prices, dates and grades on every page. If a page shows a reading older than 3 days, that is a fault: fix it first.
 - **Pictures**: real photographs only (docs/PHOTOS.md). No drawn textures on shelves or cards.
