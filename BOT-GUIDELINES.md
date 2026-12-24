@@ -29,3 +29,8 @@ Settle the words against the live page first, then film once.
 - One component (`app/india/map.js`) serves Boot and the app. Outline: Survey of India only. Never redraw it from another source, never crop Jammu and Kashmir, Ladakh or Arunachal Pradesh, and never add a dashed or "disputed" line. How it was made: `research/map/README.md`. `tests/test_map.mjs` guards the shape.
 - What a district is known for comes from the official One District One Product list, not from us. When the government publishes a new list, rebuild; don't add lines by hand.
 - A maker shows only in a district we can point to. Delhi and Mumbai makers show for the city.
+
+## Filters (`app/sift.js`, shared by Boot and the app)
+- A choice appears only when it can split what is on the shelf, with the true number beside it. No fixed lists, no "Made in India" on a page where everything is.
+- Colours, materials and "With" come from the thing's own name and address. If a page doesn't say it, the filter doesn't claim it.
+- Filters belong to one shelf or one search. Change shelf and they start again. When nothing is left, show which choice to take off.
