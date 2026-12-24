@@ -1,219 +1,589 @@
 {
 "brands": [
 {
-"name": "Mianzi",
-"id": "mianzi",
-"url": "https://www.mianzi.in/"
+"name": "Gully Labs",
+"id": "gully-labs",
+"url": "https://gullylabs.com/"
 },
 {
-"name": "Zariin",
-"id": "zariin",
-"url": "https://zariin.com/"
+"name": "Farak",
+"id": "farak",
+"url": "https://farak.co/"
 },
 {
-"name": "AllThatGrows",
-"id": "allthatgrows",
-"url": "https://www.allthatgrows.in/"
+"name": "Farak (2)",
+"id": "farak-2",
+"url": "https://farak.in/"
 },
 {
-"name": "Masilo",
-"id": "masilo",
-"url": "https://masilo.in/"
+"name": "Farak (3)",
+"id": "farak-3",
+"url": "https://farak.store/"
 },
 {
-"name": "Nino Bambino",
-"id": "nino-bambino",
-"url": "https://ninobambino.in/"
+"name": "Rafu'd",
+"id": "rafu-d",
+"url": "https://rafud.in/"
 },
 {
-"name": "OOO Farms",
-"id": "ooo-farms",
-"url": "https://ooofarms.com/"
+"name": "Rafu'd (2)",
+"id": "rafu-d-2",
+"url": "https://rafud.com/"
 },
 {
-"name": "Naso Profumi",
-"id": "naso-profumi",
-"url": "https://www.nasoprofumi.com/"
+"name": "Rafu'd (3)",
+"id": "rafu-d-3",
+"url": "https://rafudstudio.com/"
 },
 {
-"name": "Luma World",
-"id": "luma-world",
-"url": "https://lumaworld.in/"
+"name": "Tega Collective",
+"id": "tega-collective",
+"url": "https://tegacollective.com/"
 },
 {
-"name": "SG",
-"id": "sg",
-"url": "https://shop.teamsg.in/"
+"name": "becaus.",
+"id": "becaus",
+"url": "https://becaus.in/"
 },
 {
-"name": "Dogsee Chew",
-"id": "dogsee-chew",
-"url": "https://dogseechew.in/"
+"name": "becaus. (2)",
+"id": "becaus-2",
+"url": "https://becaus.co/"
 },
 {
-"name": "Beco",
-"id": "beco",
-"url": "https://www.letsbeco.com/"
+"name": "becaus. (3)",
+"id": "becaus-3",
+"url": "https://becausindia.com/"
 },
 {
-"name": "Eina Ahluwalia",
-"id": "eina-ahluwalia",
-"url": "https://www.einaahluwalia.com/"
+"name": "Khajoor Studio",
+"id": "khajoor-studio",
+"url": "https://khajoorstudio.com/"
 },
 {
-"name": "Metaphor Racha",
-"id": "metaphor-racha",
-"url": "https://metaphorracha.com/"
+"name": "Khajoor Studio (2)",
+"id": "khajoor-studio-2",
+"url": "https://khajoorstudio.in/"
 },
 {
-"name": "Under the Mango Tree",
-"id": "under-the-mango-tree",
-"url": "https://www.utmt.in/"
+"name": "Banana Labs",
+"id": "banana-labs",
+"url": "https://bananalabs.in/"
 },
 {
-"name": "Proyog",
-"id": "proyog",
-"url": "https://proyog.com/"
+"name": "Banana Labs (2)",
+"id": "banana-labs-2",
+"url": "https://bananalabs.co.in/"
 },
 {
-"name": "Mutt Of Course",
-"id": "mutt-of-course",
-"url": "https://muttofcourse.com/"
+"name": "Banana Labs (3)",
+"id": "banana-labs-3",
+"url": "https://thebananalabs.com/"
 },
 {
-"name": "Magna Carta",
-"id": "magna-carta",
-"url": "https://magnacartapens.com/"
+"name": "Birdhouse",
+"id": "birdhouse",
+"url": "https://birdhouse.in/"
 },
 {
-"name": "Sootisyahi",
-"id": "sootisyahi",
-"url": "https://www.sootisyahi.com/"
+"name": "Birdhouse (2)",
+"id": "birdhouse-2",
+"url": "https://birdhouseshoes.com/"
 },
 {
-"name": "21 Fools",
-"id": "21-fools",
-"url": "https://21fools.com/"
+"name": "Birdhouse (3)",
+"id": "birdhouse-3",
+"url": "https://birdhouseindia.com/"
 },
 {
-"name": "Shop Lune",
-"id": "shop-lune",
-"url": "https://shoplune.com/"
+"name": "The Bindi Project",
+"id": "the-bindi-project",
+"url": "https://thebindiproject.com/"
 },
 {
-"name": "Obeetee",
-"id": "obeetee",
-"url": "https://www.obeetee.in/"
+"name": "The Bindi Project (2)",
+"id": "the-bindi-project-2",
+"url": "https://thebindiproject.in/"
 },
 {
-"name": "Hands Carpets",
-"id": "hands-carpets",
-"url": "https://handscarpets.com/"
+"name": "Biskutt",
+"id": "biskutt",
+"url": "https://biskutt.com/"
 },
 {
-"name": "Neytt",
-"id": "neytt",
-"url": "https://neytt.com/"
+"name": "Biskutt (2)",
+"id": "biskutt-2",
+"url": "https://biskutt.in/"
 },
 {
-"name": "Soma",
-"id": "soma",
-"url": "https://somashop.com/"
+"name": "Gud Gum",
+"id": "gud-gum",
+"url": "https://gudgum.in/"
 },
 {
-"name": "Bhuira",
-"id": "bhuira",
-"url": "https://www.bhuirajams.com/"
+"name": "Gud Gum (2)",
+"id": "gud-gum-2",
+"url": "https://gudgum.com/"
 },
 {
-"name": "The Good Doll",
-"id": "the-good-doll",
-"url": "https://thegooddoll.in/"
+"name": "Khet Perfumes",
+"id": "khet-perfumes",
+"url": "https://khetperfumes.com/"
 },
 {
-"name": "Karadi Tales",
-"id": "karadi-tales",
-"url": "https://www.karaditales.com/"
+"name": "Khet Perfumes (2)",
+"id": "khet-perfumes-2",
+"url": "https://khetperfume.com/"
 },
 {
-"name": "Purkal Stree Shakti",
-"id": "purkal-stree-shakti",
-"url": "https://purkalstreeshakti.com/"
+"name": "Khet Perfumes (3)",
+"id": "khet-perfumes-3",
+"url": "https://khet.in/"
 },
 {
-"name": "Aadyaa",
-"id": "aadyaa",
-"url": "https://aadyaa.com/"
+"name": "Kaaram Ok Please",
+"id": "kaaram-ok-please",
+"url": "https://kaaramokplease.com/"
 },
 {
-"name": "Saathi",
-"id": "saathi",
-"url": "https://saathipads.com/"
+"name": "Kaaram Ok Please (2)",
+"id": "kaaram-ok-please-2",
+"url": "https://kaaramokplease.in/"
 },
 {
-"name": "Boondh",
-"id": "boondh",
-"url": "https://boondh.co/"
+"name": "Wild Harvest",
+"id": "wild-harvest",
+"url": "https://wildharvest.in/"
 },
 {
-"name": "Chappers",
-"id": "chappers",
-"url": "https://chappers.in/"
+"name": "Wild Harvest (2)",
+"id": "wild-harvest-2",
+"url": "https://thewildharvest.in/"
 },
 {
-"name": "SuperBottoms",
-"id": "superbottoms",
-"url": "https://superbottoms.com/"
+"name": "Wild Harvest (3)",
+"id": "wild-harvest-3",
+"url": "https://wildharvest.co.in/"
 },
 {
-"name": "Isak",
-"id": "isak",
-"url": "https://www.isakfragrances.com/"
+"name": "Objects in Space",
+"id": "objects-in-space",
+"url": "https://objectsinspace.in/"
 },
 {
-"name": "Gulab Singh Johrimal",
-"id": "gulab-singh-johrimal",
-"url": "https://gulabsinghjohrimal.co.in/"
+"name": "Objects in Space (2)",
+"id": "objects-in-space-2",
+"url": "https://objectsinspace.co/"
 },
 {
-"name": "Bombay Perfumery",
-"id": "bombay-perfumery",
-"url": "https://www.bombayperfumery.com/"
+"name": "Objects in Space (3)",
+"id": "objects-in-space-3",
+"url": "https://objectsinspace.co.in/"
 },
 {
-"name": "Ranga Pens",
-"id": "ranga-pens",
-"url": "https://rangapens.com/"
+"name": "Vystrit",
+"id": "vystrit",
+"url": "https://vystrit.com/"
 },
 {
-"name": "Blaft",
-"id": "blaft",
-"url": "https://www.blaft.com/"
+"name": "Vystrit (2)",
+"id": "vystrit-2",
+"url": "https://vystrit.in/"
 },
 {
-"name": "Bangalore Watch Company",
-"id": "bangalore-watch-company",
-"url": "https://www.bangalorewatchco.in/"
+"name": "Banofi Leather",
+"id": "banofi-leather",
+"url": "https://banofileather.com/"
 },
 {
-"name": "Dorje Teas",
-"id": "dorje-teas",
-"url": "https://dorjeteas.com/"
+"name": "Stamp Duty",
+"id": "stamp-duty",
+"url": "https://stampduty.in/"
 },
 {
-"name": "Ugaoo",
-"id": "ugaoo",
-"url": "https://www.ugaoo.com/"
+"name": "Stamp Duty (2)",
+"id": "stamp-duty-2",
+"url": "https://stampduty.co.in/"
 },
 {
-"name": "Quirksmith",
-"id": "quirksmith",
-"url": "https://quirksmith.com/"
+"name": "Stamp Duty (3)",
+"id": "stamp-duty-3",
+"url": "https://stampduty.shop/"
 },
 {
-"name": "Tara Books",
-"id": "tara-books",
-"url": "https://tarabooks.com/"
+"name": "Uuarter",
+"id": "uuarter",
+"url": "https://uuarter.com/"
+},
+{
+"name": "Uuarter (2)",
+"id": "uuarter-2",
+"url": "https://uuarter.in/"
+},
+{
+"name": "Open Form",
+"id": "open-form",
+"url": "https://openform.in/"
+},
+{
+"name": "Open Form (2)",
+"id": "open-form-2",
+"url": "https://openform.co.in/"
+},
+{
+"name": "Open Form (3)",
+"id": "open-form-3",
+"url": "https://openform.store/"
+},
+{
+"name": "House of Edwa",
+"id": "house-of-edwa",
+"url": "https://houseofedwa.com/"
+},
+{
+"name": "Lafaani",
+"id": "lafaani",
+"url": "https://lafaani.com/"
+},
+{
+"name": "Lafaani (2)",
+"id": "lafaani-2",
+"url": "https://lafaani.in/"
+},
+{
+"name": "Raw Rani",
+"id": "raw-rani",
+"url": "https://rawrani.com/"
+},
+{
+"name": "Raw Rani (2)",
+"id": "raw-rani-2",
+"url": "https://rawrani.in/"
+},
+{
+"name": "Play Staples",
+"id": "play-staples",
+"url": "https://playstaples.com/"
+},
+{
+"name": "Play Staples (2)",
+"id": "play-staples-2",
+"url": "https://playstaples.in/"
+},
+{
+"name": "Papaya",
+"id": "papaya",
+"url": "https://papayapads.com/"
+},
+{
+"name": "Papaya (2)",
+"id": "papaya-2",
+"url": "https://papayacare.in/"
+},
+{
+"name": "Papaya (3)",
+"id": "papaya-3",
+"url": "https://mypapaya.in/"
+},
+{
+"name": "Ikai Asai",
+"id": "ikai-asai",
+"url": "https://ikaiasai.com/"
+},
+{
+"name": "Thaely",
+"id": "thaely",
+"url": "https://thaely.com/"
+},
+{
+"name": "Without",
+"id": "without",
+"url": "https://without.live/"
+},
+{
+"name": "Without (2)",
+"id": "without-2",
+"url": "https://withoutbyashaya.com/"
+},
+{
+"name": "Without (3)",
+"id": "without-3",
+"url": "https://ashaya.in/"
+},
+{
+"name": "Jiwya",
+"id": "jiwya",
+"url": "https://jiwya.com/"
+},
+{
+"name": "Rkive City",
+"id": "rkive-city",
+"url": "https://rkivecity.com/"
+},
+{
+"name": "7WEAVES",
+"id": "7weaves",
+"url": "https://7weaves.com/"
+},
+{
+"name": "Margn",
+"id": "margn",
+"url": "https://margn.in/"
+},
+{
+"name": "Margn (2)",
+"id": "margn-2",
+"url": "https://margn.co/"
+},
+{
+"name": "Fig Living",
+"id": "fig-living",
+"url": "https://figliving.in/"
+},
+{
+"name": "Fig Living (2)",
+"id": "fig-living-2",
+"url": "https://figliving.com/"
+},
+{
+"name": "Cosmix",
+"id": "cosmix",
+"url": "https://cosmix.in/"
+},
+{
+"name": "Recore",
+"id": "recore",
+"url": "https://recore.in/"
+},
+{
+"name": "Recore (2)",
+"id": "recore-2",
+"url": "https://recore.co.in/"
+},
+{
+"name": "Recore (3)",
+"id": "recore-3",
+"url": "https://banaric.com/"
+},
+{
+"name": "Olie",
+"id": "olie",
+"url": "https://olie.in/"
+},
+{
+"name": "Olie (2)",
+"id": "olie-2",
+"url": "https://olie.co.in/"
+},
+{
+"name": "Olie (3)",
+"id": "olie-3",
+"url": "https://studioolie.com/"
+},
+{
+"name": "Utkristree",
+"id": "utkristree",
+"url": "https://utkristree.com/"
+},
+{
+"name": "Lakhey Nepal",
+"id": "lakhey-nepal",
+"url": "https://lakheynepal.com/"
+},
+{
+"name": "Lakhey Nepal (2)",
+"id": "lakhey-nepal-2",
+"url": "https://lakhey.com/"
+},
+{
+"name": "Kashyapi Nepal",
+"id": "kashyapi-nepal",
+"url": "https://kashyapinepal.com/"
+},
+{
+"name": "Kashyapi Nepal (2)",
+"id": "kashyapi-nepal-2",
+"url": "https://kashyapi.com/"
+},
+{
+"name": "Makkuse",
+"id": "makkuse",
+"url": "https://makkuse.com/"
+},
+{
+"name": "Kenne's",
+"id": "kenne-s",
+"url": "https://kennecosmetics.com/"
+},
+{
+"name": "Kenne's (2)",
+"id": "kenne-s-2",
+"url": "https://kennes.com.np/"
+},
+{
+"name": "Kenne's (3)",
+"id": "kenne-s-3",
+"url": "https://kennecosmetics.com.np/"
+},
+{
+"name": "HUBA Nepal",
+"id": "huba-nepal",
+"url": "https://hubanepal.com/"
+},
+{
+"name": "HUBA Nepal (2)",
+"id": "huba-nepal-2",
+"url": "https://huba.com.np/"
+},
+{
+"name": "Lali",
+"id": "lali",
+"url": "https://lalinepal.com/"
+},
+{
+"name": "Lali (2)",
+"id": "lali-2",
+"url": "https://lali.com.np/"
+},
+{
+"name": "Muku",
+"id": "muku",
+"url": "https://muku.com.np/"
+},
+{
+"name": "Muku (2)",
+"id": "muku-2",
+"url": "https://mukunepal.com/"
+},
+{
+"name": "HattiHatti",
+"id": "hattihatti",
+"url": "https://hattihattinepal.com/"
+},
+{
+"name": "HattiHatti (2)",
+"id": "hattihatti-2",
+"url": "https://hattihatti.com/"
+},
+{
+"name": "Soqka",
+"id": "soqka",
+"url": "https://soqka.com/"
+},
+{
+"name": "NAD",
+"id": "nad",
+"url": "https://nad-official.com/"
+},
+{
+"name": "NAD (2)",
+"id": "nad-2",
+"url": "https://nadsrilanka.com/"
+},
+{
+"name": "NAD (3)",
+"id": "nad-3",
+"url": "https://nadbyjoannestoker.com/"
+},
+{
+"name": "House of Lonali",
+"id": "house-of-lonali",
+"url": "https://houseoflonali.com/"
+},
+{
+"name": "Echchampulle",
+"id": "echchampulle",
+"url": "https://echchampulle.com/"
+},
+{
+"name": "Maja",
+"id": "maja",
+"url": "https://majasrilanka.com/"
+},
+{
+"name": "Maja (2)",
+"id": "maja-2",
+"url": "https://maja.lk/"
+},
+{
+"name": "Kantala",
+"id": "kantala",
+"url": "https://kantalabrands.com/"
+},
+{
+"name": "Kantala (2)",
+"id": "kantala-2",
+"url": "https://kantala.com/"
+},
+{
+"name": "Inpe Ceylon",
+"id": "inpe-ceylon",
+"url": "https://inpeceylon.com/"
+},
+{
+"name": "Inpe Ceylon (2)",
+"id": "inpe-ceylon-2",
+"url": "https://inpe.lk/"
+},
+{
+"name": "Alke Designs",
+"id": "alke-designs",
+"url": "https://alkedesigns.com/"
+},
+{
+"name": "Colours of Bhutan",
+"id": "colours-of-bhutan",
+"url": "https://coloursofbhutan.com/"
+},
+{
+"name": "Colours of Bhutan (2)",
+"id": "colours-of-bhutan-2",
+"url": "https://coloursofbhutan.bt/"
+},
+{
+"name": "CDK",
+"id": "cdk",
+"url": "https://cdkbhutan.com/"
+},
+{
+"name": "CDK (2)",
+"id": "cdk-2",
+"url": "https://cdkbt.com/"
+},
+{
+"name": "Bene Bou",
+"id": "bene-bou",
+"url": "https://benebou.com/"
+},
+{
+"name": "Bene Bou (2)",
+"id": "bene-bou-2",
+"url": "https://benebou.com.bd/"
+},
+{
+"name": "SIZ",
+"id": "siz",
+"url": "https://sizbd.com/"
+},
+{
+"name": "SIZ (2)",
+"id": "siz-2",
+"url": "https://sizbysamaha.com/"
+},
+{
+"name": "Jucof",
+"id": "jucof",
+"url": "https://jucof.com/"
+},
+{
+"name": "Ziveli Wild",
+"id": "ziveli-wild",
+"url": "https://zivelibytribal.com/"
+},
+{
+"name": "Moi Assam",
+"id": "moi-assam",
+"url": "https://moiassam.com/"
 }
 ]
 }
