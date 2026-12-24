@@ -204,7 +204,8 @@ function showPicks() {
   const budget = Number($("budget").value) || said.max || 0, sort = $("sort").value, brand = $("brand").value;
   const BP = window.BootPrices, moved = (it) => { const g = BP?.get(it.url); return g?.drop && BP.recent(g.drop) && !g.gone; };
   const C0 = window.BootCore, off = (it) => { const w = said.whom && C0?.forWhom(it); return w && w !== said.whom; }; // asked for men's: never show what says women's
-  WHYQ = W.on ? W : null; const pool = CAT.filter((it) => (!W.on || W.fit(it)) && matches(it, q) && !off(it) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(BP?.get(it.url)?.gone && F.only !== "saved"));
+  const gone = (it) => { const g = BP?.get(it.url); return Boolean(g ? g.gone : it.gone); }; // the newest reading decides; the list we were built with, until it comes
+  WHYQ = W.on ? W : null; const pool = CAT.filter((it) => (!W.on || W.fit(it)) && matches(it, q) && !off(it) && (!brand || it.brand === brand) && (F.only !== "saved" || BP?.saves.has(it.url)) && (F.only !== "drops" || moved(it)) && !(gone(it) && F.only !== "saved"));
   let list = pool.filter((it) => (!F.cat || it.category === F.cat) && (!who || it.tags.includes(who)) &&
     [...F.tags].every((t) => it.tags.includes(t)) && (!budget || (it.price != null && it.price <= budget)));
   const rel = new Map(q && window.BootCore ? pool.map((it) => [it, Math.round(window.BootCore.matchScore(it, q)) + (said.whom && C0.forWhom(it) === said.whom ? 3 : 0)]) : said.whom ? pool.map((it) => [it, C0.forWhom(it) === said.whom ? 1 : 0]) : []); // the closest words first, then an even spread of brands
@@ -247,8 +248,8 @@ function showPicks() {
   if (!list.length && F.only === "saved") h = `<p class="empty">Nothing saved yet. Tap the bookmark on anything you like, and Boot will keep an eye on its price.</p>`;
   $("picks").innerHTML = h || `<p class="empty">Nothing matches${q ? ` "${esc(q)}"` : " all of that"} yet. Try another word, remove a filter, or raise the budget.</p>`;
   if (F.cat && !q && list.length && window.BootTop) window.BootTop(F.cat, $("catTop"), CAT);
-  const brands = new Set(CAT.map((i) => i.brand)).size;
-  $("count").innerHTML = !list.length ? "" : list.length === CAT.length ? `<b>${window.BootMakers?.total() || brands}</b> brands · <b>${CAT.length}</b> products` : `<b>${list.length}</b> of ${CAT.length} picks`;
+  const here = CAT.filter((i) => !gone(i)), brands = new Set(here.map((i) => i.brand)).size;
+  $("count").innerHTML = !list.length ? "" : list.length === here.length ? `<b>${window.BootMakers?.total() || brands}</b> brands · <b>${here.length.toLocaleString("en-IN")}</b> products` : `<b>${list.length}</b> of ${here.length.toLocaleString("en-IN")} picks`;
   drawUsual();
 }
 // Find choices are counted coarsely, once things settle: category, sort, and only whether a search was typed.
