@@ -34,3 +34,9 @@ Settle the words against the live page first, then film once.
 - A choice appears only when it can split what is on the shelf, with the true number beside it. No fixed lists, no "Made in India" on a page where everything is.
 - Colours, materials and "With" come from the thing's own name and address. If a page doesn't say it, the filter doesn't claim it.
 - Filters belong to one shelf or one search. Change shelf and they start again. When nothing is left, show which choice to take off.
+
+## Comments under reviews
+- Anyone can answer a review, with a first name or none. Same rules as reviews: criticism stays, abuse is starred, threats, phone numbers and links are held back.
+- Three different connections reporting a comment hide it until a person looks. Reports never hide a review: a brand could use that to bury criticism.
+- Never write, seed or "start off" a review or a comment. An empty box is honest.
+- Only the phone that wrote something can take it down. We keep the fingerprint of its key, never the key.
