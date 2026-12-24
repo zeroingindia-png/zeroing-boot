@@ -171,6 +171,8 @@
     "Top rated by shoppers": "ख़रीदारों की सबसे ऊँची रेटिंग",
     // find
     "Good things from homegrown Indian brands, side by side.": "भारतीय घरेलू ब्रांडों की अच्छी चीज़ें, एक साथ।",
+    "Pets": "पालतू जानवर", "Garden": "बगीचा", "Music and sport": "संगीत और खेल", "Cleaning": "सफ़ाई", "Toys and kids": "खिलौने और बच्चे", "products": "चीज़ें", "saved": "सेव की हुई",
+    "Couldn't reach Boot. Check your connection and try again.": "Boot तक नहीं पहुँच पाए। इंटरनेट देखकर फिर कोशिश कीजिए।", "No longer in the brand's shop.": "अब ब्रांड की दुकान में नहीं है।", "See what's similar": "मिलती-जुलती चीज़ें देखें",
     "Anyone": "कोई भी", "Myself": "अपने लिए", "A gift": "तोहफ़ा", "Everything": "सब कुछ", "Skincare": "स्किनकेयर", "Hair and body": "बाल और शरीर", "Clothing": "कपड़े",
     "Bags and accessories": "बैग और एक्सेसरीज़", "Food and drink": "खाना-पीना", "Home": "घर", "Stationery": "स्टेशनरी",
     "Keep Boot on your phone": "Boot को फ़ोन पर रख लें", "Add Boot": "Boot जोड़ें", "In Safari, tap Share, then Add to Home Screen.": "Safari में Share दबाएँ, फिर Add to Home Screen चुनें।", "It opens like an app, and you can share a product link to it from any other app.": "यह ऐप की तरह खुलता है, और किसी भी दूसरे ऐप से इसे प्रोडक्ट लिंक भेज सकते हैं।", "Open your browser's menu, then choose Install or Add to Home screen.": "ब्राउज़र का मेन्यू खोलें, फिर Install या Add to Home screen चुनें।", "Paste a link, or search": "लिंक पेस्ट करें, या खोजें", "Search products and brands": "प्रोडक्ट और ब्रांड खोजें",
@@ -429,7 +431,7 @@
     [/^Show (\d+) more of (\d+)$/, "$2 में से $1 और दिखाएँ"], [/^Show (\d+) picks?$/, "$1 चीज़ें दिखाएँ"],
     [/^Price on the brand's site, (.+)$/, "ब्रांड की साइट पर कीमत, $1"], [/^Up to (₹[\d,]+)$/, "$1 तक"], [/^Price from (\d.+)$/, "$1 की कीमत"], [/^Prices as shown on each brand's own website(?: on (.+?))?, unless a card gives another date\. .*$/, "कीमतें हर ब्रांड की अपनी वेबसाइट से, $1 को पढ़ी गईं, जब तक कार्ड पर दूसरी तारीख़ न हो। इनमें से कुछ ब्रांड Zeroing के साथ काम करते हैं; किसी बिक्री से हम कुछ नहीं कमाते।"], [/^(\d+) of (\d+) shown$/, "$2 में से $1 दिखाए"],
     [/^(\d+) not on the page$/, "$1 पेज पर नहीं"], [/^(\d+) meets$/, "$1 पूरा"], [/^(\d+) partly$/, "$1 आंशिक"], [/^(\d+) falls short$/, "$1 में कमी"],
-    [/^(\d+) of (\d+) essentials, and (\d+) of (\d+) that go further\. Gold needs (\d+) essentials, every bold claim backed, and half of the rest\.$/, "$2 में से $1 ज़रूरी बातें, और $4 में से $3 जो और आगे जाती हैं। गोल्ड के लिए $5 ज़रूरी बातें, हर बड़े दावे का सबूत, और बाक़ी की आधी चाहिए।"], [/^of (\d+)$/, "/ $1"], [/^(\d+) of (\d+)$/, "$2 में से $1"], [/^(\d+) to go\. Each line says what to add\.$/, "$1 बाकी। हर पंक्ति बताती है क्या जोड़ना है।"], [/^(\d+) things$/, "$1 चीज़ें"], [/^(\d+) days left$/, "$1 दिन बाकी"], [/^Made in (.+)$/, "$1 में बना"], [/^(\d+) free checks, then a free account\.$/, "$1 मुफ़्त जाँच, फिर मुफ़्त अकाउंट।"], [/^Page score (\d+) out of 100: (.+)$/, "पेज स्कोर 100 में से $1: $2"], [/^(\d+)% would buy again$/, "$1% दोबारा ख़रीदेंगे"], [/^of (\d+) picks$/, "/ $1 चीज़ें"], [/^(\d+) things to add, (\d+) already good$/, "$1 चीज़ें जोड़नी हैं, $2 पहले से ठीक"],
+    [/^(\d+) of (\d+) essentials, and (\d+) of (\d+) that go further\. Gold needs (\d+) essentials, every bold claim backed, and half of the rest\.$/, "$2 में से $1 ज़रूरी बातें, और $4 में से $3 जो और आगे जाती हैं। गोल्ड के लिए $5 ज़रूरी बातें, हर बड़े दावे का सबूत, और बाक़ी की आधी चाहिए।"], [/^of (\d+)$/, "/ $1"], [/^(\d+) of (\d+)$/, "$2 में से $1"], [/^of (\d+) picks$/, "· कुल $1"], [/^(\d+) to go\. Each line says what to add\.$/, "$1 बाकी। हर पंक्ति बताती है क्या जोड़ना है।"], [/^(\d+) things$/, "$1 चीज़ें"], [/^(\d+) days left$/, "$1 दिन बाकी"], [/^Made in (.+)$/, "$1 में बना"], [/^(\d+) free checks, then a free account\.$/, "$1 मुफ़्त जाँच, फिर मुफ़्त अकाउंट।"], [/^Page score (\d+) out of 100: (.+)$/, "पेज स्कोर 100 में से $1: $2"], [/^(\d+)% would buy again$/, "$1% दोबारा ख़रीदेंगे"], [/^of (\d+) picks$/, "/ $1 चीज़ें"], [/^(\d+) things to add, (\d+) already good$/, "$1 चीज़ें जोड़नी हैं, $2 पहले से ठीक"],
     [/^(₹[\d,]+) → (₹[\d,]+), down since (.+)$/, "$1 → $2, $3 से कम"], [/^(\d+) prices came down$/, "$1 दाम घटे"], [/^1 price came down$/, "1 दाम घटा"], [/^Today's maker( · .+)?$/, "आज के निर्माता$1"], [/^Saved (\d+)$/, "सेव किए $1"], [/^Follow (.+)$/, "$1 को फ़ॉलो करें"],
     [/^Visit (.+) ↗$/, "$1 देखें ↗"],
     [/^Buy from (.+) ↗$/, "$1 से ख़रीदें ↗"],
@@ -444,6 +446,7 @@
     for (const [re, to] of RX) if (re.test(k)) return s.replace(k, k.replace(re, to)); return null; };
   const KEY = "boot:lang"; let lang = "en";
   try { lang = localStorage.getItem(KEY) || localStorage.getItem("z:lang") || ((navigator.language || "").startsWith("hi") ? "hi" : "en"); } catch { /* storage off */ }
+  if (lang === "hi") document.documentElement.classList.add("hi"); // before anything is drawn, so what draws itself in Hindi does so the first time
   const orig = new WeakMap(), attrsOrig = new WeakMap();
   const SKIP = "script,style,blockquote,q,.quote,.rv-body li p,input,textarea,[data-noi18n]";
   function walk(root) {
@@ -458,7 +461,7 @@
   const observe = () => mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   function set(l) { lang = l; try { localStorage.setItem(KEY, l); localStorage.setItem("z:lang", l); } catch { /* ignore */ } document.documentElement.lang = l === "hi" ? "hi" : "en"; document.documentElement.classList.toggle("hi", l === "hi");
     const b = document.getElementById("langbtn"); if (b) { b.textContent = l === "hi" ? "English" : "हिंदी"; b.setAttribute("aria-label", l === "hi" ? "Switch to English" : "हिंदी में देखें"); }
-    if (l === "hi") { walk(document.body); observe(); } }
+    if (l === "hi") { walk(document.body); observe(); } window.dispatchEvent(new Event("boot:lang")); }
   window.BootI18n = { t: (s) => (lang === "hi" && tr(s)) || s, lang: () => lang, set };
   const css = document.createElement("style");
   css.textContent = `@font-face{font-family:Hind;src:url(fonts/hind-400.woff2) format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
