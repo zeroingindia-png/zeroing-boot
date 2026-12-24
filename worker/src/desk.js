@@ -44,7 +44,7 @@ export async function contact(env, b) {
 // A person can hide a review or a comment, or show it again, and says why. It stays in the database. Never because a brand dislikes it.
 export async function hide(env, b) {
   const a = await staff(env, b); if (!a) return NO; const t = b.on === "review" ? "reviews" : b.on === "comment" ? "talk" : "", id = Number(b.id) || 0, show = b.show === true, why = tidy(b.why, 300); if (!t || !id) return { error: "Say which one." };
-  if (why.length < 4) return { error: "Say why, in a few words. It is kept with your name." };
+  if (why.length < 4) return { error: "Say why, in a few words. It is written down." };
   const r = await env.DB.prepare(`UPDATE ${t} SET status=?${show && t === "talk" ? ", reports=0" : ""} WHERE id=? AND status ${show ? "<> 'shown'" : "<> 'hidden'"}`).bind(show ? "shown" : "hidden", id).run(); if (!r.meta.changes) return { error: "That isn't there any more." };
   await note(env, a.id, show ? "show" : "hide", `${b.on} ${id}`, why); return { status: show ? "shown" : "hidden" };
 }
