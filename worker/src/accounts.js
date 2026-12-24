@@ -1,8 +1,12 @@
 // Boot accounts. A person signs in with a code sent to their email. There is no password and nothing to save.
-// An email and a phone number are kept so Zeroing can reach the person about their account. They are never shown to
-// anyone but their owner and never logged. Four product checks are free without an account; brand tools need a brand account.
+// An email and a phone number are kept so Zeroing can reach the person about their account. They are never public and never logged.
+// Someone at Zeroing can open them for one item on the desk (desk.js), and each opening is written down. Four product checks are free without an account; brand tools need a brand account.
 
 import { forget as forgetListings } from "./listings.js";
+import { forget as forgetWords } from "./desk.js";
+import { canMail, send } from "./mail.js";
+import { instaOf, social } from "./guard.js";
+export { canMail };
 
 export const FREE_CHECKS = 4;
 const DAY_LIMIT = 60; // AI reads per account per day
@@ -33,17 +37,12 @@ const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KE
 // The database keeps a scrambled form of the email and of the code, never the code itself.
 const CODE_MIN = 10, TRIES = 5, PROOF_MIN = 30;
 const mailKey = (env, email) => hash("e|" + (env.PII_KEY || ""), email);
-// codes stay off until the engine also has the key that scrambles emails and phones, so nothing readable is ever stored
-export const canMail = (env) => !!(env.TEST_MAIL || (env.PII_KEY && (env.RESEND_KEY || env.BREVO_KEY || (env.EMAIL && env.EMAIL_ON === "1"))));
 async function mail(env, to, code) {
-  const from = env.MAIL_FROM || "code@zeroingnow.com", name = "Zeroing", subject = `${code} is your sign-in code`;
+  const subject = `${code} is your sign-in code`;
   const text = `Your sign-in code is ${code}\n\nIt works for ${CODE_MIN} minutes, once. Nobody from Zeroing or Boot will ever ask you for it.\n\nIf you didn't ask for this, you can ignore it. Nothing has changed.\n\nZeroing`;
   const html = `<div style="font:16px/1.55 Arial,sans-serif;color:#1c1a17;max-width:440px"><p>Your sign-in code is</p><p style="font-size:34px;font-weight:700;letter-spacing:6px;margin:8px 0 16px">${code}</p><p>It works for ${CODE_MIN} minutes, once. Nobody from Zeroing or Boot will ever ask you for it.</p><p style="color:#6b655c">If you didn't ask for this, you can ignore it. Nothing has changed.</p><p>Zeroing</p></div>`;
   if (env.TEST_MAIL) return void env.TEST_MAIL(to, code);
-  const send = async (url, headers, body) => { const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json", ...headers }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000) }); if (!r.ok) throw new Error("mail " + r.status); };
-  if (env.RESEND_KEY) return send("https://api.resend.com/emails", { authorization: "Bearer " + env.RESEND_KEY }, { from: `${name} <${from}>`, to: [to], subject, text, html });
-  if (env.BREVO_KEY) return send("https://api.brevo.com/v3/smtp/email", { "api-key": env.BREVO_KEY }, { sender: { name, email: from }, to: [{ email: to }], subject, textContent: text, htmlContent: html });
-  await env.EMAIL.send({ to, from: { email: from, name }, subject, text, html });
+  await send(env, to, { subject, text, html });
 }
 const OFF = "Codes by email aren't switched on yet. You can keep using Boot on the phone you're signed in on.";
 
@@ -52,7 +51,7 @@ export async function code(env, req, b) {
   const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
   if (!canMail(env)) return { error: OFF, off: true };
   const eh = await mailKey(env, email), t = Date.now(), slow = { error: "That's a lot of codes for one day. Try again tomorrow." };
-  if (!(await bump(env, await ipKey(req, "code", env), 40))) return slow;
+  if (!(await bump(env, await ipKey(req, "code", env), 150))) return slow; // an office or a hostel can share one connection; each email keeps its own limit below
   const last = await env.DB.prepare("SELECT created FROM otps WHERE eh = ?").bind(eh).first();
   if (last && t - last.created < 40000) return { error: "A code is on its way. Give it a minute, and look in spam too.", wait: Math.ceil((40000 - (t - last.created)) / 1000) };
   if (!(await bump(env, await ipKey(req, "code|" + eh, env), 8)) || !(await bump(env, "code:" + eh, 25))) return slow;
@@ -61,7 +60,7 @@ export async function code(env, req, b) {
   await env.DB.prepare("DELETE FROM ratelimit WHERE day < ?").bind(new Date(t - 2 * 864e5).toISOString().slice(0, 10)).run(); // connection counts are kept two days at most
   await env.DB.prepare("DELETE FROM freeuse WHERE day < ?").bind(new Date(t - 180 * 864e5).toISOString().slice(0, 10)).run(); // and free-check counts six months
   await env.DB.prepare("INSERT INTO otps (eh, code, tries, created, proof) VALUES (?,?,0,?,NULL) ON CONFLICT(eh) DO UPDATE SET code = excluded.code, tries = 0, created = excluded.created, proof = NULL").bind(eh, await hash("o|" + (env.PII_KEY || ""), eh + c), t).run();
-  try { await mail(env, email, c); } catch { await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run(); return { error: "The email didn't go out. Check the address and try again." }; }
+  try { await mail(env, email, c); } catch { await env.DB.prepare("DELETE FROM otps WHERE eh = ?").bind(eh).run(); return { error: "Our mail is slow right now. Try again in a few minutes." }; }
   return { sent: true, minutes: CODE_MIN };
 }
 
@@ -74,7 +73,7 @@ async function backfill(env) {
 // Checks the code. Someone with an account is signed in; someone new gets a short-lived proof that the email is theirs.
 export async function enter(env, req, b) {
   const email = mailOf(b.email), c = String(b.code || "").replace(/\D/g, ""); if (!email || c.length !== 6) return { error: "Type the six numbers from the email." };
-  if (!(await bump(env, await ipKey(req, "enter", env), 80))) return { error: "Too many tries from this connection today." };
+  if (!(await bump(env, await ipKey(req, "enter", env), 300))) return { error: "Too many tries from this connection today." };
   const eh = await mailKey(env, email), t = Date.now();
   const row = await env.DB.prepare("UPDATE otps SET tries = tries + 1 WHERE eh = ? AND tries < ? AND created > ? AND code != '' RETURNING code, tries").bind(eh, TRIES, t - CODE_MIN * 60000).first();
   if (!row) return { error: "That code has run out. Ask for a new one.", again: true };
@@ -102,7 +101,7 @@ let gkeys = null, gkeysAt = 0;
 async function googleKey(kid) { for (let n = 0; n < 2; n++) { if (!gkeys || n || Date.now() - gkeysAt > 36e5) { const r = await fetch("https://www.googleapis.com/oauth2/v3/certs", { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error("google keys " + r.status); gkeys = (await r.json()).keys || []; gkeysAt = Date.now(); } const k = gkeys.find((x) => x.kid === kid && x.kty === "RSA"); if (k) return crypto.subtle.importKey("jwk", { kty: k.kty, n: k.n, e: k.e, alg: "RS256", ext: true }, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]); } return null; }
 export async function google(env, req, b) {
   const id = GOOGLE(env), no = { error: "Google sign-in didn't work this time. Use a code by email instead." }; if (!id) return no;
-  if (!(await bump(env, await ipKey(req, "google", env), 60))) return { error: "Too many tries from this connection today." };
+  if (!(await bump(env, await ipKey(req, "google", env), 150))) return { error: "Too many tries from this connection today." };
   const p = String(b.note || "").split("."), nonce = String(b.nonce || ""); if (p.length !== 3 || p.join("").length > 6000 || nonce.length < 16) return no;
   let c; try {
     const read = (x) => JSON.parse(new TextDecoder().decode(unb64u(x))), head = read(p[0]); if (head.alg !== "RS256") return no;
@@ -139,22 +138,29 @@ const opened = async (env, a) => (a ? { ...a, email: await unseal(env, a.email),
 const view = (a) => ({ kind: a.kind, name: a.name || "", site: a.site || "", since: a.created.slice(0, 10), email: a.email || "", phone: a.phone || "", news: !!a.news, proven: !!a.verified, ...(a.staff ? { staff: true } : {}) });
 const KINDS = new Set(["shopper", "brand", "creator", "maker"]);
 
-function mailOf(v) { const e = String(v || "").trim().toLowerCase(); return e.length <= 200 && /^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) ? e : ""; }
-// An email and a phone number, tidied. Indian numbers can be typed as 10 digits; others need their country code.
+export function mailOf(v) { const e = String(v || "").trim().toLowerCase(); return e.length <= 200 && /^[^\s@<>"',;:]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e) ? e : ""; }
+// Indian numbers can be typed as 10 digits; others need their country code.
+export function phoneOf(v) {
+  const raw = String(v || "").trim(), d = raw.replace(/\D/g, ""), india = d.replace(/^(?:0091|91|0)(?=[6-9]\d{9}$)/, "");
+  return /^[6-9]\d{9}$/.test(india) && (!raw.startsWith("+") || d.startsWith("91")) ? "+91" + india : raw.startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? "+" + d : "";
+}
+// Where a brand is found: its own website, or its Instagram page kept as "@name". A page on a shared site is never kept as if the site were theirs.
+export const siteOf = (v) => { const at = instaOf(v), h = at ? "" : hostOf(v); return at ? "@" + at : social(h) ? "" : h; };
+const BRAND = "Give your brand's name, and your website or Instagram, e.g. yourbrand.in or @yourbrand";
+// An email and a phone number, tidied.
 export function contact(b) {
   const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
   if (b.nophone && !String(b.phone || "").trim()) return { email, phone: "" }; // someone who only shops can leave it out
-  const raw = String(b.phone || "").trim(), d = raw.replace(/\D/g, ""), india = d.replace(/^(?:0091|91|0)(?=[6-9]\d{9}$)/, "");
-  const phone = /^[6-9]\d{9}$/.test(india) && (!raw.startsWith("+") || d.startsWith("91")) ? "+91" + india : raw.startsWith("+") && !d.startsWith("91") && d.length >= 8 && d.length <= 15 ? "+" + d : "";
+  const phone = phoneOf(b.phone);
   return phone ? { email, phone } : { error: "Check your phone number. Indian numbers have 10 digits; for others, start with + and the country code." };
 }
 
 export async function create(env, req, b) {
-  const kind = KINDS.has(b.kind) ? b.kind : "shopper", web = hostOf(b.site || "");
+  const kind = KINDS.has(b.kind) ? b.kind : "shopper", web = siteOf(b.site);
   if (b.agree !== true) return { error: "Tick the box to say you're 18 or older and have read what we keep." };
-  if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
+  if (kind === "brand" && (!tidy(b.name, 60) || !web)) return { error: BRAND };
   const c = contact({ ...b, nophone: kind === "shopper" && b.app === "zeroing" }); if (c.error) return c;
-  if (!(await bump(env, await ipKey(req, "new", env), 40))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
+  if (!(await bump(env, await ipKey(req, "new", env), 150))) return { error: "Too many new accounts from this connection today. Try again tomorrow." };
   const ok = canMail(env) ? await proven(env, c.email, b.proof) : false;
   if (canMail(env) && !ok) return { error: "Ask for a new code first, so we know the email is yours.", again: true };
   const id = random(16), eh = await mailKey(env, c.email);
@@ -178,8 +184,8 @@ export async function me(env, b) {
 
 export async function update(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : KINDS.has(b.kind) ? b.kind : a.kind, name = tidy(b.name ?? a.name, 60), web = hostOf(b.site || a.site || "");
-  if (kind === "brand" && (!name || !web)) return { error: "Give your brand's name and website, e.g. yourbrand.in" };
+  const kind = b.kind === "brand" || a.kind === "brand" ? "brand" : KINDS.has(b.kind) ? b.kind : a.kind, name = tidy(b.name ?? a.name, 60), web = b.site ? siteOf(b.site) : a.site || "";
+  if (kind === "brand" && (!name || !web)) return { error: BRAND };
   let c = { email: a.email, phone: a.phone }; if (b.email !== undefined || b.phone !== undefined) { c = contact({ email: b.email ?? a.email, phone: b.phone ?? a.phone, nophone: a.kind === "shopper" && !a.phone && kind === "shopper" }); if (c.error) return c; }
   const moved = c.email !== a.email; let ver = a.verified || 0;
   if (moved && canMail(env)) { if (!(await proven(env, c.email, b.proof))) return { error: "We'll send a code to the new email first.", need: "code" };
@@ -197,10 +203,10 @@ export async function logout(env, b) {
 
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
-  await forgetListings(env, a.id);
+  await forgetListings(env, a.id); await forgetWords(env, a);
   await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
   try { await env.DB.prepare("DELETE FROM yours WHERE account=?").bind(a.id).run(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // what they told the Zeroing app; the table arrives with the first answer
-  for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
+  for (const q of ["DELETE FROM replies WHERE account=?", "DELETE FROM replies WHERE ask IN (SELECT id FROM asks WHERE account=?)", "DELETE FROM asks WHERE account=?", "DELETE FROM marks WHERE account=?", "DELETE FROM quotes WHERE workshop=?", "DELETE FROM quotes WHERE job IN (SELECT id FROM jobs WHERE account=?)", "DELETE FROM jobs WHERE account=?", "DELETE FROM workshops WHERE account=?", "DELETE FROM interest WHERE creator=?", "DELETE FROM interest WHERE brief IN (SELECT id FROM briefs WHERE account=?)", "DELETE FROM briefs WHERE account=?", "DELETE FROM creators WHERE account=?", "DELETE FROM sessions WHERE account=?", "DELETE FROM otps WHERE eh = (SELECT eh FROM accounts WHERE id=?)", "DELETE FROM accounts WHERE id=?"]) await env.DB.prepare(q).bind(a.id).run();
   return { deleted: true };
 }
 

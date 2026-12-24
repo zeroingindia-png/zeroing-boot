@@ -222,7 +222,7 @@ export async function transparency(env) {
   const app = await q("SELECT status, COUNT(*) n FROM appeals GROUP BY status");
   const sum = (rows) => rows.reduce((o, r) => { o[r.status] = (o[r.status] || 0) + r.n; o[r.kind] = (o[r.kind] || 0) + r.n; o.total = (o.total || 0) + r.n; return o; }, {});
   return { all_time: sum(all), last_30_days: sum(month), suggestions: Object.fromEntries(sug.map((r) => [r.status, r.n])), appeals: Object.fromEntries(app.map((r) => [r.status, r.n])),
-    paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. No brand can pay to remove or hide anything, so paid removals is always 0." };
+    paid_removals: 0, note: "Shown = live. Held = threats, slurs or personal details, kept back. Hidden = taken down by a person at Zeroing, who writes down why. No brand can pay to remove or hide anything, so paid removals is always 0." };
 }
 
 // Brands can appeal a reading. A person reviews each one within 7 days; outcomes are counted publicly.

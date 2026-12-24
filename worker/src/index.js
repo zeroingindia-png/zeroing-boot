@@ -15,6 +15,7 @@ import * as testpay from "./pay.js";
 import * as creators from "./creators.js";
 import * as workshops from "./workshops.js";
 import * as help from "./help.js";
+import * as desk from "./desk.js";
 import { want, wants } from "./want.js";
 import { tell } from "./tell.js";
 import * as you from "./you.js";
@@ -448,6 +449,8 @@ const worker = {
     const SLOW = { error: "That's a lot for one day from this connection. Try again tomorrow." };
     const tally = (result) => { if (ctx?.waitUntil) ctx.waitUntil(count(env, tool, result)); };
     let spend = async () => {};
+    const later = (p) => { const quiet = p.catch((e) => console.error("later:", String(e?.message).slice(0, 80))); return ctx?.waitUntil ? void ctx.waitUntil(quiet) : quiet; }; // work the person need not wait for, and that can never spoil their answer
+    const arrived = (yes) => (yes && env.DB ? later(desk.nudge(env)) : null); // something new for a person at Zeroing to read
     try {
       if (NEEDS[pathname] && !INTERNAL.has(req)) {
         const g = await accounts.gate(env, req, body, NEEDS[pathname]);
@@ -487,7 +490,7 @@ const worker = {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
         const run = pick({ report: help.report, read: help.read, add: help.add, list: help.list, ask: help.ask, answer: help.answer, mark: help.mark, take: help.take, mine: help.mine, desk: help.desk }, pathname.slice(10));
         if (!run) return json({ error: "Not found" }, 404);
-        const r = await run(env, body, req); return json(r, r.error ? 400 : 200);
+        const r = await run(env, body, req); await arrived(/report$|add$/.test(pathname) && !r.error && !r.care); return json(r, r.error ? 400 : 200);
       }
       if (pathname.startsWith("/api/shot/")) { // a maker's own picture
         const s = env.DB && await listings.shot(env, pathname.slice(10)); if (!s) return json({ error: "Not found" }, 404);
@@ -497,9 +500,15 @@ const worker = {
         if (pathname === "/api/listings/live") return json(env.DB ? await listings.live(env) : { listings: [] });
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
         const get = (u) => fetchText(u, ctx, true), proven = async (host) => { const owner = await ownerHash(body.key); return !!(host && owner && await env.DB.prepare("SELECT 1 ok FROM verify WHERE host=? AND owner=? AND verified=1").bind(host, owner).first()); };
-        const run = pick({ read: () => listings.read(env, body, req, get, parse), find: () => listings.find(env, body, req, get), photo: () => listings.photo(env, body, req, origin), save: () => listings.save(env, body, req, proven), mine: () => listings.mine(env, body, req, proven), remove: () => listings.remove(env, body), review: () => listings.review(env, body) }, pathname.slice(14));
+        const run = pick({ read: () => listings.read(env, body, req, get, parse), find: () => listings.find(env, body, req, get), photo: () => listings.photo(env, body, req, origin), save: () => listings.save(env, body, req, proven), mine: () => listings.mine(env, body, req, proven), remove: () => listings.remove(env, body), stock: () => listings.stock(env, body), review: () => listings.review(env, body, later) }, pathname.slice(14));
         if (!run) return json({ error: "Not found" }, 404); if (await busy("listings", 1200)) return json(SLOW, 429);
-        const r = await run(); return json(r, r.error ? 400 : 200);
+        const r = await run(); await arrived(r.status === "sent" && pathname.endsWith("/save")); return json(r, r.error ? 400 : 200);
+      }
+      if (pathname.startsWith("/api/desk/")) { // the team's desk: only an account marked staff in the database
+        if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
+        const run = pick({ all: desk.all, done: desk.done, contact: desk.contact, hide: desk.hide }, pathname.slice(10));
+        if (!run) return json({ error: "Not found" }, 404); if (await busy("desk", 1500)) return json(SLOW, 429);
+        const r = await run(env, body); return json(r, r.error ? 400 : 200);
       }
       if (pathname.startsWith("/api/lists/")) { // lists people share by name
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
@@ -527,12 +536,12 @@ const worker = {
           { const r = await reviewsList(env, String(q("item") || ""), String(q("cat") || "")); if (env.DB && r.reviews?.length) try { const by = await talk.under(env, r.reviews); for (const x of r.reviews) x.talk = by[x.id] || []; } catch { /* the reviews matter more than the talk under them */ } return json(r); }
         case "/api/review/comment": case "/api/review/report": case "/api/review/remove": {
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
-          const r = await ({ comment: talk.say, report: talk.report, remove: talk.remove })[pathname.slice(12)](env, body, req); tally(r.error ? "refused" : "ok"); return json(r, r.error ? 400 : 200); }
+          const r = await ({ comment: talk.say, report: talk.report, remove: talk.remove })[pathname.slice(12)](env, body, req); tally(r.error ? "refused" : "ok"); await arrived(pathname.endsWith("report") && r.ok); return json(r, r.error ? 400 : 200); }
         case "/api/top":
           return json(await topRated(env, String(q("cat") || "")));
         case "/api/review":
           if (req.method !== "POST") return json({ error: "Send a review with POST." }, 405);
-          { const r = await reviewAdd(env, body, req); if (r.id) await talk.claim(env, r.id, body.own); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); return json(r); }
+          { const r = await reviewAdd(env, body, req); if (r.id) await talk.claim(env, r.id, body.own); tally(r.shown ? "shown" : r.saved ? "held" : "refused"); await arrived(r.saved && r.shown === false); return json(r); }
         case "/api/helpful":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
           return json(await reviewHelpful(env, body, req));
@@ -542,7 +551,7 @@ const worker = {
           return json(await intakeAdd(env, body, req));
         case "/api/suggest":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
-          return json(await suggestAdd(env, body, req));
+          { const r = await suggestAdd(env, body, req); await arrived(r.saved && r.note); return json(r); }
         case "/api/verify/start":
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
           if (await busy("verify", 15)) return json(SLOW, 429);
@@ -559,7 +568,7 @@ const worker = {
           return new Response(await badgeSvg(env, String(q("item") || ""), String(q("cat") || "")), { headers: { "content-type": "image/svg+xml", "cache-control": "public, max-age=3600", "access-control-allow-origin": "*" } });
         case "/api/appeal":
           if (req.method !== "POST") return json({ error: "POST only." }, 405);
-          return json(await appealAdd(env, body, req));
+          { const r = await appealAdd(env, body, req); await arrived(r.saved && r.note); return json(r); }
         case "/api/transparency":
           return json(await transparency(env));
         case "/api/needs":
@@ -570,7 +579,7 @@ const worker = {
         }
         case "/api/tell": { // the Zeroing app's "Tell us something"
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
-          const r = await tell(env, req, body); return json(r, r.error ? 400 : 200);
+          const r = await tell(env, req, body); await arrived(r.saved); return json(r, r.error ? 400 : 200);
         }
         case "/api/you/load": case "/api/you/save": { // what a signed-in person keeps with their account
           if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
@@ -644,5 +653,7 @@ const worker = {
       const { status, ...told } = plainError(e); return json(told, status);
     }
   },
+  // once an hour (wrangler.toml): tells the desk about what came in a quiet hour, and once a day clears what is past its date
+  scheduled(_event, env, ctx) { ctx.waitUntil(desk.chores(env)); },
 };
 export default worker;

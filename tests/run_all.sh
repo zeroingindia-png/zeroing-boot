@@ -31,6 +31,7 @@ echo "== comments on reviews"; node --no-warnings tests/test_talk.mjs
 echo "== map of India"; node --no-warnings tests/test_map.mjs
 echo "== protected names"; node --no-warnings tests/test_names.mjs
 echo "== makers adding things"; node --no-warnings tests/test_listings.mjs
+echo "== the team's desk"; node --no-warnings tests/test_desk.mjs
 echo "== hostile words"; python3 tests/test_hostile.py
 echo "== help desk"; node --no-warnings tests/test_help.mjs
 echo "== 100 simulated users"
