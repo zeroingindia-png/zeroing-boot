@@ -9,3 +9,12 @@
 For shoppers: 1. Find something and see who made it. 2. Bag, brand checkout and what happens next. 3. Return something. 4. Check a page with Boot before you pay. 5. Search by reason, in Hindi or English.
 For makers: 6. Apply to Zeroing. 7. Make your first listing. 8. Take pictures on your phone. 9. Write words people believe. 10. Set one honest price. 11. What your own page must say. 12. Pack and send an order. 13. When something goes wrong. 14. Be found in search. 15. Say yes to a big order.
 Settle the words against the live page first, then film once.
+
+## Makers adding their own things (24 December 2026)
+- `sell.html`: a maker pastes a link and `/api/listings/read` fills the form from that one public page; "Pick from my whole shop" uses `/api/listings/find`. Only public pages are read, never a shop's own API, and a refusal is respected.
+- What a page says about who, where and how is offered as "Your page says", never filled in silently. The maker decides.
+- Up to 8 pictures for each thing: from the page, or from the phone (made smaller there first). The first is the main one.
+- Nothing is public until an account marked staff says yes (the waiting list shows at the foot of `sell.html` for that account only). A changed listing waits again.
+- Live ones reach the app from `/api/listings/live`, join the daily price reading, and use the same rating rule as everyone.
+- `pictures.json` holds each thing's pictures, made with the prices. The app loads it only when a thing is opened.
+- Category tags and pickers are small (34px, with more room to tap around them). Never let a page show its own code: `gallery.py` checks every shelf for it.
