@@ -2,7 +2,7 @@
 // An email and a phone number are kept so Zeroing can reach the person about their account. They are never shown to
 // anyone but their owner and never logged. Four product checks are free without an account; brand tools need a brand account.
 
-import { forget as forgetListings } from "./listings.js";
+import { forget as forgetListings } from "./listings.js"; import { ipOf } from "./guard.js";
 
 export const FREE_CHECKS = 4;
 const DAY_LIMIT = 60; // AI reads per account per day
@@ -26,7 +26,7 @@ async function bump(env, key, limit) { // counts per connection or account per d
   const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(today(), key).first();
   return (row?.n || 0) <= limit;
 }
-const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), (req.headers.get("cf-connecting-ip") || "0") + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
+const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), ipOf(req) + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
 
 // ---------- the one-time code ----------
 // A six-digit code goes to the person's email. It works once, for ten minutes, and allows five tries.

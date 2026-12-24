@@ -1,7 +1,7 @@
 // Reviews, ratings, complaints and the first-visit form.
 // House rules: hard criticism stays up; abuse is starred out; threats, slurs and other people's personal details are held back.
 // Nothing here identifies a person: no accounts, no raw IP. A daily salted hash only limits how many posts one connection can make.
-import { tooMany } from "./guard.js";
+import { ipOf, tooMany } from "./guard.js";
 
 // The strict scoring system: six things per category, 1 to 5 each, weights summing to 1.
 // Each category is judged on what matters to the people who buy it.
@@ -111,7 +111,7 @@ export function trustScore(rows, cat = "Other") {
 
 const today = () => new Date().toISOString().slice(0, 10);
 async function hashIp(req, env) { // scrambled with the engine's secret, so the table can't be turned back into addresses
-  const ip = (env.PII_KEY || "") + "|" + (req.headers.get("cf-connecting-ip") || "0");
+  const ip = (env.PII_KEY || "") + "|" + ipOf(req);
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ip + "|boot|" + today()));
   return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
