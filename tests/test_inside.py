@@ -15,7 +15,7 @@ with sync_playwright() as p:
         for app in (True, False):
             c = b.new_context(viewport={"width": 390, "height": 844}, service_workers="block"); c.route("**/*", lambda r: r.continue_() if "127.0.0.1" in r.request.url else r.abort())
             if app: c.add_init_script("window.ZNative={drops:()=>Promise.resolve(false)}")
-            g = c.new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e))); g.goto(B + start); g.wait_for_timeout(1500); was = g.url
+            g = c.new_page(); errs = []; g.on("pageerror", lambda e: errs.append(str(e))); g.goto(B + start); g.wait_for_timeout(1500); was = g.url  # noqa: B023
             href = link if link.startswith("..") else "https://zeroingnow.com/" + link
             g.evaluate("(h)=>{const a=document.createElement('a');a.href=h;a.textContent='x';a.id='tt';a.style.cssText='position:fixed;top:0;left:0;z-index:99999;padding:20px;background:#fff';document.body.append(a)}", href)
             g.click("#tt"); g.wait_for_timeout(1500)

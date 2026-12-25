@@ -16,15 +16,15 @@ try:
         rv = post("review", {"item": "guide:towel", "kind": "complaint", "complaint": "refund", "cat": "Home", "body": "It came torn and they never answered me."})["id"]; post("review/report", {"kind": "review", "id": rv})
         for w, dark in ((360, False), (1200, True)):
             c = b.new_context(viewport={"width": w, "height": 800}, service_workers="block", color_scheme="dark" if dark else "light"); c.add_init_script(f"Object.defineProperty(window,'BOOT_ENGINE',{{value:'{E}',writable:false}});try{{localStorage.setItem('z:consent','no');if(!sessionStorage.t)localStorage.removeItem('boot:session')}}catch(e){{}}")
-            pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.route(re.compile("^https://"), lambda r: r.abort())
-            def as_(t): pg.evaluate("(t) => { sessionStorage.t = 1; localStorage.setItem('boot:session', t); }", t); pg.reload(); pg.wait_for_timeout(500)
+            pg = c.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e))); pg.route(re.compile("^https://"), lambda r: r.abort())  # noqa: B023
+            def as_(t): pg.evaluate("(t) => { sessionStorage.t = 1; localStorage.setItem('boot:session', t); }", t); pg.reload(); pg.wait_for_timeout(500)  # noqa: B023
             pg.goto("http://localhost:8798/desk.html"); pg.wait_for_selector("text=for the team at Zeroing"); assert pg.is_visible("text=Sign in"); assert pg.get_attribute("meta[name=robots]", "content").startswith("noindex")
             as_(maker); pg.wait_for_selector("text=for the team at Zeroing"); assert not pg.locator(".q").count(), "a maker sees the desk"
             pg.goto("http://localhost:8798/?nointake=1"); pg.wait_for_timeout(500); assert not pg.locator('a[href="desk.html"]').count(), "the link shows to a maker"
             as_(zi); assert pg.locator('a[href="desk.html"]').count() == 1, "no way in for the team"; pg.goto("http://localhost:8798/desk.html"); pg.wait_for_selector(".q")
             assert pg.evaluate("document.documentElement.scrollWidth - innerWidth") <= 0, "sideways"; assert not pg.evaluate("window.hacked"); assert "s@x.in" not in pg.content() and "asha@a.in" not in pg.content(), "a contact shows by itself"; pg.screenshot(path=f"/tmp/desk-{w}.png", full_page=True)
             if w == 1200: c.close(); continue
-            q = lambda s: pg.locator(f'[data-on="{s}"]').first
+            q = lambda s: pg.locator(f'[data-on="{s}"]').first  # noqa: B023
             q("tells").locator('[data-act="contact"]').click(); pg.wait_for_selector("text=s@x.in"); q("tells").locator('[data-act="done"]').click(); pg.wait_for_function("document.querySelectorAll('[data-on=tells]').length === 1")
             that = q("tells"); that.locator('[data-act="hide"]').click(); assert "few words" in that.inner_text(); that.locator(".why").fill("About another shop"); that.locator('[data-act="hide"]').click(); pg.wait_for_selector("text=Press Done when"); assert not post("reviews", {"item": "guide:towel", "cat": "Home"})["reviews"]
             q("help").locator("textarea").fill("We have written to the shop."); q("help").locator('[data-act="reply"]').click(); pg.wait_for_selector("text=Reply sent."); assert post("help/read", {"code": code})["status"] == "answered"

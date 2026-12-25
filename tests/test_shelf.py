@@ -40,7 +40,7 @@ with sync_playwright() as p:
     while g.query_selector("#more"): g.evaluate("document.getElementById('more').click()")
     on = set(g.evaluate("[...document.querySelectorAll('#picks .item .hit')].map(x => x.getAttribute('href'))")); ok(len(on) == len({i["url"] for i in LIVE}) and not on & {i["url"] for i in GONE}, f"on the shelf: {len(on)}, gone but shown: {len(on & {i['url'] for i in GONE})}")
     for cat in sorted({i["category"] for i in GONE}):
-        g.evaluate("c => document.querySelector(`[data-k=cat] [data-v=\"${c}\"]`).click()", cat); g.wait_for_timeout(120); want = sum(i["category"] == cat for i in LIVE); ok(f"{want} of {len(LIVE)}" in g.inner_text("#count"), f"{cat}: {g.inner_text('#count')}, not {want}")
+        g.evaluate("c => document.querySelector(`[data-k=cat] [data-v=\"${c}\"]`).click()", cat); g.wait_for_timeout(120); want = sum(i["category"] == cat for i in LIVE); ok(f"{want} of {len(LIVE):,}" in g.inner_text("#count"), f"{cat}: {g.inner_text('#count')}, not {want}")
     g.click("#savedb"); g.wait_for_timeout(200); t = g.inner_text("#picks"); ok(GONE[0]["name"][:20] in t and "No longer in the brand's shop" in t and "Buy from" not in t, f"saved and gone: {t[:120]}"); ok(not g.er, f"errors: {g.er}"); c.close()
 
     # Hindi: watched from the first moment the filters are on the page
