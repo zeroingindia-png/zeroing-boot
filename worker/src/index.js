@@ -24,6 +24,7 @@ import * as lists from "./lists.js";
 import { RUN as SHOP } from "./shop.js";
 import { safeUrl, readBody, tooMany, pick, plainError, SAFE } from "./guard.js";
 
+let indexed = null; // the database whose listings have their index
 const INTERNAL = new WeakSet(); // requests the MCP endpoint makes to itself, already counted there
 const NEEDS = { "/api/product": "any", "/api/lens": "any", "/api/check": "brand", "/api/ask": "brand", "/api/keywords": "brand", "/api/compare": "brand", "/api/read": "brand" };
 
@@ -46,7 +47,7 @@ export const checkUrl = safeUrl;
 // The brand's own policy, contact and about pages, found from the links on the product page. Never a marketplace's: those belong to the marketplace.
 // The law wants the label details on the product page itself, so the label reading does not change; the gold standard counts them with their address.
 async function brandPages(html, url, ctx, env, req) {
-  if (await tooMany(env, req, "bp", 60)) return []; // so Boot can't be used to flood a shop
+  if (!INTERNAL.has(req) && await tooMany(env, req, "bp", 60)) return []; // so Boot can't be used to flood a shop. Calls from other apps carry no address and have their own ceiling: counted here, they would share one count, and pages would read worse as the day went on
   return readShop(html, url, async (u) => { const r = await fetchText(u, ctx); return parse(r.html); });
 }
 
@@ -61,9 +62,7 @@ async function verifyStart(env, b) {
   if (!owner) return { error: "Missing device key. Reload Boot and try again." };
   const row = await env.DB.prepare("SELECT code, verified FROM verify WHERE host=? AND owner=?").bind(host, owner).first();
   if (row) return { host, code: row.code, verified: !!row.verified };
-  await env.DB.prepare("DELETE FROM verify WHERE host=? AND verified=0 AND created < ?").bind(host, new Date(Date.now() - 7 * 864e5).toISOString()).run(); // old, unused requests don't count, so nobody can lock a brand out of its own site
-  const n = await env.DB.prepare("SELECT COUNT(*) n FROM verify WHERE host=? AND verified=0").bind(host).first();
-  if ((n?.n || 0) >= 20) return { error: "Too many verification requests for this site. Write to contact@zeroingnow.com." };
+  await env.DB.prepare("DELETE FROM verify WHERE host=? AND verified=0 AND created < ?").bind(host, new Date(Date.now() - 7 * 864e5).toISOString()).run(); // old, unused requests don't count, so the table stays small. How many asked is never a reason to say no: a stranger could use it to lock a brand out of its own site
   const code = "boot-verify-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare("INSERT INTO verify (code, host, owner, created) VALUES (?,?,?,?)").bind(code, host, owner, new Date().toISOString()).run();
   return { host, code, verified: false };
@@ -498,7 +497,8 @@ const worker = {
         return new Response(req.method === "HEAD" ? null : s.data, { headers: { ...SAFE, "content-type": s.type, "cache-control": "public, max-age=31536000, immutable", "access-control-allow-origin": "*", "cross-origin-resource-policy": "cross-origin" } });
       }
       if (pathname.startsWith("/api/listings/")) { // makers adding their own things
-        if (pathname === "/api/listings/live") return json(env.DB ? await listings.live(env) : { listings: [] });
+        if (pathname === "/api/listings/live") { if (env.DB && indexed !== env.DB) try { await env.DB.prepare("CREATE INDEX IF NOT EXISTS listings_live ON listings(status, updated)").run(); indexed = env.DB; } catch { /* the table arrives with the first maker */ }
+          const r = json(env.DB ? await listings.live(env) : { listings: [] }); r.headers.set("cache-control", "public, max-age=300"); return r; } // the same for everyone, asked for at every opening
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
         const get = (u) => fetchText(u, ctx, true), proven = async (host) => { const owner = await ownerHash(body.key); return !!(host && owner && await env.DB.prepare("SELECT 1 ok FROM verify WHERE host=? AND owner=? AND verified=1").bind(host, owner).first()); };
         const run = pick({ read: () => listings.read(env, body, req, get, parse), find: () => listings.find(env, body, req, get), photo: () => listings.photo(env, body, req, origin), save: () => listings.save(env, body, req, proven), mine: () => listings.mine(env, body, req, proven), remove: () => listings.remove(env, body), stock: () => listings.stock(env, body), review: () => listings.review(env, body, later) }, pathname.slice(14));

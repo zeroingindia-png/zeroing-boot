@@ -28,6 +28,8 @@ echo "== copy"; node tests/test_copy.mjs
 echo "== reasons"; node tests/test_why.mjs
 echo "== test payments"; node tests/test_pay.mjs
 echo "== flaws once found"; node tests/test_flaws.mjs
+echo "== filters"; node --no-warnings tests/test_sift.mjs
+echo "== limits"; node --no-warnings tests/test_limits.mjs
 echo "== khata"; node --no-warnings tests/test_khata.mjs
 echo "== comments on reviews"; node --no-warnings tests/test_talk.mjs
 echo "== map of India"; node --no-warnings tests/test_map.mjs
@@ -56,3 +58,7 @@ python3 tests/test_twelve.py
 python3 tests/test_help_ui.py
 python3 tests/test_desk_ui.py
 python3 tests/test_page_rules.py
+python3 tests/test_map_ui.py
+python3 tests/test_shelf.py
+python3 tests/test_guides_ui.py
+python3 tests/test_weight.py

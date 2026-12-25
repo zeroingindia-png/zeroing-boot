@@ -6,7 +6,7 @@ import * as pass from "./password.js";
 import { forget as forgetListings } from "./listings.js";
 import { forget as forgetWords } from "./desk.js";
 import { canMail, send } from "./mail.js";
-import { instaOf, social } from "./guard.js";
+import { instaOf, ipOf, social } from "./guard.js";
 export { canMail };
 
 export const FREE_CHECKS = 4;
@@ -31,7 +31,7 @@ async function bump(env, key, limit) { // counts per connection or account per d
   const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(today(), key).first();
   return (row?.n || 0) <= limit;
 }
-const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), (req.headers.get("cf-connecting-ip") || "0") + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
+const ipKey = async (req, tag, env) => (await hash("ip" + today() + (env?.PII_KEY || ""), ipOf(req) + "|" + tag)).slice(0, 24); // scrambled with the engine's secret, so the table can't be turned back into addresses
 
 // ---------- the one-time code ----------
 // A six-digit code goes to the person's email. It works once, for ten minutes, and allows five tries.

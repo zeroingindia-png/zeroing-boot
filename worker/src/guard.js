@@ -32,12 +32,15 @@ export async function readBody(req, max = 64_000, list = false) {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
 }
 
+// Which connection this is. On IPv6 one home or one phone line holds a whole block of addresses, so the block counts, not each address in it.
+export const ipOf = (req) => { const ip = req?.headers.get("cf-connecting-ip") || "0"; if (!ip.includes(":")) return ip; const [a, b = ""] = ip.split("::"), h = a ? a.split(":") : [], t = b ? b.split(":") : []; return [...h, ...Array(Math.max(0, 8 - h.length - t.length)).fill("0"), ...t].slice(0, 4).map((x) => x.toLowerCase().replace(/^0+(?=.)/, "")).join(":"); };
+
 // How many times one connection may do one thing in a day. The connection is scrambled with a secret when the engine has one,
 // so the table cannot be turned back into addresses. True means: stop.
 export async function tooMany(env, req, tag, max) {
   if (!env.DB) return false;
   try {
-    const day = new Date().toISOString().slice(0, 10), raw = [req?.headers.get("cf-connecting-ip") || "0", tag, day, env.PII_KEY || ""].join("|");
+    const day = new Date().toISOString().slice(0, 10), raw = [ipOf(req), tag, day, env.PII_KEY || ""].join("|");
     const key = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(raw)))].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
     const row = await env.DB.prepare("INSERT INTO ratelimit (day, ip, n) VALUES (?, ?, 1) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1 RETURNING n").bind(day, key).first();
     return (row?.n || 0) > max;
