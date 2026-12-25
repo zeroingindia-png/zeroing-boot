@@ -459,7 +459,7 @@ const worker = {
       }
       if (pathname.startsWith("/api/account/")) {
         if (req.method !== "POST" || !env.DB) return json({ error: "POST only." }, 405);
-        const run = pick({ code: () => accounts.code(env, req, body), enter: () => accounts.enter(env, req, body), google: () => accounts.google(env, req, body), create: () => accounts.create(env, req, body),
+        const run = pick({ code: () => accounts.code(env, req, body), enter: () => accounts.enter(env, req, body), google: () => accounts.google(env, req, body), login: () => accounts.login(env, req, body), password: () => accounts.password(env, req, body), create: () => accounts.create(env, req, body),
           me: () => accounts.me(env, body), update: () => accounts.update(env, body), logout: () => accounts.logout(env, body), delete: () => accounts.remove(env, body) }, pathname.slice(13));
         if (!run) return json({ error: "Not found" }, 404);
         try { const r = await run(); return json(r, r.error ? 400 : 200); }

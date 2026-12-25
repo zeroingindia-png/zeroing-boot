@@ -1,7 +1,8 @@
-// Boot accounts. A person signs in with a code sent to their email. There is no password and nothing to save.
+// Boot accounts. A person signs in with a code sent to their email, with Google, or with a password if they choose to set one (password.js).
 // An email and a phone number are kept so Zeroing can reach the person about their account. They are never public and never logged.
 // Someone at Zeroing can open them for one item on the desk (desk.js), and each opening is written down. Four product checks are free without an account; brand tools need a brand account.
 
+import * as pass from "./password.js";
 import { forget as forgetListings } from "./listings.js";
 import { forget as forgetWords } from "./desk.js";
 import { canMail, send } from "./mail.js";
@@ -92,7 +93,7 @@ async function letIn(env, eh, email, proof, change, extra = {}) {
   // the first proven sign-in ends any session opened before the email was proven, so nobody who typed your email can stay inside
   if (!a.verified) { await env.DB.prepare("DELETE FROM sessions WHERE account = ?").bind(a.id).run(); }
   await env.DB.prepare("UPDATE accounts SET verified = 1, eh = ?, email = ?, phone = ? WHERE id = ?").bind(eh, await seal(env, a.email), await seal(env, a.phone), a.id).run(); // an account from before the engine had its key is scrambled now
-  return { token: await open(env, a.id), account: view({ ...a, verified: 1 }) };
+  return { token: await open(env, a.id), account: { ...view({ ...a, verified: 1 }), pass: await pass.has(env, a.id) } };
 }
 // "Continue with Google". Google hands the person a signed note saying whose email it is. We check the signature with Google's public keys,
 // that the note was written for us, just now, and for this very attempt. No password, no secret of ours, and nothing else is asked of Google.
@@ -177,7 +178,7 @@ export async function who(env, token) {
 
 export async function me(env, b) {
   const a = await who(env, b.token);
-  if (a) return { account: view(a), codes: canMail(env), google: GOOGLE(env) };
+  if (a) return { account: { ...view(a), pass: await pass.has(env, a.id) }, codes: canMail(env), google: GOOGLE(env) };
   const n = b.device ? (await env.DB.prepare("SELECT n FROM freeuse WHERE device = ?").bind(await hash("d", b.device)).first())?.n || 0 : 0;
   return { account: null, codes: canMail(env), google: GOOGLE(env), ...(canMail(env) ? {} : { has: { lock: !!env.PII_KEY, mail: !!(env.RESEND_KEY || env.BREVO_KEY) } }), free_left: Math.max(0, FREE_CHECKS - n) };
 }
@@ -192,7 +193,33 @@ export async function update(env, b) {
     const other = await owner(env, await mailKey(env, c.email), c.email); if (other && other.id !== a.id) return { error: "That email already has its own account. Sign in with it, or use a different email here." }; ver = 1; } else if (moved) ver = 0;
   const news = b.news === undefined ? a.news || 0 : b.news === true ? 1 : 0;
   await env.DB.prepare("UPDATE accounts SET kind=?, name=?, site=?, email=?, phone=?, news=?, eh=?, verified=? WHERE id=?").bind(kind, name, kind === "brand" ? web : "", await seal(env, c.email), await seal(env, c.phone), news, await mailKey(env, c.email), ver, a.id).run();
-  return { account: view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news, verified: ver }) };
+  if (moved) await pass.drop(env, a.id); // the password is tied to the email it was made with
+  return { account: { ...view({ ...a, kind, name, site: kind === "brand" ? web : "", ...c, news, verified: ver }), pass: await pass.has(env, a.id) } };
+}
+
+// ---------- a password, for people who want one ----------
+const NOPE = { error: "That email and password don't match. Try again, or use a code by email." }; // the same words whether or not the email has an account
+export async function login(env, req, b) {
+  const email = mailOf(b.email); if (!email) return { error: "Check your email address, e.g. name@example.com" };
+  const eh = await mailKey(env, email), slow = { error: "Too many tries for today. Use a code by email instead.", slow: true };
+  if (!(await bump(env, await ipKey(req, "pw", env), 80)) || !(await bump(env, await ipKey(req, "pw|" + eh, env), 12)) || !(await bump(env, "pw:" + eh.slice(0, 30), 60))) return slow;
+  const a = await owner(env, eh, email); if (!(await pass.opens(env, a?.id, b.key))) return NOPE;
+  return { token: await open(env, a.id), account: { ...view(a), pass: true } };
+}
+// Set, change or take away a password. Someone who has just signed in can set one straight away. Later it takes the old password or a code by email,
+// so a phone left open on a table can't be used to lock its owner out. Every other phone has to sign in again.
+export async function password(env, req, b) {
+  const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
+  if (!a.verified || !canMail(env)) return { error: "Check your email first, then set a password.", need: "code" };
+  if (!(await bump(env, "pwset:" + a.id, 12))) return { error: "Too many tries for today. Try again tomorrow." };
+  const mine = await hash("s", String(b.token)), s = await env.DB.prepare("SELECT expires FROM sessions WHERE hash = ?").bind(mine).first(), had = await pass.has(env, a.id);
+  const fresh = !had && s && s.expires - Date.now() > SESSION_DAYS * 864e5 - pass.FRESH;
+  if (!fresh && !(b.old && await pass.opens(env, a.id, b.old)) && !(await proven(env, a.email, b.proof))) return b.old ? { error: "That's not your password now. Try again, or use a code by email." } : { error: "We'll send a code to your email first.", need: "code" };
+  if (b.off === true) await pass.drop(env, a.id); else if (!(await pass.keep(env, a.id, b.key))) return { error: "That didn't work. Try again." };
+  await env.DB.prepare("DELETE FROM sessions WHERE account = ? AND hash != ?").bind(a.id, mine).run();
+  const what = b.off === true ? "taken off" : had ? "changed" : "set";
+  await send(env, a.email, { subject: `Your password was ${what}`, text: `Hello,\n\nThe password on your Zeroing and Boot account was just ${what}.\n\nIf that was you, there is nothing to do. If it wasn't, sign in with a code by email, open You and set a new password. Every other phone has been signed out.\n\nZeroing` }).catch(() => {});
+  return { ok: true, account: { ...view(a), pass: b.off !== true } };
 }
 
 export async function logout(env, b) {
@@ -203,6 +230,7 @@ export async function logout(env, b) {
 
 export async function remove(env, b) {
   const a = await who(env, b.token); if (!a) return { error: "Sign in first.", need: "account" };
+  await pass.drop(env, a.id);
   await forgetListings(env, a.id); await forgetWords(env, a);
   await env.DB.prepare("DELETE FROM plists WHERE account=?").bind(a.id).run().catch(() => {}); // the table arrives with the first shared list
   try { await env.DB.prepare("DELETE FROM yours WHERE account=?").bind(a.id).run(); } catch (e) { if (!/no such table/i.test(String(e?.message))) throw e; } // what they told the Zeroing app; the table arrives with the first answer

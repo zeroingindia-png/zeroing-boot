@@ -8,6 +8,7 @@ echo "== product check"; node tests/test_product.mjs
 echo "== reviews"; node tests/test_reviews.mjs
 echo "== lens"; node tests/test_lens.mjs
 echo "== accounts"; node --no-warnings tests/test_accounts.mjs
+echo "== passwords"; node --no-warnings tests/test_password.mjs
 echo "== brand pages"; node --no-warnings tests/test_pages.mjs
 echo "== answers"; node --no-warnings tests/test_answers.mjs
 echo "== lists"; node --no-warnings tests/test_lists.mjs
