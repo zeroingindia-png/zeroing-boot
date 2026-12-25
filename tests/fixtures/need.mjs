@@ -85,4 +85,29 @@ export const SENTENCES = [
   ["bridal lehenga under 20000", { none: true }],
 ];
 // Written after the code was finished, to see how it does with words it has never met. Not tuned for.
-export const LATER = [];
+export const LATER = [
+  ["looking for a nice coffee mug for my dad's birthday", { on: "kitchen/cups", who: "father", occ: "birthday" }],
+  ["chacha chachi ki shaadi ki saalgirah par kya doon, teen hazaar tak", { on: GIFT, max: 3000, occ: "anniversary" }],
+  ["handmade paper diary for a friend who writes poetry", { on: "paper/journals", who: "friend" }],
+  ["ek achha sa kurta papa ke liye, size bada ho, 2500 tak", { on: "clothes/kurtas clothes/sets", max: 2500, who: "father" }],
+  ["return gifts for a kids birthday party, 25 pieces, under 200 each", { max: 200, occ: "birthday" }],
+  ["मम्मी के लिए गरम शॉल दस हज़ार के अंदर", { on: "clothes/shawls", max: 10000, who: "mother" }],
+  ["something from Rajasthan for my new flat", { from: "Rajasthan", occ: "housewarming" }],
+  ["copper water bottle", { on: "kitchen/bottles" }],
+  ["eco friendly rakhi gift for bhaiya", { on: GIFT + " carry/bits", who: "brother", occ: "rakhi" }],
+  ["I want a rug that is not wool", { on: "home/rugs", not: "wool" }],
+  ["Lucknow ki chikankari", { from: "Uttar Pradesh" }],
+  ["vegan chocolate under 400", { on: "food/chocolate", max: 400 }],
+  ["आम का अचार", { on: "food/pickles" }],
+  ["mujhe apne kutte ke liye kuch chahiye", { on: "pets/petfood pets/petthings", who: "pet" }],
+  ["gift for a colleague leaving next week, 1000 max", { on: GIFT, max: 1000, who: "colleagues" }],
+  ["earrings under Rs. 1500 for my best friend", { on: "carry/jewellery", max: 1500, who: "friend" }],
+  ["a present for my 70 year old grandmother", { on: GIFT, who: "grandmother" }],
+  ["desi ghee", { on: "food/honey" }],
+  ["natural dye wali saree", { on: "clothes/sarees" }],
+  ["harmonium for my daughter who is learning music", { on: "play/music", who: "daughter" }],
+  ["सास के लिए दिवाली पर कुछ, ढाई हज़ार तक", { on: GIFT, max: 2500, who: "mother", occ: "diwali" }],
+  ["washing machine", { none: true }],
+  ["sofa cover grey colour", { none: true }],
+  ["ladke ke liye joote 1500 ke andar", { on: "carry/shoes carry/sandals", max: 1500 }],
+];
