@@ -36,7 +36,7 @@ with sync_playwright() as p:
 
     # gone things
     c, g = ctx(); c.add_init_script("try{localStorage.setItem('boot:saved', JSON.stringify([%s]))}catch{}" % json.dumps({"k": re.sub(r"^https?://(www\.)?", "", GONE[0]["url"].split("?")[0]).rstrip("/"), "url": GONE[0]["url"], "name": GONE[0]["name"], "brand": GONE[0]["brand"], "price": 1, "at": "2026-12-01"}))
-    home(g); ok(f"{len(LIVE)} products" in g.inner_text("#count"), f"the total: {g.inner_text('#count')} (live {len(LIVE)})")
+    home(g); ok(f"{len(LIVE):,} products" in g.inner_text("#count"), f"the total: {g.inner_text('#count')} (live {len(LIVE)})")
     while g.query_selector("#more"): g.evaluate("document.getElementById('more').click()")
     on = set(g.evaluate("[...document.querySelectorAll('#picks .item .hit')].map(x => x.getAttribute('href'))")); ok(len(on) == len({i["url"] for i in LIVE}) and not on & {i["url"] for i in GONE}, f"on the shelf: {len(on)}, gone but shown: {len(on & {i['url'] for i in GONE})}")
     for cat in sorted({i["category"] for i in GONE}):
