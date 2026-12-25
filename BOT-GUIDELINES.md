@@ -64,3 +64,9 @@ Settle the words against the live page first, then film once.
 ## An old price beside a new one
 - A price has "come down" only when it is below every price recorded before it. The old price shown is the lowest of those, never the highest. `get()` in `app/prices.js` decides this for Boot and the app.
 - Until a thing has 30 days of readings, say "Lowest since" and its own first day.
+
+## Say what you need (`app/need.js`, shown by `public/app/say.js` in the website)
+- How people say things lives in the word lists at the top. When a sentence is misread, add it to `tests/fixtures/need.mjs` first, then add the word.
+- Every reason must be something we hold. "The maker is in Kutch" is not "made in Kutch". What we don't know is said under "Good to know".
+- An allergy is never promised away. A name that doesn't mention peanuts proves nothing.
+- If we don't have it, say so. Never fill the three with something else without saying which part doesn't fit.
