@@ -48,6 +48,7 @@ python3 tests/test_account_ui.py
 python3 tests/test_workshops_ui.py
 python3 tests/test_profile.py
 python3 tests/test_khata_ui.py
+python3 tests/test_inside.py
 python3 tests/test_sizes.py
 python3 tests/test_human.py
 python3 tests/test_look.py
