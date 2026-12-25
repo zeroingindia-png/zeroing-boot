@@ -35,7 +35,7 @@
     "See how to give": "कैसे दें, देखें",
     "Buy it from the person who made it.": "उसी से ख़रीदें जिसने इसे बनाया।",
     "Visit Dastkar": "दस्तकार देखें",
-    "Their work is on Boot. The best help is often a first order.": "उनका काम Boot पर है। सबसे अच्छी मदद अक्सर पहला ऑर्डर होती है।",
+    "Their work is on Boot. The best help is often a first order.": "उनका काम बूट पर है। सबसे अच्छी मदद अक्सर पहला ऑर्डर होती है।",
     "Growing old shouldn't mean going without.": "उम्र बढ़ने का मतलब अभाव में जीना नहीं होना चाहिए।",
     "HelpAge India cares for older people in need, with healthcare, eye care and walking aids.": "हेल्पएज इंडिया ज़रूरत में पड़े बुज़ुर्गों की देखभाल करता है: इलाज, आँखों की देखभाल और चलने में मदद के साधन।",
     "Visit HelpAge India": "हेल्पएज इंडिया देखें",
