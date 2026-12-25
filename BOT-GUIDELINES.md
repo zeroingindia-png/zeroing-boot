@@ -22,6 +22,8 @@ Settle the words against the live page first, then film once.
 ## Protected names (GI tags)
 - The list lives in `zeroingnow.com/public/app/names.json` (580 of 822, from Wikipedia's copy of the register) and `worker/src/gi.gen.js`. Say "we have listed 580 so far", never that it is complete.
 - A tag protects the name of a place's work. It never proves that this one is real, and it doesn't say who made it. Boot asks for the registered user's number; it doesn't judge.
+- No years beside protected names: the copy we have gives financial years, and they were wrong for dozens. Bring them back only from registration dates.
+- "Makers who do work like this" comes from a maker's own craft, things and line. It never says they hold the name. Where we know none: "We don't know a maker of this yet."
 - "Things like this" is a search, not a claim that the thing is the protected one.
 - The thirty ideas are ours. Never call them forecasts.
 
