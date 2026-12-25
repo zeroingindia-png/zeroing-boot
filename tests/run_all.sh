@@ -24,6 +24,7 @@ echo "== your things"; node --no-warnings tests/test_you.mjs
 echo "== how people type"; node --no-warnings tests/test_words.mjs
 echo "== attacks"; node --no-warnings tests/test_security.mjs
 echo "== copy"; node tests/test_copy.mjs
+echo "== say what you need"; node tests/test_need.mjs
 echo "== reasons"; node tests/test_why.mjs
 echo "== test payments"; node tests/test_pay.mjs
 echo "== flaws once found"; node tests/test_flaws.mjs
