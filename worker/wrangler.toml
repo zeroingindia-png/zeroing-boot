@@ -18,3 +18,7 @@ binding = "AI"
 
 [build]
 command = "node build-skills.mjs"
+
+# Once an hour the engine looks whether the desk should hear about something new, and once a day it clears what is past its date (src/desk.js)
+[triggers]
+crons = ["17 * * * *"]

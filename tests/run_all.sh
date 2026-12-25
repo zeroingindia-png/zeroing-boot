@@ -8,6 +8,7 @@ echo "== product check"; node tests/test_product.mjs
 echo "== reviews"; node tests/test_reviews.mjs
 echo "== lens"; node tests/test_lens.mjs
 echo "== accounts"; node --no-warnings tests/test_accounts.mjs
+echo "== passwords"; node --no-warnings tests/test_password.mjs
 echo "== brand pages"; node --no-warnings tests/test_pages.mjs
 echo "== answers"; node --no-warnings tests/test_answers.mjs
 echo "== lists"; node --no-warnings tests/test_lists.mjs
@@ -32,6 +33,7 @@ echo "== comments on reviews"; node --no-warnings tests/test_talk.mjs
 echo "== map of India"; node --no-warnings tests/test_map.mjs
 echo "== protected names"; node --no-warnings tests/test_names.mjs
 echo "== makers adding things"; node --no-warnings tests/test_listings.mjs
+echo "== the team's desk"; node --no-warnings tests/test_desk.mjs
 echo "== hostile words"; python3 tests/test_hostile.py
 echo "== help desk"; node --no-warnings tests/test_help.mjs
 echo "== 100 simulated users"
@@ -51,4 +53,5 @@ python3 tests/test_human.py
 python3 tests/test_look.py
 python3 tests/test_twelve.py
 python3 tests/test_help_ui.py
+python3 tests/test_desk_ui.py
 python3 tests/test_page_rules.py

@@ -14,7 +14,11 @@ Settle the words against the live page first, then film once.
 - `sell.html`: a maker pastes a link and `/api/listings/read` fills the form from that one public page; "Pick from my whole shop" uses `/api/listings/find`. Only public pages are read, never a shop's own API, and a refusal is respected.
 - What a page says about who, where and how is offered as "Your page says", never filled in silently. The maker decides.
 - Up to 8 pictures for each thing: from the page, or from the phone (made smaller there first). The first is the main one.
-- Nothing is public until an account marked staff says yes (the waiting list shows at the foot of `sell.html` for that account only). A changed listing waits again.
+- Nothing is public until an account marked staff says yes, on the team's desk (`desk.html`). Changed words, pictures or link wait again, and the version people see stays up until then. A price, and "sold out", change at once and are written down.
+- Each listing says how a buyer reaches the maker (an email, a phone number or Instagram, the maker's choice), the town it is sent from, and its size. MRP and country of origin can be added.
+- A maker may have only an Instagram page. It is kept as `@name`, never as if instagram.com were theirs, and many things can share that one link.
+- Where a price came from: "Price read on" only when the daily reading read it. Otherwise "Price given by the maker on", with the date.
+- Pictures from phones: about 180 KB each, 12 MB for one maker, 250 MB in all.
 - Live ones reach the app from `/api/listings/live`, join the daily price reading, and use the same rating rule as everyone.
 - `pictures.json` holds each thing's pictures, made with the prices. The app loads it only when a thing is opened.
 - Category tags and pickers are small (34px, with more room to tap around them). Never let a page show its own code: `gallery.py` checks every shelf for it.
@@ -49,3 +53,14 @@ Settle the words against the live page first, then film once.
 - Never rewrite someone's words. Edit only with them, and only before print.
 - Money: everyone whose page is in something sold shares what it earns. The share, price and date go to each writer first, and nothing is printed until they agree in writing. Never state a percentage in public until the owner has set one.
 - Research lines name their source and say only what the source says.
+
+## The team's desk (`app/desk.html`, `worker/src/desk.js`)
+- One page for everything people send: help reports, messages from the app, brand appeals, suggested brands, listings, and reviews or comments held back. Only an account marked `staff` in the database can open it. Anything new that people can send must also show here, and be counted in `COUNT` in `desk.js`.
+- A contact stays closed until someone presses "Show contact" for one item. Each opening is written in the `logbook` table: who, which item, when. Never add a contact to a list, a log or an email.
+- The engine writes to contact@zeroingnow.com once an hour at most, with numbers and a link only. Mail that fails never spoils what a person was doing.
+- A hidden review stays in the database, with who hid it and why. Never hide one because a brand dislikes it.
+- An appeal's contact is deleted when someone presses Done.
+
+## An old price beside a new one
+- A price has "come down" only when it is below every price recorded before it. The old price shown is the lowest of those, never the highest. `get()` in `app/prices.js` decides this for Boot and the app.
+- Until a thing has 30 days of readings, say "Lowest since" and its own first day.

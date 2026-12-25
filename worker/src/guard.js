@@ -44,6 +44,14 @@ export async function tooMany(env, req, tag, max) {
   } catch { return false; }
 }
 
+// Shared sites, where a link leads to someone's page and not to one thing, and nobody can prove the site is theirs.
+export const social = (host) => /(^|\.)(instagram\.com|facebook\.com|fb\.com|threads\.(net|com)|youtube\.com|youtu\.be|pinterest\.(com|in)|twitter\.com|x\.com|wa\.me|whatsapp\.com|t\.me|linktr\.ee)$/.test(String(host || "").toLowerCase());
+// "@name", or a link to an Instagram page: the name, or nothing
+export function instaOf(raw) { const m = /^(?:@|(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/@?)([a-z0-9._]{2,30})\/?(?:[?#].*)?$/i.exec(String(raw || "").trim()); return m && !/^(p|reel|reels|stories|explore|accounts|direct|tv)$/i.test(m[1]) ? m[1].toLowerCase() : ""; }
+// New columns on a table the live database already has. Asked once each time the engine starts; a column that is there is left alone.
+let grown = null, done = new Set();
+export async function grow(DB, table, cols) { if (grown !== DB) { grown = DB; done = new Set(); } if (done.has(table)) return; for (const c of cols) try { await DB.prepare(`ALTER TABLE ${table} ADD COLUMN ${c}`).run(); } catch (e) { if (!/duplicate column/i.test(String(e?.message))) throw e; } done.add(table); }
+
 export const SAFE = { "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "content-security-policy": "default-src 'none'; frame-ancestors 'none'", "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=()" };
 
 // What a person is told when something fails. Our own sentences pass; anything else is an inner detail and stays inside.
