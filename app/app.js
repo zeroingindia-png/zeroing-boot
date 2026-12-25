@@ -202,6 +202,7 @@ document.addEventListener("change", (e) => { if (e.target.id !== "so") return; $
 fetch("brands/brands.json").then((r) => r.json()).then((d) => { for (const b of d.brands) placeOf[b.name] = b.place; PLACES = d.brands.length; if (CAT.length && SIFTED.F.p) showPicks(); }).catch(() => {});
 if (location.hostname.endsWith("zeroingnow.com") || location.port === "8830") Promise.all(["crafts", "facts"].map((f) => fetch(`../app/${f}.json`).then((r) => r.json()))).then(([c, f]) => { XTRA.crafts = c.items; for (const [id, l] of Object.entries(f.craft)) for (const u of l) (XTRA.of[u] ||= []).push(id); XTRA.time = f.time; if (CAT.length) showPicks(); }).catch(() => {});
 function showPicks() {
+  if (!$("q")) return; // another site framed us, and safe.js took the page away
   const typed = $("q").value.trim(), W = window.ZWhy?.want(typed) || { on: false, rest: typed }, said = window.BootCore?.ask ? window.BootCore.ask(W.on ? W.rest : typed) : { text: W.rest, max: 0, gift: false }, q = said.text, who = F.for || (said.gift ? "gift" : "");
   GIVING = who === "gift";
   const budget = Number($("budget").value) || said.max || 0, sort = $("sort").value, brand = $("brand").value;
