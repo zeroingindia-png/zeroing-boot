@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Boot by Zeroing: read a product page before you buy",
+  "short_name": "Boot",
+  "description": "See what a product page tells you and what it leaves out. The reading happens on your own computer.",
+  "version": "0.1.0",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": { "default_popup": "popup.html", "default_title": "Check this page with Boot" },
+  "permissions": ["activeTab", "scripting"],
+  "content_security_policy": { "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'" }
+}
