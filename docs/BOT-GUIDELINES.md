@@ -96,6 +96,7 @@ A check in Boot ends with "What to do next": the same kind of thing whose page t
 4. A writing bot keeps or leaves out each maker, from what the pages say. A second bot tries to prove it wrong. Prices, addresses and pictures come from the reading, never from a bot's memory.
 5. Nothing that lives on a health claim. No "pure", "natural", "best" in our words.
 6. **What worked on 28 December.** Four search bots found 35 leads. A plain list of 99 names and home pages, read by our own reader on GitHub from a side branch (never main: a push to main sends the engine out), opened 73 sites and brought back 561 products for free. Search bots are for finding names; the reader is for facts. Two writers kept 34, the judge kept 30, 27 went on.
+   **Look at every picture before it goes on.** Put all the new ones on one sheet. No size chart, price poster, "50% off" sticker or cut-off thing as the first picture: choose a clean one from the same page and add `"keep":true`, so the daily reading leaves it alone.
 7. **No number is typed into a page.** Pages read, names found, things and makers are counted by `count.py` when the site is built. In a page write `{PAGES}`, `{NAMED}`, `{THINGS}`. Hindi for a sentence with a number is a pattern, not a fixed line.
 8. After adding makers, run "Daily price record" with "Read every brand's policy pages", so new pages are read as deeply as old ones before they are counted.
 **When nothing is close, Boot says so.** Don't loosen the match to look full.
