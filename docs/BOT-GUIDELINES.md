@@ -83,6 +83,11 @@ A thing is finished when people can see it, not when it is sent.
 2. **Update.** Ask where else it shows: front page, Boot, the app, The Other Details, `/android`, `/ios`, `/get-boot`, share pictures, Hindi. Screens of the app are taken again with `tools/get/shots.py` when the app's look changes.
 3. **Recheck.** Wait for "Publish site" to finish and for its check to be green, then open the live page yourself and look. Say "live" only after that.
 
+## Voice and music in every film (from 28 December 2026)
+1. **Voice A, always.** The reader of the sari film: Kokoro `hm_psi`, in English and in Hindi, read with direction (no two lines start at the same height, pauses differ, the last word slows). Say in the caption that a computer reads it. Anshul's own voice only if he asks for it.
+2. **Only music made for Zeroing.** Our own notes and beats, played by our own script. No library tunes, even "royalty free" ones: several of those are registered with YouTube and brought claims. Four ready pieces: calm, bright with a beat, slow and warm, opening day.
+3. Music sits about 17 dB under the voice. Upload, then read YouTube's Checks step before making a film public.
+
 ## Thin shelves: fill a few every Monday (from 28 December 2026)
 A check in Boot ends with "What to do next": the same kind of thing whose page tells more. It is only as good as our shelves. So each week:
 1. `node scripts/thin-shelves.mjs 2` names the thinnest kinds. Pick three.
