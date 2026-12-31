@@ -1,0 +1,12 @@
+{
+  "name": "boot-by-zeroing",
+  "version": "1.1.0",
+  "description": "A free core team for small Indian brands, and a second opinion for shoppers: eight skills, and Boot's connector to Indian makers, products and recorded prices.",
+  "author": { "name": "Zeroing", "email": "contact@zeroingnow.com", "url": "https://zeroingnow.com/boot/" },
+  "homepage": "https://zeroingnow.com/boot/connect.html",
+  "repository": "https://github.com/zeroingindia-png/zeroing-boot",
+  "license": "MIT",
+  "keywords": ["india", "small-business", "shopping", "handmade", "ecommerce"],
+  "skills": "./skills/",
+  "mcpServers": { "boot": { "type": "http", "url": "https://zeroing-boot.zeroingindia.workers.dev/mcp" } }
+}

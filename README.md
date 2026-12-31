@@ -32,7 +32,13 @@ The live engine is at https://zeroing-boot.zeroingindia.workers.dev and is deplo
 
 ## Skills for Claude
 
-`skills/` holds seven skills in the open SKILL.md format: `brand-core-team` (start here), `india-market-research`, `brand-standard-check`, `india-seo-keywords`, `brand-design-audit`, `honest-marketing-india` and `fact-desk`. Download the zip from Releases and add each one in Claude under Settings → Capabilities → Skills. Then ask: *"Run the Boot core team for my brand, <website>."*
+In Claude Code, add all of it (the skills and the connector) in one step:
+
+```
+/plugin install boot-by-zeroing --marketplace zeroingindia-png/zeroing-boot
+```
+
+`skills/` holds eight skills in the open SKILL.md format: `brand-core-team` (start here), `india-market-research`, `brand-standard-check`, `india-seo-keywords`, `brand-design-audit`, `honest-marketing-india`, `india-price-rules` and `fact-desk`. Download the zip from Releases and add each one in Claude under Settings → Capabilities → Skills. Then ask: *"Run the Boot core team for my brand, <website>."*
 
 ## Instructions for ChatGPT
 

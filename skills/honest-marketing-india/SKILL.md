@@ -25,10 +25,11 @@ description: Plan and write marketing for a small Indian brand - posts, reels, c
 
 - **Creator labels:** ASCI's permitted labels are Advertisement, Ad, Sponsored, Collaboration, Partnership, Employee and Free gift. Put the label up front, not hidden among hashtags. The brand shares responsibility for creator posts, so put the label in the agreement. Source: https://www.ascionline.in/social/
 - **No dark patterns:** no false urgency, drip pricing, disguised ads, basket sneaking or subscription traps. These are among the CCPA's 13 specified dark patterns (2023).
+- **One offer, one wording.** The post, the banner, the product page and the checkout say the same thing.
 - **No misleading ads or endorsements:** under the CCPA's 2022 guidelines, an endorser should have really used the product, and claims need proof.
 - **Don't run down competitors.** Compare only on facts you can show, and better still, don't compare at all.
 - **Don't buy "features" that pose as articles.** If it is paid, it is an ad and must say so.
-- **Don't make discounts the headline** if the brand wants to be trusted on quality.
+- **Don't make discounts the headline** if the brand wants to be trusted on quality. If a post does announce a price cut, it is measured against the lowest price of the last 30 days, not the MRP (in force since 1 January 2027).
 - **Don't announce private deals** (investor talks, retailer talks) before they are signed and both sides agree.
 
 ## Output

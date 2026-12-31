@@ -1,0 +1,17 @@
+{
+  "name": "zeroing",
+  "owner": {
+    "name": "Zeroing",
+    "email": "contact@zeroingnow.com"
+  },
+  "metadata": {
+    "description": "Free tools for small Indian brands and the people who buy from them."
+  },
+  "plugins": [
+    {
+      "name": "boot-by-zeroing",
+      "source": "./plugin",
+      "description": "Eight skills for small Indian brands, and Boot's connector to Indian makers, products and recorded prices."
+    }
+  ]
+}
